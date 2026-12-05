@@ -1,0 +1,19 @@
+KIT LOGO ASKGL – GROUPE BÂCHE
+
+Couleurs
+  Vert ASKGL ........ #04623A
+  Or (dégradé) ...... #FCDE55 → #E6BB37 → #C19116
+  Noir .............. #0E0E0E
+  Blanc ............. #FFFFFF
+
+svg/  Logos vectoriels (nets à toutes les tailles) : site web, impression, banderoles, t-shirts.
+      askgl-logo-*      logo complet (tente + ASKGL + GROUPE BACHE)
+      askgl-symbole-*   tente seule (avatar, tampon, petits formats)
+      favicon.svg       icône du site
+png/  Versions images 1600 px de large, fond transparent (vert, noir) ou fond plein (blanc sur vert, or sur noir)
+      favicon-*.png     icônes 16 à 512 px (onglet, écran d'accueil téléphone)
+      og-image.png      image affichée quand on partage le lien du site (WhatsApp, Facebook)
+
+Usages conseillés
+  Fond clair : vert ou noir. Fond vert : blanc. Fond noir : or ou blanc.
+  Garder un espace libre autour du logo au moins égal à la hauteur des lettres « GROUPE BACHE ».
