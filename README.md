@@ -45,7 +45,7 @@ Tout se fait dans **`assets/js/config.js`** :
 | `journal` | Actualités du chantier (la plus récente en premier) |
 | `lieux`, `cellules` | Points de la carte et liste des cellules |
 | `photos` | Galerie : `src` = `"assets/photos/nom.jpg"`, `legende`, `categorie`, `taille` (`"grand"`, `"large"` ou `""`) |
-| `objectif` | Collecte Taaral Jamalahi : montant réuni / montant visé |
+| `objectif` | Collecte Taaral Diamalahi : montant réuni / montant visé |
 | `parrainage` | Éléments à parrainer et leurs prix |
 
 Les blocs marqués `exemple: true` affichent un badge jaune « Exemple » : passez-les à `false` une fois les vraies valeurs saisies.
@@ -60,7 +60,7 @@ N'utiliser que des photos dont l'association détient les droits, et avec l'acco
 
 ## Modules
 
-Compte à rebours jusqu'au prochain Appel, avancement du chantier par site, journal du chantier, carte des sites et cellules, galerie filtrable avec visionneuse, comparateur avant/après, projet Taaral Jamalahi avec parrainage (envoi WhatsApp), formulaire bénévole (envoi WhatsApp, aucune donnée stockée par le site), FAQ, partenaires, contact.
+Compte à rebours jusqu'au prochain Appel, avancement du chantier par site, journal du chantier, carte des sites et cellules, galerie filtrable avec visionneuse, comparateur avant/après, projet Taaral Diamalahi avec parrainage (envoi WhatsApp), formulaire bénévole (envoi WhatsApp, aucune donnée stockée par le site), FAQ, partenaires, contact.
 
 ## Mise en ligne
 
