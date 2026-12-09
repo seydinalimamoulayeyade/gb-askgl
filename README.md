@@ -29,8 +29,14 @@ assets/
   favicon*.png/.svg     Icônes du site
   og-image.png          Image affichée lors d'un partage (WhatsApp, Facebook)
 brand/                  Kit logo : PNG haute définition, originaux, mode d'emploi
-maquettes/              Versions précédentes (v1 océan, v2 toile, v3 modules)
+maquettes/              Maquettes des pages (point d'entrée : accueil-mixte.html)
 ```
+
+## Parcourir les maquettes
+
+Ouvrir **`maquettes/accueil-mixte.html`** dans un navigateur : le menu relie les six pages (Accueil, L'association, L'Appel, Galerie, Taaral Diamalahi, Contact). La page « Nous rejoindre » est en pause : les boutons bénévoles mènent vers Contact.
+
+Archives : `accueil-a.html`, `accueil-b.html`, `v1-ocean.html`, `v2-toile.html`, `v3-modules.html`.
 
 ## Mettre à jour le contenu
 
