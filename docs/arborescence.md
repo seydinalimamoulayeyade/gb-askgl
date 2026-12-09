@@ -8,7 +8,7 @@ Accueil  /
 ├── L'Appel            /appel
 ├── Galerie            /galerie
 ├── Taaral Diamalahi    /taaral-diamalahi
-├── Nous rejoindre     /rejoindre
+├── Nous rejoindre     /rejoindre   (en pause : l'adhésion se fait sous un autre format)
 └── Contact            /contact
 Pied de page : FAQ, partenaires, mentions légales, langue (FR / WO)
 ```
@@ -41,7 +41,7 @@ Pied de page : FAQ, partenaires, mentions légales, langue (FR / WO)
 
 ## Parcours principaux
 
-1. **Futur bénévole** : Accueil → « Devenir bénévole » → Nous rejoindre → message WhatsApp au bureau
+1. **Futur bénévole** : Accueil → « Nous contacter » → Contact → message WhatsApp au bureau (tant que Nous rejoindre est en pause)
 2. **Donateur** : Accueil → « Soutenir Taaral Diamalahi » → Taaral Diamalahi → parrainage → WhatsApp
 3. **Fidèle de la diaspora** : Accueil → « Le chantier en direct » → L'Appel (avancement, journal, photos)
 4. **Partenaire / entreprise** : Accueil → L'association (crédibilité, partenaires) → Nous rejoindre → contact
