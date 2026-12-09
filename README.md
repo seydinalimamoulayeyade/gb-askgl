@@ -71,4 +71,4 @@ Hébergement statique gratuit possible sur **Vercel**, **Netlify** ou **GitHub P
 - Historique : création en 1981 (Centenaire), autour de Baye Ndjine Thiaw ; présidences (Abdoulaye Sène en 2022, Baye Atou en 2026)
 - Date du don des tubes par DMI (indiquée 2015)
 - Liste complète des cellules, contacts officiels, numéro de dons
-- Orthographe du logo : « GROUPE BÂCHES » ou « GROUPE BÂCHES »
+- Texte du logo à mettre à jour : « GROUPE BÂCHES »
