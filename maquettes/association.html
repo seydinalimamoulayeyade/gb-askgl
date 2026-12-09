@@ -34,6 +34,10 @@ nav a[aria-current]{color:var(--vert);font-weight:700;text-decoration:underline;
 section{padding:clamp(3rem,7vw,5rem) 0}
 .intro{color:var(--doux);max-width:62ch;margin:1rem 0 0}
 /* Organigramme : la corde relie les pôles */
+.moral{margin:2.5rem auto 0;max-width:540px;text-align:center;background:#fff;border:3px solid var(--or);border-radius:10px;padding:1.2rem 1.4rem}
+.moral h3{font-size:1.6rem;color:var(--vert)}
+.moral .role{opacity:1;color:var(--doux)}
+.moral+.corde+.president{margin-top:0}
 .president{margin:2.5rem auto 0;max-width:420px;text-align:center;background:var(--vert);color:#fff;border-radius:10px;padding:1.4rem}
 .president h3{color:#fff;font-size:1.9rem}
 .role{display:block;font-size:.9rem;opacity:.85}
@@ -89,6 +93,8 @@ footer svg{width:170px}
     <h2>Le bureau</h2>
     <p class="intro">Élu lors de l'Assemblée générale du 26 septembre 2026.</p>
 
+    <div class="moral"><span class="role">Responsable moral</span><h3>Général Baye Ndjine Thiaw Laye</h3><span class="role">Fils de Cherif Abdoulaye Thiaw Laye, 5ᵉ Khalife des Layènes</span></div>
+    <div class="corde" aria-hidden="true"></div>
     <div class="president"><span class="role">Président</span><h3>Atoumane Ngom</h3><span class="role">dit Baye Atou</span></div>
     <div class="corde" aria-hidden="true"></div>
     <div class="poles">
