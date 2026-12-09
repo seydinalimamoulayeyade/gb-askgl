@@ -7,7 +7,7 @@ Accueil  /
 ├── L'association      /association
 ├── L'Appel            /appel
 ├── Galerie            /galerie
-├── Taaral Jamalahi    /taaral-jamalahi
+├── Taaral Diamalahi    /taaral-diamalahi
 ├── Nous rejoindre     /rejoindre
 └── Contact            /contact
 Pied de page : FAQ, partenaires, mentions légales, langue (FR / WO)
@@ -21,7 +21,7 @@ Pied de page : FAQ, partenaires, mentions légales, langue (FR / WO)
 | **L'association** | Légitimité et histoire | Qui sommes-nous · chronologie depuis 1981 · organisation (bureau, commissions) · cellules et carte · partenaires |
 | **L'Appel** | Suivre le chantier, surtout pour la diaspora | Les 3 sites (carte) · avancement par site · journal du chantier · avant / après · chiffres de l'édition |
 | **Galerie** | Mémoire visuelle | Photos filtrables (Montage, Cérémonie, Équipes, Archives) · visionneuse · vidéos |
-| **Taaral Jamalahi** | Collecter pour le projet | Le projet et ses besoins · objectif et collecte · parrainage d'éléments · comment les dons sont utilisés |
+| **Taaral Diamalahi** | Collecter pour le projet | Le projet et ses besoins · objectif et collecte · parrainage d'éléments · comment les dons sont utilisés |
 | **Nous rejoindre** | Recruter | Devenir bénévole (formulaire WhatsApp) · lancer une cellule · entreprises et partenaires |
 | **Contact** | Joindre le bureau | Coordonnées · FAQ · réseaux sociaux |
 
@@ -34,7 +34,7 @@ Pied de page : FAQ, partenaires, mentions légales, langue (FR / WO)
 | Carte des sites et cellules | L'Appel, L'association |
 | Galerie, visionneuse | Galerie (aperçu sur l'accueil) |
 | Avant / après | L'Appel |
-| Parrainage, objectif de collecte | Taaral Jamalahi |
+| Parrainage, objectif de collecte | Taaral Diamalahi |
 | Formulaire bénévole | Nous rejoindre |
 | FAQ | Contact |
 | Partenaires | L'association |
@@ -42,7 +42,7 @@ Pied de page : FAQ, partenaires, mentions légales, langue (FR / WO)
 ## Parcours principaux
 
 1. **Futur bénévole** : Accueil → « Devenir bénévole » → Nous rejoindre → message WhatsApp au bureau
-2. **Donateur** : Accueil → « Soutenir Taaral Jamalahi » → Taaral Jamalahi → parrainage → WhatsApp
+2. **Donateur** : Accueil → « Soutenir Taaral Diamalahi » → Taaral Diamalahi → parrainage → WhatsApp
 3. **Fidèle de la diaspora** : Accueil → « Le chantier en direct » → L'Appel (avancement, journal, photos)
 4. **Partenaire / entreprise** : Accueil → L'association (crédibilité, partenaires) → Nous rejoindre → contact
 
@@ -50,7 +50,7 @@ Pied de page : FAQ, partenaires, mentions légales, langue (FR / WO)
 
 - Menu principal : 6 entrées + bouton « Devenir bénévole » toujours visible
 - Sur mobile : menu replié, bouton bénévole conservé
-- Chaque page se termine par un appel à l'action vers Nous rejoindre ou Taaral Jamalahi
+- Chaque page se termine par un appel à l'action vers Nous rejoindre ou Taaral Diamalahi
 
 ## À valider par le bureau
 
