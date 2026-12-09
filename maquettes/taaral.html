@@ -45,13 +45,7 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 .trois h3{font-size:1.35rem;margin-bottom:.4rem}
 .trois p{margin:0;color:var(--doux)}
 @media (max-width:860px){.trois{grid-template-columns:1fr}}
-.bilan{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
-.bilan>div{background:var(--clair);border-radius:10px;padding:1.6rem}
-.gros{display:block;font-size:2.4rem;font-weight:800;font-stretch:80%;color:var(--vert);line-height:1.1}
-.jauge{height:22px;border:2px solid var(--vert);border-radius:4px;background:#fff;overflow:hidden;margin:1rem 0 .5rem}
-.jauge i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--vert) 0 12px,var(--vert2) 12px 24px)}
 .todo{background:#FFF1B8;color:#6B5300;font-size:.8rem;font-weight:600;padding:.1rem .5rem;border-radius:99px;white-space:nowrap}
-@media (max-width:760px){.bilan{grid-template-columns:1fr}}
 .contrib{background:var(--vert);color:#fff}
 .contrib h2{color:#fff}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2rem}
@@ -100,19 +94,11 @@ footer svg{width:170px}
     </div>
   </div></section>
 
-  <section style="padding-top:0"><div class="wrap">
-    <h2>Où en est le projet</h2>
-    <div class="bilan">
-      <div><span class="todo">À confirmer</span><span class="gros" style="margin-top:.6rem">85 m × 30 m</span><p style="margin:.4rem 0 0">Un grand chapiteau installé à Diamalaye pour l'Appel 2025.</p></div>
-      <div><span class="todo">À renseigner</span><span class="gros" style="margin-top:.6rem" id="pct">0 %</span><div class="jauge"><i id="barre"></i></div><p style="margin:0" id="detail"></p></div>
-    </div>
-  </div></section>
-
   <section class="contrib" id="contribuer"><div class="wrap">
     <h2>Contribuer</h2>
     <p style="max-width:60ch;margin:1rem 0 0;color:#CFE3D7">Chaque contribution, petite ou grande, rapproche Diamalaye d'un équipement durable.</p>
     <div class="modes">
-      <div class="mode"><h3>Orange Money et Wave</h3><div class="num "><span>[numéro retiré]</span><button class="copier" data-v="[numéro retiré]" aria-label="Copier [numéro retiré]">Copier</button></div><div class="num "><span>[numéro retiré]</span><button class="copier" data-v="[numéro retiré]" aria-label="Copier [numéro retiré]">Copier</button></div><small>Numéros sénégalais (+221).</small></div>
+      <div class="mode"><h3>Orange Money et Wave</h3><div class="num "><span>[numéro retiré]</span><button class="copier" data-v="[numéro retiré]" aria-label="Copier [numéro retiré]">Copier</button></div><div class="num "><span>[numéro retiré]</span><button class="copier" data-v="[numéro retiré]" aria-label="Copier [numéro retiré]">Copier</button></div><small>Les deux numéros acceptent Orange Money et Wave (+221).</small></div>
       <div class="mode"><h3>Virement bancaire</h3><div class="num iban"><span>[IBAN retiré]</span><button class="copier" data-v="[IBAN retiré]" aria-label="Copier [IBAN retiré]">Copier</button></div><small>Banque et titulaire du compte <span class="todo">à préciser</span></small></div>
       <div class="mode"><h3>Don en nature</h3><p style="margin:0 0 1rem">Tubes, bâches, cordages, éclairage, transport : contactez le bureau pour organiser votre don.</p><a class="btn" href="#">Contacter le bureau</a></div>
     </div>
@@ -134,11 +120,6 @@ footer svg{width:170px}
   <span>Association pour le Soutien au Khalife Général des Layènes</span>
 </div></footer>
 <script>
-const OBJECTIF={collecte:0,cible:0}; /* montants en FCFA, à renseigner */
-const pct=OBJECTIF.cible?Math.min(100,Math.round(OBJECTIF.collecte/OBJECTIF.cible*100)):0;
-document.getElementById("pct").textContent=OBJECTIF.cible?pct+" %":"Objectif à annoncer";
-document.getElementById("barre").style.width=pct+"%";
-document.getElementById("detail").textContent=OBJECTIF.cible?OBJECTIF.collecte.toLocaleString("fr-FR")+" FCFA réunis sur "+OBJECTIF.cible.toLocaleString("fr-FR")+" FCFA":"Le montant visé et la somme déjà réunie seront affichés ici.";
 document.querySelectorAll(".copier").forEach(b=>b.addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(b.dataset.v);b.textContent="Copié";b.classList.add("ok");setTimeout(()=>{b.textContent="Copier";b.classList.remove("ok")},2000);}
   catch(e){b.textContent="Sélectionnez";}
