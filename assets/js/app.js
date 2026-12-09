@@ -137,7 +137,7 @@ $("#form-benevole").addEventListener("submit", e => {
   const r = $("#b-retour"), nom = $("#b-nom").value.trim();
   if (!nom) { r.className = "aide msg err"; r.textContent = "Indiquez votre prénom et votre nom."; $("#b-nom").focus(); return; }
   const comp = [...document.querySelectorAll(".puces input:checked")].map(c => c.value);
-  const txt = `Bonjour, je souhaite rejoindre le Groupe Bâche.\nNom : ${nom}\nTéléphone : ${$("#b-tel").value || "-"}\nCellule : ${$("#b-cellule").value}\nDisponibilité : ${$("#b-dispo").value}\nCompétences : ${comp.join(", ") || "-"}\n${$("#b-msg").value}`;
+  const txt = `Bonjour, je souhaite rejoindre le Groupe Bâches.\nNom : ${nom}\nTéléphone : ${$("#b-tel").value || "-"}\nCellule : ${$("#b-cellule").value}\nDisponibilité : ${$("#b-dispo").value}\nCompétences : ${comp.join(", ") || "-"}\n${$("#b-msg").value}`;
   const lien = waLien(txt);
   if (!lien) { r.className = "aide msg err"; r.textContent = "Le numéro WhatsApp du bureau n'est pas encore configuré."; return; }
   window.open(lien, "_blank", "noopener"); r.className = "aide msg"; r.textContent = "WhatsApp s'ouvre avec votre message : il ne reste qu'à l'envoyer.";

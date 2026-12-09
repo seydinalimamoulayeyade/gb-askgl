@@ -1,5 +1,5 @@
 /* =====================================================================
-   CONFIGURATION DU SITE ASKGL – GROUPE BÂCHE
+   CONFIGURATION DU SITE ASKGL – GROUPE BÂCHES
    C'est le seul fichier à modifier pour mettre à jour le contenu :
    date de l'Appel, contacts, avancement du chantier, journal, photos, parrainage.
    Les valeurs marquées « exemple: true » sont fictives : passez-les à false une fois remplacées.
@@ -28,7 +28,7 @@ const CONFIG = {
 
   // Journal du chantier (le plus récent en premier)
   journal: [
-    { date: "Mai 2026", titre: "Tabaski", texte: "Le Groupe Bâche offre un mouton au Khalife Général des Layènes." },
+    { date: "Mai 2026", titre: "Tabaski", texte: "Le Groupe Bâches offre un mouton au Khalife Général des Layènes." },
     { date: "Janvier 2026", titre: "146ᵉ Appel", texte: "Chapiteau principal de 3 000 m² à Yoff et structures annexes à Ngor." },
     { date: "Février 2023", titre: "Taaral Jamalahi", texte: "Présentation du projet d'équipement moderne de Diamalaye." },
     { date: "Février 2022", titre: "Début du chantier", texte: "Les travaux du 142ᵉ Appel démarrent à Diamalaye." }
@@ -39,8 +39,8 @@ const CONFIG = {
     { id: "ngor", nom: "Ngor", type: "site", x: 82, y: 180, lx: 70, ly: 222, texte: "Site de l'Appel. Structures annexes installées par nos équipes." },
     { id: "yoff", nom: "Yoff Diamalaye", type: "site", x: 185, y: 150, lx: 165, ly: 124, texte: "Site principal : chapiteau de 3 000 m² en 2026 et cœur du projet Taaral Jamalahi." },
     { id: "camberene", nom: "Cambérène", type: "site", x: 300, y: 143, lx: 318, ly: 182, texte: "Site de l'Appel, où débutent les cérémonies." },
-    { id: "malika", nom: "Malika", type: "cellule", x: 560, y: 152, texte: "Cellule locale du Groupe Bâche." },
-    { id: "rufisque", nom: "Rufisque", type: "cellule", x: 560, y: 330, lx: 640, ly: 322, texte: "Cellule locale du Groupe Bâche." }
+    { id: "malika", nom: "Malika", type: "cellule", x: 560, y: 152, texte: "Cellule locale du Groupe Bâches." },
+    { id: "rufisque", nom: "Rufisque", type: "cellule", x: 560, y: 330, lx: 640, ly: 322, texte: "Cellule locale du Groupe Bâches." }
   ],
 
   cellules: ["Rufisque", "Malika"],

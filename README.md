@@ -1,6 +1,6 @@
-# ASKGL – Groupe Bâche : site vitrine
+# ASKGL – Groupe Bâches : site vitrine
 
-Site vitrine de l'**Association pour le Soutien au Khalife Général des Layènes (ASKGL)**, connue sous le nom de **Groupe Bâche** : les bénévoles qui dressent les tentes et chapiteaux de l'Appel de Seydina Limamou Lahi (PSL) à Yoff Diamalaye, Cambérène et Ngor depuis 1981.
+Site vitrine de l'**Association pour le Soutien au Khalife Général des Layènes (ASKGL)**, connue sous le nom de **Groupe Bâches** : les bénévoles qui dressent les tentes et chapiteaux de l'Appel de Seydina Limamou Lahi (PSL) à Yoff Diamalaye, Cambérène et Ngor depuis 1981.
 
 > **Statut : maquette.** Les textes, contacts, photos et valeurs marquées « exemple » doivent être validés ou remplacés par le bureau de l'ASKGL avant toute mise en ligne publique.
 
@@ -71,4 +71,4 @@ Hébergement statique gratuit possible sur **Vercel**, **Netlify** ou **GitHub P
 - Historique : création en 1981 (Centenaire), autour de Baye Ndjine Thiaw ; présidences (Abdoulaye Sène en 2022, Baye Atou en 2026)
 - Date du don des tubes par DMI (indiquée 2015)
 - Liste complète des cellules, contacts officiels, numéro de dons
-- Orthographe du logo : « GROUPE BACHE » ou « GROUPE BÂCHE »
+- Orthographe du logo : « GROUPE BÂCHES » ou « GROUPE BÂCHES »
