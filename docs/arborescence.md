@@ -1,4 +1,4 @@
-# Arborescence du site ASKGL – Groupe Bâche
+# Arborescence du site ASKGL – Groupe Bâches
 
 Passage d'une page unique à **7 pages**. Positionnement : les autres sites de la communauté montrent l'Appel ; celui-ci montre **ceux qui le rendent possible**.
 
