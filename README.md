@@ -68,7 +68,8 @@ Hébergement statique gratuit possible sur **Vercel**, **Netlify** ou **GitHub P
 
 ## À valider par le bureau
 
-- Historique : création en 1981 (Centenaire), autour de Baye Ndjine Thiaw ; présidences (Abdoulaye Sène en 2022, Baye Atou en 2026)
+- Historique : création en 1981 (Centenaire), autour de Baye Ndjine Thiaw
+- Bureau : élu en Assemblée générale le 26/09/2026, présidé par Atoumane Ngom, dit Baye Atou (voir `maquettes/association.html`)
 - Date du don des tubes par DMI (indiquée 2015)
 - Liste complète des cellules, contacts officiels, numéro de dons
 - Orthographe du logo : « GROUPE BACHE » ou « GROUPE BÂCHE »
