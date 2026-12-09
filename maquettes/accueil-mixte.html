@@ -30,6 +30,7 @@ nav a:hover{color:var(--vert);text-decoration:underline}
 .btn.trait:hover{background:var(--clair)}
 .btn.or{background:var(--or);border-color:var(--or);color:#fff}
 @media (max-width:980px){nav ul{display:none}}
+@media (max-width:520px){.marque{white-space:nowrap;font-size:1rem}.marque svg{width:40px}header .btn{padding:.55rem .9rem;font-size:.92rem;white-space:nowrap}}
 /* Héros */
 .heros{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center;padding:clamp(2.5rem,6vw,5rem) 0}
 .heros h1{font-size:clamp(3rem,8vw,6.4rem);font-weight:800;font-stretch:78%}
@@ -38,7 +39,7 @@ nav a:hover{color:var(--vert);text-decoration:underline}
 .panneau{position:relative;aspect-ratio:4/3.4;border-radius:6px;background:repeating-linear-gradient(90deg,var(--vert) 0 48px,var(--vert2) 48px 96px);display:grid;place-items:end start;padding:1.3rem;color:#fff;outline:2px dashed rgba(255,255,255,.5);outline-offset:-14px}
 .panneau i{position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--or)}
 .panneau .legende{background:rgba(15,42,30,.75);padding:.5rem .8rem;border-radius:6px;font-size:.95rem}
-.panneau svg{position:absolute;inset:18% 15% auto;width:70%}
+.panneau.photo{background:var(--vert) center/cover no-repeat}
 @media (max-width:860px){.heros{grid-template-columns:1fr}}
 /* Prochain Appel */
 .appel{background:var(--vert);color:#fff}
@@ -75,10 +76,11 @@ section{padding:clamp(3rem,7vw,5.5rem) 0}
 @media (max-width:760px){.annee{grid-template-columns:1fr;gap:1rem}}
 /* Galerie */
 .galerie{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:180px 180px;gap:.8rem;margin-top:2rem}
-.galerie div{border-radius:6px;background:var(--vert2);color:#fff;display:flex;align-items:flex-end;padding:.7rem;font-size:.9rem}
-.galerie div:first-child{grid-row:span 2;background:var(--vert)}
-.galerie div:nth-child(3){background:#2F7D5B}
-@media (max-width:760px){.galerie{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,140px)}.galerie div:first-child{grid-column:span 2;grid-row:auto}}
+.galerie figure{margin:0;border-radius:6px;overflow:hidden;position:relative;background:var(--vert2)}
+.galerie img{width:100%;height:100%;object-fit:cover;display:block}
+.galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:.5rem .7rem;font-size:.88rem;color:#fff;background:linear-gradient(transparent,rgba(15,42,30,.85))}
+.galerie figure:first-child{grid-row:span 2}
+@media (max-width:760px){.galerie{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,140px)}.galerie figure:first-child{grid-column:span 2;grid-row:auto}}
 /* Bandeau final */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
 .duo div{border-radius:10px;padding:2.2rem;background:var(--vert);color:#fff}
@@ -92,7 +94,7 @@ footer svg{width:190px}
 </style>
 </head>
 <body>
-<div class="note">Maquette mixte (A « Le chantier » + idées de B) — page d'accueil, à valider. Visuels et chiffres provisoires.</div>
+<div class="note">Maquette mixte (A « Le chantier » + idées de B) — page d'accueil, à valider. Photos du 142ᵉ Appel (2022), chiffres provisoires.</div>
 <div class="frange" aria-hidden="true"></div>
 <header><div class="wrap">
   <a class="marque" href="#"><svg viewBox="250 94 1040 420" aria-hidden="true"><path fill="#04623A" d="M782.8 473.2L777.0 472.9L777.0 303.2L777.0 133.6L781.2 137.6C815.9 170.4 883.3 226.6 933.0 264.2C1015.8 326.8 1109.9 382.3 1197.9 420.4C1213.2 427.1 1246.9 440.0 1248.9 440.0C1249.7 440.0 1250.0 445.3 1250.0 457.1L1250.0 474.1L1139.2 473.8L1028.5 473.5L1028.2 467.3L1027.9 461.0L1013.7 451.7C979.6 429.3 949.3 405.9 914.5 375.1C897.1 359.7 847.2 309.7 833.0 293.5C820.9 279.7 800.7 254.6 793.3 244.2C790.8 240.7 788.6 238.1 788.3 238.4C787.6 239.1 792.7 267.9 796.4 284.6C811.4 350.9 837.3 408.3 877.7 464.9C880.6 469.0 883.0 472.6 883.0 473.0C883.0 473.6 794.5 473.8 782.8 473.2ZM661.3 459.2C679.2 433.2 697.1 400.8 709.3 372.9C719.8 348.5 732.6 309.8 738.5 284.0C742.2 267.9 747.9 238.6 747.4 238.1C747.2 237.9 746.1 238.8 745.0 240.3C743.9 241.7 740.0 246.4 736.2 250.7C732.5 255.1 724.5 264.4 718.5 271.5C661.6 338.4 593.0 399.9 519.2 450.4L505.0 460.1L505.0 466.1L505.0 472.0L397.5 472.0L290.0 472.0L290.2 455.9L290.5 439.9L312.0 431.1C406.8 392.5 526.4 323.8 611.0 259.6C644.8 233.9 669.1 213.7 714.5 173.5C745.3 146.2 756.5 136.4 757.8 135.6C758.7 135.0 759.0 169.0 759.0 303.9L759.0 473.0L705.5 473.0L651.9 473.0L661.3 459.2Z"/></svg>Groupe Bâche</a>
@@ -107,10 +109,10 @@ footer svg{width:190px}
       <p>Depuis 1981, les bénévoles de l'ASKGL plantent les tubes, tendent les bâches et dressent les chapiteaux qui accueillent l'Appel à Yoff Diamalaye, Cambérène et Ngor.</p>
       <div class="actions"><a class="btn plein" href="#">Rejoindre le chantier</a><a class="btn trait" href="#">Soutenir Taaral Jamalahi</a></div>
     </div>
-    <div class="panneau" role="img" aria-label="Emplacement photo : bénévoles au montage du chapiteau">
+    <div class="panneau photo" role="img" aria-label="Un bénévole porte des tubes métalliques sur le sable, face à l'océan" style="background-image:url(../assets/photos/appel-2022/appel-2022-05-tubes-ocean.jpg)">
       <i style="top:14px;left:14px"></i><i style="top:14px;right:14px"></i>
-      <svg viewBox="250 94 1040 420" aria-hidden="true"><path fill="#fff" opacity=".9" d="M782.8 473.2L777.0 472.9L777.0 303.2L777.0 133.6L781.2 137.6C815.9 170.4 883.3 226.6 933.0 264.2C1015.8 326.8 1109.9 382.3 1197.9 420.4C1213.2 427.1 1246.9 440.0 1248.9 440.0C1249.7 440.0 1250.0 445.3 1250.0 457.1L1250.0 474.1L1139.2 473.8L1028.5 473.5L1028.2 467.3L1027.9 461.0L1013.7 451.7C979.6 429.3 949.3 405.9 914.5 375.1C897.1 359.7 847.2 309.7 833.0 293.5C820.9 279.7 800.7 254.6 793.3 244.2C790.8 240.7 788.6 238.1 788.3 238.4C787.6 239.1 792.7 267.9 796.4 284.6C811.4 350.9 837.3 408.3 877.7 464.9C880.6 469.0 883.0 472.6 883.0 473.0C883.0 473.6 794.5 473.8 782.8 473.2ZM661.3 459.2C679.2 433.2 697.1 400.8 709.3 372.9C719.8 348.5 732.6 309.8 738.5 284.0C742.2 267.9 747.9 238.6 747.4 238.1C747.2 237.9 746.1 238.8 745.0 240.3C743.9 241.7 740.0 246.4 736.2 250.7C732.5 255.1 724.5 264.4 718.5 271.5C661.6 338.4 593.0 399.9 519.2 450.4L505.0 460.1L505.0 466.1L505.0 472.0L397.5 472.0L290.0 472.0L290.2 455.9L290.5 439.9L312.0 431.1C406.8 392.5 526.4 323.8 611.0 259.6C644.8 233.9 669.1 213.7 714.5 173.5C745.3 146.2 756.5 136.4 757.8 135.6C758.7 135.0 759.0 169.0 759.0 303.9L759.0 473.0L705.5 473.0L651.9 473.0L661.3 459.2Z"/></svg>
-      <span class="legende">Photo à venir : les bénévoles lèvent le chapiteau de Diamalaye</span>
+      
+      <span class="legende">142ᵉ Appel, 2022 : les tubes arrivent sur le site</span>
     </div>
   </div>
 
@@ -149,8 +151,8 @@ footer svg{width:190px}
 
   <section style="padding-top:0"><div class="wrap">
     <h2>Sur le chantier</h2>
-    <div class="galerie"><div>Photo à venir : pose du premier tube</div><div>Photo à venir : la toile se tend</div><div>Photo à venir : l'équipe cuisine</div><div>Photo à venir : matin de l'Appel</div><div>Photo à venir : archives 1981</div></div>
-    <p><a href="#">Voir toute la galerie</a></p>
+    <div class="galerie"><figure><img src="../assets/photos/appel-2022/appel-2022-04-masse-ocean.jpg" alt="Enfoncer les tubes à la masse, face à l'océan" loading="lazy"><figcaption>Enfoncer les tubes à la masse, face à l'océan</figcaption></figure><figure><img src="../assets/photos/appel-2022/appel-2022-02-bache-bleue.jpg" alt="La bâche se déploie" loading="lazy"><figcaption>La bâche se déploie</figcaption></figure><figure><img src="../assets/photos/appel-2022/appel-2022-09-cordages.jpg" alt="Préparer les cordages" loading="lazy"><figcaption>Préparer les cordages</figcaption></figure><figure><img src="../assets/photos/appel-2022/appel-2022-07-equipe-cordeau.jpg" alt="Aligner les tubes au cordeau" loading="lazy"><figcaption>Aligner les tubes au cordeau</figcaption></figure><figure><img src="../assets/photos/appel-2022/appel-2022-03-equipe-masse.jpg" alt="Le travail d'équipe" loading="lazy"><figcaption>Le travail d'équipe</figcaption></figure></div>
+    <p style="font-size:.9rem;color:var(--doux)">Photos du chantier du 142ᵉ Appel (2022). Crédit photo à préciser. <a href="#">Voir toute la galerie</a></p>
   </div></section>
 
   <section style="padding-top:0"><div class="wrap duo">
