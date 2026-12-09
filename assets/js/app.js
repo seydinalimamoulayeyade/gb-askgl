@@ -121,7 +121,7 @@ function majParrain() {
     if (qte[el.id]) lignes.push(`- ${qte[el.id]} × ${el.nom}`); });
   $("#parrain-total").textContent = fmt(total) + " FCFA";
   const btn = $("#parrain-envoyer");
-  const lien = waLien(`Bonjour, je souhaite soutenir Taaral Jamalahi :\n${lignes.join("\n")}\nTotal indicatif : ${fmt(total)} FCFA`);
+  const lien = waLien(`Bonjour, je souhaite soutenir Taaral Diamalahi :\n${lignes.join("\n")}\nTotal indicatif : ${fmt(total)} FCFA`);
   if (!lignes.length) { btn.setAttribute("aria-disabled", "true"); btn.style.opacity = .5; btn.removeAttribute("href"); $("#parrain-info").textContent = "Ajoutez au moins un élément."; }
   else if (!lien) { btn.setAttribute("aria-disabled", "true"); btn.style.opacity = .5; btn.removeAttribute("href"); $("#parrain-info").textContent = "Le numéro WhatsApp du bureau n'est pas encore configuré."; }
   else { btn.removeAttribute("aria-disabled"); btn.style.opacity = 1; btn.href = lien; $("#parrain-info").textContent = ""; }

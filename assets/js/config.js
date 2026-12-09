@@ -30,14 +30,14 @@ const CONFIG = {
   journal: [
     { date: "Mai 2026", titre: "Tabaski", texte: "Le Groupe Bâche offre un mouton au Khalife Général des Layènes." },
     { date: "Janvier 2026", titre: "146ᵉ Appel", texte: "Chapiteau principal de 3 000 m² à Yoff et structures annexes à Ngor." },
-    { date: "Février 2023", titre: "Taaral Jamalahi", texte: "Présentation du projet d'équipement moderne de Diamalaye." },
+    { date: "Février 2023", titre: "Taaral Diamalahi", texte: "Présentation du projet d'équipement moderne de Diamalaye." },
     { date: "Février 2022", titre: "Début du chantier", texte: "Les travaux du 142ᵉ Appel démarrent à Diamalaye." }
   ],
 
   // Lieux de la carte : type "site" (Appel) ou "cellule"
   lieux: [
     { id: "ngor", nom: "Ngor", type: "site", x: 82, y: 180, lx: 70, ly: 222, texte: "Site de l'Appel. Structures annexes installées par nos équipes." },
-    { id: "yoff", nom: "Yoff Diamalaye", type: "site", x: 185, y: 150, lx: 165, ly: 124, texte: "Site principal : chapiteau de 3 000 m² en 2026 et cœur du projet Taaral Jamalahi." },
+    { id: "yoff", nom: "Yoff Diamalaye", type: "site", x: 185, y: 150, lx: 165, ly: 124, texte: "Site principal : chapiteau de 3 000 m² en 2026 et cœur du projet Taaral Diamalahi." },
     { id: "camberene", nom: "Cambérène", type: "site", x: 300, y: 143, lx: 318, ly: 182, texte: "Site de l'Appel, où débutent les cérémonies." },
     { id: "malika", nom: "Malika", type: "cellule", x: 560, y: 152, texte: "Cellule locale du Groupe Bâche." },
     { id: "rufisque", nom: "Rufisque", type: "cellule", x: 560, y: 330, lx: 640, ly: 322, texte: "Cellule locale du Groupe Bâche." }
@@ -59,7 +59,7 @@ const CONFIG = {
     { src: "", legende: "Archives : le chantier dans les années 1990", categorie: "Archives", taille: "large" }
   ],
 
-  // Projet Taaral Jamalahi
+  // Projet Taaral Diamalahi
   objectif: { exemple: true, collecte: 0, cible: 0, unite: "FCFA" },
 
   // Éléments à parrainer (prix en FCFA). exemple:true affiche le badge « Prix d'exemple »
