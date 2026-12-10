@@ -4,3 +4,7 @@ Thumbs.db
 .netlify
 node_modules/
 *.log
+
+# Scripts de maintenance locaux (issues et PR GitHub)
+nettoyer-attribution.py
+reparer-accents.py
