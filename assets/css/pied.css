@@ -17,4 +17,14 @@ footer.pied .pied-bas{display:flex;flex-wrap:wrap;justify-content:space-between;
 footer.pied .pied-bas p{margin:0}
 footer.pied .pied-bas a{text-decoration:underline}
 @media (max-width:860px){footer.pied .pied-grille{grid-template-columns:1fr 1fr}footer.pied .pied-asso{grid-column:1/-1}}
-@media (max-width:520px){footer.pied .pied-grille{grid-template-columns:1fr;gap:2rem}footer.pied ul{grid-template-columns:1fr 1fr;column-gap:1rem}}
+/* Mobile : version légère, le Menu de l'en-tête donne déjà toutes les pages */
+@media (max-width:520px){
+  footer.pied{margin-top:2rem}
+  footer.pied .pied-grille{grid-template-columns:1fr;gap:1.2rem;padding:2rem 0 1.4rem}
+  footer.pied .pied-liens,footer.pied .pied-option,footer.pied .pied-joindre .pied-titre{display:none}
+  footer.pied svg{width:110px}
+  footer.pied .pied-joindre{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}
+  footer.pied .pied-joindre p{margin:0}
+  footer.pied .pied-bas{display:block;font-size:.85rem}
+  footer.pied .pied-bas p+p{margin-top:.3rem}
+}
