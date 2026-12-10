@@ -140,7 +140,7 @@ footer svg{width:190px}
   <section><div class="wrap">
     <h2>Ce que nous faisons</h2>
     <div class="missions">
-      <article><h3>Abriter</h3><p>Montage et démontage des tentes et chapiteaux sur les trois sites de l'Appel, et toute l'année pour les Nianes et les Chants.</p></article>
+      <article><h3>Abriter</h3><p>Montage et démontage des tentes et chapiteaux sur les trois sites de l'Appel, et toute l'année pour les Nianes, les Chants et l'Appel de la Jeunesse.</p></article>
       <article><h3>Nourrir</h3><p>Notre service de restauration prépare les repas des équipes pendant tout le chantier.</p></article>
       <article><h3>Équiper</h3><p>Avec Taaral Diamalahi, nous dotons Diamalaye de bâches modernes et durables.</p></article>
     </div>
@@ -197,7 +197,7 @@ footer svg{width:190px}
   if (!e) return;
   const n = Math.round((e.d - auj) / 864e5), mois = e.d.toLocaleDateString("fr-FR", {month: "long"});
   z.innerHTML = `<div class="j">${e.d.getDate()}<small>${mois}</small></div>
-    <div><p>Prochain rendez-vous, ${n === 0 ? "aujourd'hui" : n === 1 ? "demain" : "dans " + n + " jours"}</p><h3>${e.titre}</h3><p>${e.type === "niane" ? "Niane" : "Chant"}, ${e.lieu}</p></div>
+    <div><p>Prochain rendez-vous, ${n === 0 ? "aujourd'hui" : n === 1 ? "demain" : "dans " + n + " jours"}</p><h3>${e.titre}</h3><p>${{niane: "Niane", chant: "Chant", appel: "Appel"}[e.type]}, ${e.lieu}</p></div>
     <a class="btn plein" href="agenda.html">Voir l'agenda</a>`;
   document.getElementById("rdv-zone").hidden = false;
 })();
