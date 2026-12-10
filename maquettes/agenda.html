@@ -61,11 +61,11 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 .appel-rappel{margin:1.2rem 0 0;color:var(--doux)}
 .appel-rappel a{color:var(--vert);font-weight:650}
 .type{display:inline-block;font-size:.85rem;font-weight:700;padding:.1rem .55rem;border-radius:99px;border:2px solid currentColor}
-.prochain-rdv .type{color:var(--or2)}
+.prochain-rdv .type{color:#F0CC5A}
 .filtres{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem}
 .filtres button{font:inherit;font-weight:600;background:#fff;color:var(--vert);border:2px solid var(--vert);border-radius:99px;padding:.4rem 1rem;cursor:pointer}
 .filtres button[aria-pressed="true"]{background:var(--vert);color:#fff}
-.filtres span{opacity:.7;font-weight:500}
+.filtres span{font-weight:500}
 .mois{font-size:1.1rem;color:var(--doux);font-weight:650;margin:2rem 0 .4rem;text-transform:capitalize}
 ol.evts{list-style:none;margin:0;padding:0}
 .evt{display:grid;grid-template-columns:4.5rem 1fr;gap:1.2rem;align-items:center;padding:1rem 0;border-top:2px dashed #BFD3C6}
@@ -78,7 +78,8 @@ ol.evts{list-style:none;margin:0;padding:0}
 .evt .type.chant{color:#8A6A08}
 .evt .type.appel{color:var(--encre)}
 .evt .vers{font-style:italic}
-.passes .evt{opacity:.55}
+.passes .evt h3,.passes .evt p,.passes .evt .type,.passes .evt .date{color:var(--doux)}
+.passes .evt .date{border-color:#AFC3B7}
 .vide{background:var(--clair);border-radius:6px;padding:1.2rem 1.4rem}
 .source{font-size:.9rem;color:var(--doux);margin-top:2rem}
 footer{background:var(--encre);color:#CFE3D7;padding:2.2rem 0}
