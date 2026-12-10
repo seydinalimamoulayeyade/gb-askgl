@@ -22,14 +22,18 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .marque svg{width:54px}
 nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
 nav a{text-decoration:none;font-weight:500}
-nav a:hover{color:var(--vert);text-decoration:underline}
+@media (hover:hover){nav a:hover{color:var(--vert);text-decoration:underline}}
 .btn{display:inline-block;text-decoration:none;font-weight:700;padding:.8rem 1.4rem;border-radius:8px;border:2px solid var(--vert)}
 .btn.plein{background:var(--vert);color:#fff}
 .btn.plein:hover{background:var(--vert2)}
 .btn.trait{color:var(--vert)}
 .btn.trait:hover{background:var(--clair)}
 .btn.or{background:var(--or);border-color:var(--or);color:#fff}
-@media (max-width:1120px){header .wrap{flex-wrap:wrap}nav{order:3;width:100%;overflow-x:auto}nav ul{gap:1.2rem;white-space:nowrap;padding-bottom:.3rem}}
+.menu-btn{display:none;align-items:center;gap:.55rem;font:inherit;font-weight:700;color:var(--vert);background:#fff;border:2px solid var(--vert);border-radius:8px;padding:.5rem .85rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu-btn span{width:18px;height:2px;background:currentColor;box-shadow:0 -6px currentColor,0 6px currentColor}
+.menu-btn[aria-expanded="true"]{background:var(--clair)}.menu-btn[aria-expanded="true"] span{display:none}
+@media (max-width:1120px){header .wrap{flex-wrap:wrap}header .btn{order:1;margin-left:auto}.menu-btn{display:inline-flex;order:2}nav{order:3;width:100%;display:none}nav.ouvert{display:block}nav ul{flex-direction:column;gap:0;padding:.3rem 0 .6rem}nav li a{display:block;padding:.8rem 0;border-top:1px solid #DDE8E1;font-size:1.1rem}}
+@media (max-width:520px){header .btn{display:none}}
 @media (max-width:520px){.marque{white-space:nowrap;font-size:1rem}.marque svg{width:40px}header .btn{padding:.55rem .9rem;font-size:.92rem;white-space:nowrap}}
 /* Héros */
 .heros{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center;padding:clamp(2.5rem,6vw,5rem) 0}
@@ -108,13 +112,21 @@ footer svg{width:190px}
 </style>
 </head>
 <body>
-<div class="note">Maquette mixte (A « Le chantier » + idées de B) — page d'accueil, à valider. Photos du 142ᵉ Appel (2022), chiffres provisoires.</div>
+<div class="note">Maquette — page d'accueil. Photos Layene Digital (2022) et Groupe Bâche ; chiffres provisoires.</div>
 <div class="frange" aria-hidden="true"></div>
 <header><div class="wrap">
   <a class="marque" href="accueil-mixte.html"><svg viewBox="250 94 1040 420" aria-hidden="true"><path fill="#04623A" d="M782.8 473.2L777.0 472.9L777.0 303.2L777.0 133.6L781.2 137.6C815.9 170.4 883.3 226.6 933.0 264.2C1015.8 326.8 1109.9 382.3 1197.9 420.4C1213.2 427.1 1246.9 440.0 1248.9 440.0C1249.7 440.0 1250.0 445.3 1250.0 457.1L1250.0 474.1L1139.2 473.8L1028.5 473.5L1028.2 467.3L1027.9 461.0L1013.7 451.7C979.6 429.3 949.3 405.9 914.5 375.1C897.1 359.7 847.2 309.7 833.0 293.5C820.9 279.7 800.7 254.6 793.3 244.2C790.8 240.7 788.6 238.1 788.3 238.4C787.6 239.1 792.7 267.9 796.4 284.6C811.4 350.9 837.3 408.3 877.7 464.9C880.6 469.0 883.0 472.6 883.0 473.0C883.0 473.6 794.5 473.8 782.8 473.2ZM661.3 459.2C679.2 433.2 697.1 400.8 709.3 372.9C719.8 348.5 732.6 309.8 738.5 284.0C742.2 267.9 747.9 238.6 747.4 238.1C747.2 237.9 746.1 238.8 745.0 240.3C743.9 241.7 740.0 246.4 736.2 250.7C732.5 255.1 724.5 264.4 718.5 271.5C661.6 338.4 593.0 399.9 519.2 450.4L505.0 460.1L505.0 466.1L505.0 472.0L397.5 472.0L290.0 472.0L290.2 455.9L290.5 439.9L312.0 431.1C406.8 392.5 526.4 323.8 611.0 259.6C644.8 233.9 669.1 213.7 714.5 173.5C745.3 146.2 756.5 136.4 757.8 135.6C758.7 135.0 759.0 169.0 759.0 303.9L759.0 473.0L705.5 473.0L651.9 473.0L661.3 459.2Z"/></svg>Groupe Bâche</a>
-  <nav aria-label="Navigation principale"><ul><li><a href="association.html">L'association</a></li><li><a href="appel.html">L'Appel</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="taaral.html">Taaral Diamalahi</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>Menu</button>
+  <nav id="menu" aria-label="Navigation principale"><ul><li><a href="association.html">L'association</a></li><li><a href="appel.html">L'Appel</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="taaral.html">Taaral Diamalahi</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
   <a class="btn plein" href="contact.html">Nous contacter</a>
 </div></header>
+<script>
+document.querySelector(".menu-btn").addEventListener("click", e => {
+  const ouvert = document.getElementById("menu").classList.toggle("ouvert");
+  e.currentTarget.setAttribute("aria-expanded", ouvert);
+  e.currentTarget.lastChild.textContent = ouvert ? "Fermer" : "Menu";
+});
+</script>
 
 <main>
   <div class="wrap heros">
