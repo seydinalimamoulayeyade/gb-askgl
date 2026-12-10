@@ -1,83 +1,84 @@
 # ASKGL – Groupe Bâche : site vitrine
 
-Site vitrine de l'**Association pour le Soutien au Khalife Général des Layènes (ASKGL)**, connue sous le nom de **Groupe Bâche** : les bénévoles qui dressent les tentes et chapiteaux de l'Appel de Seydina Limamou Lahi (PSL) à Yoff Diamalaye, Cambérène et Ngor depuis 1981.
+Site vitrine de l'**Association pour le Soutien au Khalife Général des Layènes (ASKGL)**, connue sous le nom de **Groupe Bâche** : les bénévoles qui dressent les tentes et chapiteaux de l'Appel de Seydina Limamou Lahi (PSL) à Yoff Diamalaye, Cambérène et Ngor depuis 1981, ainsi que ceux des Nianes, des programmes de Chant et de l'Appel de la Jeunesse.
 
-> **Statut : maquette.** Les textes, contacts, photos et valeurs marquées « exemple » doivent être validés ou remplacés par le bureau de l'ASKGL avant toute mise en ligne publique.
+> **Statut : maquettes à valider par le bureau.** Les textes, contacts et valeurs marquées « exemple » ou « à préciser » doivent être validés ou complétés avant la mise en ligne définitive.
+
+**En ligne : https://seydinalimamoulayeyade.github.io/gb-askgl/** (GitHub Pages, publié depuis `main`).
+
+## Les pages
+
+| Page | Fichier | Contenu |
+|---|---|---|
+| Accueil | `maquettes/accueil-mixte.html` | Accroche vidéo, missions, chantier en direct, prochain rendez-vous, histoire, photos |
+| L'association | `maquettes/association.html` | Responsable moral, bureau élu le 26/09/2026, commissions, cellules |
+| L'Appel | `maquettes/appel.html` | Les trois sites, avancement, journal du chantier |
+| Agenda | `maquettes/agenda.html` | Nianes, Chants et Appel de la Jeunesse de l'année |
+| Galerie | `maquettes/galerie.html` | Photos et vidéos filtrables, visionneuse |
+| Taaral Diamalahi | `maquettes/taaral.html` | Le projet et comment contribuer |
+| Contact | `maquettes/contact.html` | Coordonnées du bureau, message WhatsApp, questions fréquentes |
+
+La page « Nous rejoindre » est en pause, le temps de connaître le format d'adhésion : les boutons bénévoles mènent vers Contact.
+
+Archives (non reliées au menu) : `accueil-a.html`, `accueil-b.html`, `v1-ocean.html`, `v2-toile.html`, `v3-modules.html`, `v4-page-unique.html`.
 
 ## Aperçu local
 
-Le site est 100 % statique (HTML, CSS, JavaScript, sans dépendance ni compilation).
+Le site est 100 % statique (HTML, CSS, JavaScript), sans dépendance ni compilation. Ouvrir `maquettes/accueil-mixte.html` dans un navigateur suffit. Pour tester comme en ligne :
 
 ```bash
-# depuis la racine du dépôt
+# depuis le dossier parent du dépôt
 python3 -m http.server 8000
-# puis ouvrir http://localhost:8000
+# puis ouvrir http://localhost:8000/gb-askgl/
 ```
-
-Un simple double-clic sur `index.html` fonctionne aussi.
 
 ## Structure
 
 ```
 index.html              Redirige vers maquettes/accueil-mixte.html
+404.html                Page « introuvable » de GitHub Pages
+maquettes/              Les pages (chacune contient ses styles)
 assets/
-  css/styles.css        Styles (charte : vert #04623A, or #C19116)
-  js/config.js          ⚠️ CONTENU À METTRE À JOUR (voir ci-dessous)
-  js/app.js             Logique des modules (pas besoin d'y toucher)
+  js/agenda.js          Événements de l'Agenda (voir ci-dessous)
   logo/                 Logos vectoriels SVG (complet / symbole ; vert, noir, blanc, or)
-  photos/               Photos de la galerie
-  favicon*.png/.svg     Icônes du site
-  og-image.png          Image affichée lors d'un partage (WhatsApp, Facebook)
+  photos/               appel-2022 (Layene Digital), appel-2023 (Diamalahi Events), chantier ; crédits dans CREDITS.md
+  videos/               Vidéos du chantier (MP4) et leurs images d'aperçu
+  favicon*, og-image.png  Icônes et image de partage (WhatsApp, Facebook)
+  css/, js/app.js, js/config.js  Utilisés seulement par l'archive v4
 brand/                  Kit logo : PNG haute définition, originaux, mode d'emploi
-maquettes/              Maquettes des pages (point d'entrée : accueil-mixte.html)
+docs/arborescence.md    Plan du site et parcours
 ```
-
-## Parcourir les maquettes
-
-En ligne : **https://seydinalimamoulayeyade.github.io/gb-askgl/** (redirige vers l'accueil des maquettes).
-
-En local, ouvrir **`maquettes/accueil-mixte.html`** dans un navigateur : le menu relie les six pages (Accueil, L'association, L'Appel, Galerie, Taaral Diamalahi, Contact). La page « Nous rejoindre » est en pause : les boutons bénévoles mènent vers Contact.
-
-Archives : `accueil-a.html`, `accueil-b.html`, `v1-ocean.html`, `v2-toile.html`, `v3-modules.html`, `v4-page-unique.html` (ancien site d'une seule page, configuré par `assets/js/config.js`).
 
 ## Mettre à jour le contenu
 
-Tout se fait dans **`assets/js/config.js`** :
-
-| Clé | Rôle |
+| Quoi | Où |
 |---|---|
-| `prochainAppel` | Date et heure du prochain Appel (`"2027-01-20T08:00"`), ou `null` → « date annoncée prochainement » |
-| `whatsapp` | Numéro du bureau au format international sans `+` (ex. `"221770000000"`). Active les boutons WhatsApp |
-| `contact` | Téléphone, e-mail, adresse du siège, lien Facebook |
-| `avancement` | Pourcentage et état de chaque site pendant le chantier |
-| `journal` | Actualités du chantier (la plus récente en premier) |
-| `lieux`, `cellules` | Points de la carte et liste des cellules |
-| `photos` | Galerie : `src` = `"assets/photos/nom.jpg"`, `legende`, `categorie`, `taille` (`"grand"`, `"large"` ou `""`) |
-| `objectif` | Collecte Taaral Diamalahi : montant réuni / montant visé |
-| `parrainage` | Éléments à parrainer et leurs prix |
+| Agenda d'une nouvelle année | `assets/js/agenda.js` : changer `annee` et remplacer la liste `evenements` (`[date, type, intitulé, lieu, approximative]`, type `niane`, `chant` ou `appel`). L'accueil et l'Agenda se mettent à jour seuls |
+| Numéro WhatsApp du bureau | `maquettes/contact.html` : `BUREAU_WHATSAPP = "221XXXXXXXXX"` ; puis les champs « à préciser » de la fiche du bureau |
+| Numéros et coordonnées de contribution | `maquettes/taaral.html`, section « Contribuer » |
+| Bureau, commissions, cellules | `maquettes/association.html` |
+| Photos et vidéos de la Galerie | `maquettes/galerie.html`, tableau `MEDIAS` : `[type, chemin, légende, catégorie, source]` |
 
-Les blocs marqués `exemple: true` affichent un badge jaune « Exemple » : passez-les à `false` une fois les vraies valeurs saisies.
+Pour tester l'Agenda à une autre date : `agenda.html?date=2027-01-15`.
 
 ### Ajouter des photos
 
-1. Redimensionner les photos à **1600 px** de large maximum (format JPG, ~300 Ko).
-2. Les déposer dans `assets/photos/`.
-3. Renseigner le chemin dans `config.js`, par exemple `src: "assets/photos/montage-2026-01.jpg"`.
+1. Redimensionner à **1000 px** de large environ (JPG, 100 à 150 Ko).
+2. Les déposer dans `assets/photos/<dossier>/` et compléter son `CREDITS.md` si elles viennent d'un tiers.
+3. Ajouter une ligne au tableau `MEDIAS` de la Galerie.
 
-N'utiliser que des photos dont l'association détient les droits, et avec l'accord des personnes reconnaissables.
+N'utiliser que des photos dont l'association détient les droits ou que la communauté autorise, en créditant la source.
 
-## Modules
+## Contributions
 
-Compte à rebours jusqu'au prochain Appel, avancement du chantier par site, journal du chantier, carte des sites et cellules, galerie filtrable avec visionneuse, comparateur avant/après, projet Taaral Diamalahi avec parrainage (envoi WhatsApp), formulaire bénévole (envoi WhatsApp, aucune donnée stockée par le site), FAQ, partenaires, contact.
+Chaque changement passe par une issue, puis une PR qui la ferme (`Closes #N`), de moins de 200 lignes.
 
-## Mise en ligne
+## À valider ou compléter par le bureau
 
-Hébergement statique gratuit possible sur **Vercel**, **Netlify** ou **GitHub Pages** : publier la racine du dépôt, sans commande de build.
-
-## À valider par le bureau
-
-- Historique : création en 1981 (Centenaire), autour de Baye Ndjine Thiaw
-- Bureau : élu en Assemblée générale le 26/09/2026, présidé par Atoumane Ngom, dit Baye Atou (voir `maquettes/association.html`)
-- Date du don des tubes par DMI (indiquée 2015)
-- Liste complète des cellules, contacts officiels, numéro de dons
+- Contact : téléphone et WhatsApp du bureau, e-mail, adresse
+- Taaral Diamalahi : banque et titulaire du compte
+- L'association : noms complets de Moussa (Culture) et de Mame Babacar (adjoint Finances), durée du mandat, liste des cellules et responsables (issue #20)
+- Agenda : calendrier fédéral 2027
+- Nous rejoindre : format d'adhésion
+- Historique : date du don des tubes par DMI (indiquée 2015)
 - Orthographe du logo : « GROUPE BACHE » ou « GROUPE BÂCHE »
