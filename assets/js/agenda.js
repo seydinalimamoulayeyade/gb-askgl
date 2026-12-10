@@ -1,7 +1,7 @@
-/* Agenda du Groupe Bâche : Nianes et programmes de Chant où l'association monte les tentes.
+/* Agenda du Groupe Bâche : Nianes, programmes de Chant et Appel de la Jeunesse, où l'association monte les tentes.
    Source : calendrier des activités, Commission d'organisation du Groupement central des Layènes.
    Pour une nouvelle année : changer `annee` et remplacer la liste.
-   [date AAAA-MM-JJ, type ("niane" ou "chant"), intitulé, lieu, approximative (true = « Vers », calendrier lunaire)] */
+   [date AAAA-MM-JJ, type ("niane", "chant" ou "appel"), intitulé, lieu, approximative (true = « Vers », calendrier lunaire)] */
 window.AGENDA = {
   annee: 2026,
   source: "Calendrier des activités 2026, Commission d'organisation du Groupement central des Layènes",
@@ -27,6 +27,7 @@ window.AGENDA = {
     ["2026-11-21", "niane", "Nianou Doudou Laye Seny", "Cambérène", false],
     ["2026-11-28", "chant", "Chant famille Baye Selle Mbengue", "Dakar", false],
     ["2026-12-05", "niane", "Nianou Mame Babacar Laye", "Yoff", true],
-    ["2026-12-19", "niane", "Nianou Cherif Ousseynou Laye", "Cambérène", false]
+    ["2026-12-19", "niane", "Nianou Cherif Ousseynou Laye", "Cambérène", false],
+    ["2026-12-25", "appel", "Appel de la Jeunesse", "Cambérène", false]
   ]
 };

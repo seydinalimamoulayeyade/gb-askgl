@@ -60,6 +60,7 @@ ol.evts{list-style:none;margin:0;padding:0}
 .evt p{margin:0;color:var(--doux);font-size:.95rem}
 .evt .type{color:var(--vert);margin-right:.4rem}
 .evt .type.chant{color:#8A6A08}
+.evt .type.appel{color:var(--encre)}
 .evt .vers{font-style:italic}
 .passes .evt{opacity:.55}
 .vide{background:var(--clair);border-radius:6px;padding:1.2rem 1.4rem}
@@ -83,7 +84,7 @@ footer svg{width:170px}
 <main>
   <div class="bandeau"><div class="wrap">
     <h1>Agenda</h1>
-    <p>L'Appel n'est pas notre seul chantier. Toute l'année, le Groupe Bâche monte les tentes des Nianes et des programmes de Chant de la communauté.</p>
+    <p>L'Appel n'est pas notre seul chantier. Toute l'année, le Groupe Bâche monte les tentes des Nianes, des programmes de Chant et de l'Appel de la Jeunesse.</p>
   </div></div>
 
   <section><div class="wrap">
@@ -107,8 +108,8 @@ footer svg{width:170px}
 <script src="../assets/js/agenda.js"></script>
 <script>
 const {annee, source, evenements} = window.AGENDA;
-const TYPES = {tout: "Tout", niane: "Nianes", chant: "Chants"};
-const NOM = {niane: "Niane", chant: "Chant"};
+const TYPES = {tout: "Tout", niane: "Nianes", chant: "Chants", appel: "Appel de la Jeunesse"};
+const NOM = {niane: "Niane", chant: "Chant", appel: "Appel"};
 const p = new URLSearchParams(location.search).get("date");          /* ?date=AAAA-MM-JJ pour tester */
 const auj = p ? jour(p) : new Date(new Date().toDateString());
 let filtre = "tout";
