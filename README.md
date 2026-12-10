@@ -19,7 +19,7 @@ Un simple double-clic sur `index.html` fonctionne aussi.
 ## Structure
 
 ```
-index.html              Page unique du site
+index.html              Redirige vers maquettes/accueil-mixte.html
 assets/
   css/styles.css        Styles (charte : vert #04623A, or #C19116)
   js/config.js          ⚠️ CONTENU À METTRE À JOUR (voir ci-dessous)
@@ -34,9 +34,11 @@ maquettes/              Maquettes des pages (point d'entrée : accueil-mixte.htm
 
 ## Parcourir les maquettes
 
-Ouvrir **`maquettes/accueil-mixte.html`** dans un navigateur : le menu relie les six pages (Accueil, L'association, L'Appel, Galerie, Taaral Diamalahi, Contact). La page « Nous rejoindre » est en pause : les boutons bénévoles mènent vers Contact.
+En ligne : **https://seydinalimamoulayeyade.github.io/gb-askgl/** (redirige vers l'accueil des maquettes).
 
-Archives : `accueil-a.html`, `accueil-b.html`, `v1-ocean.html`, `v2-toile.html`, `v3-modules.html`.
+En local, ouvrir **`maquettes/accueil-mixte.html`** dans un navigateur : le menu relie les six pages (Accueil, L'association, L'Appel, Galerie, Taaral Diamalahi, Contact). La page « Nous rejoindre » est en pause : les boutons bénévoles mènent vers Contact.
+
+Archives : `accueil-a.html`, `accueil-b.html`, `v1-ocean.html`, `v2-toile.html`, `v3-modules.html`, `v4-page-unique.html` (ancien site d'une seule page, configuré par `assets/js/config.js`).
 
 ## Mettre à jour le contenu
 
