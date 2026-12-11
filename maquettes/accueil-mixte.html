@@ -112,15 +112,24 @@ section{padding:clamp(3rem,7vw,5.5rem) 0}
 .chantier{background:var(--clair)}
 .chantier .wrap{display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:center}
 .fiches{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.fiches div{background:#fff;border:2px solid var(--vert);border-radius:6px;padding:1rem 1.1rem}
-.fiches h3{font-size:1.15rem;margin-bottom:.5rem}
+.fiches details{background:#fff;border:2px solid var(--vert);border-radius:6px;padding:1rem 1.1rem}
+.fiches summary{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;list-style:none;color:var(--doux);font-size:.875rem}
+.fiches summary::-webkit-details-marker{display:none}
+.fiches .avance{margin-left:auto;text-align:right}
+@media (min-width:1001px){.fiches .avance{display:none}}
+.fiches h3{font-size:1.15rem;margin:0}
+.fiches details[open] summary{margin-bottom:.5rem}
+.fiches summary:focus-visible{outline:3px solid var(--or);outline-offset:4px;border-radius:2px}
 .fiches ul{list-style:none;margin:0;padding:0;font-size:.95rem}
 .fiches li{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.35rem 0;border-bottom:1px dashed #BFD3C6}
 .fiches li:last-child{border-bottom:0}
 .fiches .etat{flex:none;font-size:.875rem;font-weight:700;line-height:1.4;padding:0 .6rem;border-radius:99px;border:2px solid #8FA59A;color:var(--doux)}
 .fiches li.fait .etat{background:var(--vert);border-color:var(--vert);color:#fff}
 .fiches .maj{font-size:.85rem;color:var(--doux);margin:.8rem 0 0}
-@media (max-width:1000px){.fiches{grid-template-columns:1fr}}
+@media (max-width:1000px){.fiches{grid-template-columns:1fr}
+  .fiches summary{cursor:pointer;min-height:2.75rem;align-items:center}
+  .fiches summary::after{content:"+";font-size:1.4rem;font-weight:700;color:var(--vert);line-height:1}
+  .fiches details[open] summary::after{content:"–"}}
 .exemple{background:#FFF1B8;color:#6B5300;font-size:.875rem;font-weight:600;padding:.1rem .5rem;border-radius:99px;margin-left:.4rem;vertical-align:middle}
 @media (max-width:860px){.chantier .wrap{grid-template-columns:1fr}}
 /* 1981 */
@@ -238,9 +247,9 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
     <div>
       <h3 style="margin-bottom:1rem">Fiche de chantier <span class="exemple">Exemple</span></h3>
       <div class="fiches">
-        <div><h3>Yoff Diamalaye</h3><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li class="fait">Tubes plantés <span class="etat">Fait</span></li><li class="fait">Chapiteau dressé <span class="etat">Fait</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></div>
-        <div><h3>Cambérène</h3><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li class="fait">Tubes plantés <span class="etat">Fait</span></li><li>Toiles tendues <span class="etat">À venir</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></div>
-        <div><h3>Ngor</h3><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li>Tubes plantés <span class="etat">À venir</span></li><li>Structures annexes <span class="etat">À venir</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></div>
+        <details open><summary><h3>Yoff Diamalaye</h3><span class="avance"></span></summary><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li class="fait">Tubes plantés <span class="etat">Fait</span></li><li class="fait">Chapiteau dressé <span class="etat">Fait</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></details>
+        <details open><summary><h3>Cambérène</h3><span class="avance"></span></summary><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li class="fait">Tubes plantés <span class="etat">Fait</span></li><li>Toiles tendues <span class="etat">À venir</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></details>
+        <details open><summary><h3>Ngor</h3><span class="avance"></span></summary><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li>Tubes plantés <span class="etat">À venir</span></li><li>Structures annexes <span class="etat">À venir</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></details>
       </div>
       <p class="maj">Mise à jour par le bureau à chaque étape franchie.</p>
     </div>
@@ -295,6 +304,13 @@ document.querySelectorAll("video").forEach(v=>{
 </script>
 <script>
 /* Compte à rebours vers le 147ᵉ Appel */
+/* Fiches de chantier : avancement en résumé ; sur téléphone, seule la première reste ouverte */
+const fiches = [...document.querySelectorAll(".fiches details")];
+fiches.forEach(d => { const f = d.querySelectorAll("li.fait").length; d.querySelector(".avance").textContent = `${f} étape${f > 1 ? "s faites" : " faite"} sur ${d.querySelectorAll("li").length}`; });
+const large = matchMedia("(min-width:1001px)");
+const plier = () => fiches.forEach((d, n) => d.open = large.matches || n === 0);
+plier(); large.addEventListener("change", plier);
+fiches.forEach(d => d.querySelector("summary").addEventListener("click", e => { if (large.matches) e.preventDefault(); }));
 document.querySelectorAll("[data-compte]").forEach(e => {
   const n = Math.round((new Date(e.dataset.compte + "T00:00") - new Date(new Date().toDateString())) / 864e5);
   e.textContent = n > 1 ? `Dans ${n} jours` : n === 1 ? "Demain" : n >= -1 ? "En ce moment" : "";
