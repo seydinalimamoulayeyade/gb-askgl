@@ -1,6 +1,6 @@
 /* Pied de page commun aux maquettes : le bas de la tente */
-footer.pied{background:linear-gradient(transparent 30px,var(--encre) 30px);color:#CFE3D7;padding:0 0 1.5rem;margin-top:3rem}
-footer.pied .pied-frange{height:30px;background:repeating-linear-gradient(90deg,var(--vert) 0 30px,#fff 30px 60px);-webkit-mask:radial-gradient(15px at 15px 0,#0000 98%,#000) 0 0/30px 100%;mask:radial-gradient(15px at 15px 0,#0000 98%,#000) 0 0/30px 100%}
+footer.pied{background:linear-gradient(transparent 30px,#0F2A1E 30px);color:#CFE3D7;padding:0 0 1.5rem;margin-top:3rem}
+footer.pied .pied-frange{height:30px;background:repeating-linear-gradient(90deg,#04623A 0 30px,#fff 30px 60px);-webkit-mask:radial-gradient(15px at 15px 0,#0000 98%,#000) 0 0/30px 100%;mask:radial-gradient(15px at 15px 0,#0000 98%,#000) 0 0/30px 100%}
 footer.pied .pied-grille{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.5rem;align-items:start;padding:3rem 0 2.5rem}
 footer.pied svg{width:170px;height:auto;display:block}
 footer.pied p{margin:.5rem 0 0;line-height:1.5}
@@ -8,9 +8,9 @@ footer.pied .pied-titre{margin:0 0 .8rem;color:#fff;font-weight:700;font-size:1.
 footer.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
 footer.pied a{color:#fff;text-decoration:none}
 footer.pied a:hover{text-decoration:underline}
-footer.pied a[aria-current]{color:var(--or2);font-weight:700}
-footer.pied a:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
-footer.pied .pied-btn{display:inline-block;background:var(--or2);color:var(--encre);font-weight:700;padding:.6rem 1.1rem;border-radius:8px}
+footer.pied a[aria-current]{color:#E6BB37;font-weight:700}
+footer.pied a:focus-visible{outline:3px solid #E6BB37;outline-offset:3px}
+footer.pied .pied-btn{display:inline-block;background:#E6BB37;color:#0F2A1E;font-weight:700;padding:.6rem 1.1rem;border-radius:8px}
 footer.pied .pied-btn:hover{text-decoration:none;background:#F0CC5A}
 footer.pied .todo{background:#FFF1B8;color:#6B5300;padding:0 .3em;border-radius:3px;font-size:.88rem}
 footer.pied .pied-bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem;border-top:1px solid rgba(255,255,255,.18);padding-top:1.2rem;font-size:.9rem}
