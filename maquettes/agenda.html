@@ -138,7 +138,7 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
 <script src="../assets/js/agenda.js"></script>
 <script>
 const {annee, source, evenements} = window.AGENDA;
-const TYPES = {tout: "Tout", niane: "Nianes", chant: "Chants", appel: "Appel de la Jeunesse"};
+const TYPES = {tout: "Tout", niane: "Nianes", chant: "Chants", appel: "Appels"};
 const NOM = {niane: "Niane", chant: "Chant", appel: "Appel"};
 const p = new URLSearchParams(location.search).get("date");          /* ?date=AAAA-MM-JJ pour tester */
 const auj = p ? jour(p) : new Date(new Date().toDateString());
