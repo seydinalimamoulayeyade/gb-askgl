@@ -50,30 +50,31 @@ nav a[aria-current]{color:var(--vert);font-weight:700;text-decoration:underline;
 section{padding:clamp(3rem,7vw,5rem) 0}
 .intro{color:var(--doux);max-width:62ch;margin:1rem 0 0}
 /* Organigramme : la corde relie les pôles */
-.moral{margin:2.5rem auto 0;max-width:540px;text-align:center;background:#fff;border:3px solid var(--or);border-radius:10px;padding:1.2rem 1.4rem}
-.moral h3{font-size:1.6rem;color:var(--vert)}
+.moral{margin:2rem auto 0;max-width:480px;text-align:center;background:#fff;border:3px solid var(--or);border-radius:10px;padding:.8rem 1.2rem}
+.moral h3{font-size:1.3rem;color:var(--vert)}
 .moral .role{opacity:1;color:var(--doux)}
 .moral+.corde+.president{margin-top:0}
-.president{margin:2.5rem auto 0;max-width:420px;text-align:center;background:var(--vert);color:#fff;border-radius:10px;padding:1.4rem}
-.president h3{color:#fff;font-size:1.9rem}
+.president{margin:2rem auto 0;max-width:360px;text-align:center;background:var(--vert);color:#fff;border-radius:10px;padding:.9rem 1.2rem}
+.president h3{color:#fff;font-size:1.45rem}
 .role{display:block;font-size:.9rem;opacity:.85}
-.corde{height:34px;width:4px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--or) 0 8px,var(--or2) 8px 12px)}
-.poles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;position:relative;padding-top:34px;border-top:4px solid var(--or)}
-.pole{position:relative;background:#fff;border:2px solid var(--vert);border-radius:8px;padding:1.3rem 1.3rem 1.1rem}
-.pole::before{content:"";position:absolute;top:-36px;left:50%;width:4px;height:34px;margin-left:-2px;background:var(--or)}
+.corde{height:22px;width:4px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--or) 0 8px,var(--or2) 8px 12px)}
+.poles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:start;position:relative;padding-top:22px;border-top:4px solid var(--or)}
+.pole{position:relative;background:#fff;border:2px solid var(--vert);border-radius:8px;padding:.9rem 1.1rem .7rem}
+.pole::before{content:"";position:absolute;top:-24px;left:50%;width:4px;height:22px;margin-left:-2px;background:var(--or)}
 .pole::after{content:"";position:absolute;top:-11px;left:50%;width:14px;height:14px;margin-left:-11px;border-radius:50%;background:#fff;border:4px solid var(--or)}
-.pole h3{font-size:1.3rem;margin-bottom:.8rem}
-.membre{padding:.45rem 0;border-top:1px dashed #BFD3C6}
+.pole h3{font-size:1.1rem;margin-bottom:.3rem}
+.membre{margin:0;padding:.3rem 0;border-top:1px dashed #BFD3C6;line-height:1.35}
 .membre:first-of-type{border-top:none}
-.membre b{display:block;font-size:1.08rem}
+.membre b{display:block;font-size:1rem}
 .membre span{color:var(--doux);font-size:.92rem}
-@media (max-width:860px){.poles{grid-template-columns:1fr;border-top:none;padding-top:0}.pole::before,.pole::after{display:none}.pole{margin-top:1rem}}
+@media (max-width:860px){.poles{grid-template-columns:1fr;border-top:none;padding-top:0;gap:.6rem}.pole::before,.pole::after{display:none}.pole{margin-top:0}}
 /* Commissions */
-.commissions{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin-top:2rem;list-style:none;padding:0}
-.commissions li{background:var(--clair);border-radius:8px;padding:1.2rem;position:relative}
-.commissions h3{font-size:1.15rem;margin-bottom:.6rem;padding-right:1.4rem}
-.commissions .jeunes{background:var(--vert);color:#fff}
-.commissions .jeunes h3,.commissions .jeunes span{color:#fff}
+.commissions{width:100%;border-collapse:collapse;margin-top:1.5rem}
+.commissions th,.commissions td{text-align:left;padding:.6rem .8rem .6rem 0;border-bottom:1px dashed #BFD3C6;vertical-align:baseline}
+.commissions thead th{font-size:.9rem;font-weight:600;color:var(--doux);border-bottom:2px solid var(--vert)}
+.commissions tbody th{color:var(--vert);font-weight:700}
+.commissions td span{color:var(--doux);font-size:.92rem}
+@media (max-width:640px){.commissions thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.commissions tr{display:block;padding:.55rem 0;border-bottom:1px dashed #BFD3C6}.commissions th,.commissions td{display:inline;padding:0;border:0}.commissions tbody th{display:block}.commissions td+td::before{content:" · adjoint : ";color:var(--doux)}.commissions td:empty{display:none}}
 /* Cellules */
 .cellules{display:flex;flex-wrap:wrap;gap:.8rem;list-style:none;padding:0;margin:1.5rem 0 0}
 .cellules li{border:2px solid var(--vert);border-radius:8px;padding:.6rem 1rem}
@@ -136,15 +137,18 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
   <section style="padding-top:0"><div class="wrap">
     <h2>Les commissions</h2>
     <p class="intro">Coordonnées par Libasse Laye Ndiaye, elles font tourner l'association toute l'année et pendant le chantier de l'Appel.</p>
-    <ul class="commissions">
-      <li><h3>Trésorerie</h3><p class="membre"><b>Pape Ndiaye</b><span>Trésorier</span></p><p class="membre"><b>Baye Rane</b><span>Adjoint</span></p></li>
-      <li><h3>Finances et affaires économiques</h3><p class="membre"><b>Seydina Ndir</b><span>Responsable</span></p><p class="membre"><b>Mame Babacar</b><span>Adjoint</span></p></li>
-      <li><h3>Logistique et organisation</h3><p class="membre"><b>Khadim Ndir</b><span>Responsable</span></p><p class="membre"><b>Abdoulaye Diop</b><span>Adjoint</span></p></li>
-      <li><h3>Communication</h3><p class="membre"><b>Samba Laye</b><span>Responsable</span></p><p class="membre"><b>Seydina Ndoye</b><span>Adjoint</span></p></li>
-      <li><h3>Culture</h3><p class="membre"><b>Moussa</b><span>Responsable</span></p><p class="membre"><b>Ngana Leye</b><span>Adjoint</span></p></li>
-      <li><h3>Santé et social</h3><p class="membre"><b>Abdoulaye Sene</b><span>Responsable</span></p><p class="membre"><b>Ousseynou Mbaye</b><span>Adjoint</span></p></li>
-      <li class="jeunes"><h3>Conseil des jeunes</h3><p class="membre"><b>Mamadou Diagne</b><span>Responsable</span></p></li>
-    </ul>
+    <table class="commissions">
+      <thead><tr><th scope="col">Commission</th><th scope="col">Responsable</th><th scope="col">Adjoint</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Trésorerie</th><td>Pape Ndiaye <span>(trésorier)</span></td><td>Baye Rane</td></tr>
+        <tr><th scope="row">Finances et affaires économiques</th><td>Seydina Ndir</td><td>Mame Babacar</td></tr>
+        <tr><th scope="row">Logistique et organisation</th><td>Khadim Ndir</td><td>Abdoulaye Diop</td></tr>
+        <tr><th scope="row">Communication</th><td>Samba Laye</td><td>Seydina Ndoye</td></tr>
+        <tr><th scope="row">Culture</th><td>Moussa</td><td>Ngana Leye</td></tr>
+        <tr><th scope="row">Santé et social</th><td>Abdoulaye Sene</td><td>Ousseynou Mbaye</td></tr>
+        <tr><th scope="row">Conseil des jeunes</th><td>Mamadou Diagne</td><td></td></tr>
+      </tbody>
+    </table>
   </div></section>
 
   <section style="padding-top:0"><div class="wrap">
