@@ -1,0 +1,24 @@
+/* Signature de mouvement et alternance de sections, commune aux maquettes */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--duree:.2s}
+html{scroll-behavior:smooth}
+
+/* Boutons : se soulèvent au survol, s'enfoncent au toucher */
+.btn,.pied-btn,.voir-tout,.filtres button{transition:transform var(--duree) var(--ease),box-shadow var(--duree) var(--ease),background-color var(--duree) var(--ease),color var(--duree) var(--ease),border-color var(--duree) var(--ease)}
+@media (hover:hover){.btn:hover,.pied-btn:hover,.voir-tout:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,42,30,.18)}}
+.btn:active,.pied-btn:active,.voir-tout:active,.filtres button:active{transform:translateY(0) scale(.97);box-shadow:none}
+a{transition:color var(--duree) var(--ease)}
+
+/* Section vert foncé, ouverte par le lambrequin rayé */
+.sombre{position:relative;padding-top:calc(clamp(3rem,7vw,5rem) + 30px);color:#E4F0E9;background:radial-gradient(ellipse 60% 70% at 12% 25%,rgba(11,110,68,.65),transparent 60%),radial-gradient(ellipse 50% 60% at 90% 95%,rgba(230,187,55,.12),transparent 60%),#0B3826}
+.sombre::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:repeating-linear-gradient(90deg,#04623A 0 30px,#fff 30px 60px);-webkit-mask:radial-gradient(15px at 15px 100%,#0000 98%,#000) 0 0/30px 100%;mask:radial-gradient(15px at 15px 100%,#0000 98%,#000) 0 0/30px 100%}
+.sombre h2,.sombre h3{color:#fff}
+.sombre p,.sombre .maj{color:#CFE3D7}
+.sombre a:not(.btn){color:#F0CC5A}
+.sombre .btn.plein{background:#E6BB37;border-color:#E6BB37;color:#0F2A1E}
+.sombre .btn.plein:hover{background:#F0CC5A;border-color:#F0CC5A}
+.sombre .btn.trait{color:#fff;border-color:#E6BB37}
+.sombre .btn.trait:hover{background:rgba(230,187,55,.14)}
+.sombre .fiches h3,.sombre .fiches li{color:#0F2A1E}
+.clair-fond{background:#EEF5F0}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
