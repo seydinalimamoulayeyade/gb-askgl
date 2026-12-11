@@ -76,7 +76,14 @@ nav a{text-decoration:none;font-weight:500}
 .etapes-montage span{color:var(--doux)}
 .montage.anime .etapes-montage li:not(.faite) b{color:var(--doux);font-weight:600}
 .montage.anime .etapes-montage li:not(.faite)::before{background:#fff;color:var(--doux);box-shadow:inset 0 0 0 2px #9FB5A8}
-.revoir{margin-top:1.2rem;font:inherit;font-weight:700;color:var(--vert);background:#fff;border:2px solid var(--vert);border-radius:8px;padding:.5rem 1rem;cursor:pointer}
+/* « Revoir » : posé dans le coin du dessin, il ne décale rien en apparaissant */
+.dessin{position:relative}
+.revoir{position:absolute;top:0;right:0;display:inline-flex;align-items:center;gap:.35rem;min-height:40px;font:inherit;font-size:.9rem;font-weight:650;color:var(--vert);background:#fff;border:1.5px solid #9FB5A8;border-radius:99px;padding:.3rem .85rem;cursor:pointer;animation:apparait .3s ease-out}
+.revoir svg{width:1em;height:1em}
+.revoir:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@keyframes apparait{from{opacity:0}}
+@media (max-width:520px){.revoir{width:40px;padding:0;justify-content:center}.revoir span{display:none}.revoir svg{width:1.15rem;height:1.15rem}}
+@media (prefers-reduced-motion:reduce){.revoir{animation:none}}
 @media (max-width:760px){.montage-grille{grid-template-columns:1fr;gap:.8rem}.montage h2{font-size:1.6rem}.etapes-montage{grid-template-columns:1fr 1fr;gap:.7rem .8rem;margin-top:.8rem}.etapes-montage li{grid-template-columns:1.7rem 1fr;column-gap:.5rem}.etapes-montage li::before{width:1.7rem;height:1.7rem;font-size:.9rem}.etapes-montage b{font-size:.98rem}.etapes-montage span{font-size:.88rem;line-height:1.35}}
 .appel{background:var(--vert);color:#fff}
 .appel .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding:1.6rem 0}
@@ -186,6 +193,7 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
   </div></section>
 
   <section class="montage" id="montage" aria-labelledby="montage-titre"><div class="montage-colle"><div class="wrap montage-grille">
+    <div class="dessin">
     <svg class="tente" viewBox="62 92 676 296" role="img" aria-label="Dessin d'un chapiteau : tubes dressés, charpente, bâche rayée verte et blanche, œillets dorés">
       <defs><pattern id="rayures" width="44" height="10" patternUnits="userSpaceOnUse"><rect width="22" height="10" fill="#04623A"/><rect x="22" width="22" height="10" fill="#fff"/></pattern>
         <clipPath id="deroule"><rect id="deroule-rect" x="40" y="80" width="720" height="320"/></clipPath></defs>
@@ -199,6 +207,8 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
         <path class="bache" d="M80 240H720V246A20 20 0 0 1 680 246 A20 20 0 0 1 640 246 A20 20 0 0 1 600 246 A20 20 0 0 1 560 246 A20 20 0 0 1 520 246 A20 20 0 0 1 480 246 A20 20 0 0 1 440 246 A20 20 0 0 1 400 246 A20 20 0 0 1 360 246 A20 20 0 0 1 320 246 A20 20 0 0 1 280 246 A20 20 0 0 1 240 246 A20 20 0 0 1 200 246 A20 20 0 0 1 160 246 A20 20 0 0 1 120 246 A20 20 0 0 1 80 246 Z" fill="#fff" stroke="#04623A" stroke-width="3"/></g>
       <g class="oeillets" fill="#C19116" stroke="#0F2A1E" stroke-width="1.5"><circle cx="80" cy="249" r="5"/><circle cx="160" cy="249" r="5"/><circle cx="240" cy="249" r="5"/><circle cx="320" cy="249" r="5"/><circle cx="400" cy="249" r="5"/><circle cx="480" cy="249" r="5"/><circle cx="560" cy="249" r="5"/><circle cx="640" cy="249" r="5"/><circle cx="720" cy="249" r="5"/></g>
     </svg>
+    <button type="button" class="revoir" aria-label="Revoir le montage de la tente" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span aria-hidden="true">Revoir</span></button>
+    </div>
     <div>
       <h2 id="montage-titre">Une tente, étape par étape</h2>
       <ol class="etapes-montage">
@@ -207,7 +217,6 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
         <li><b>La bâche se déroule</b><span>Tirée à plusieurs, puis tendue.</span></li>
         <li><b>Les fidèles peuvent arriver</b><span>La tente est prête, des jours avant l'Appel.</span></li>
       </ol>
-      <button type="button" class="revoir" hidden>Revoir le montage</button>
     </div>
   </div></div></section>
 
