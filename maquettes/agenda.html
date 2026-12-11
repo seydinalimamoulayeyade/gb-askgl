@@ -66,13 +66,6 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 .filtres button{font:inherit;font-weight:600;background:#fff;color:var(--vert);border:2px solid var(--vert);border-radius:99px;padding:.4rem 1rem;cursor:pointer}
 .filtres button[aria-pressed="true"]{background:var(--vert);color:#fff}
 .filtres span{font-weight:500}
-/* Ensuite : les trois rendez-vous suivants */
-.ensuite{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.2rem}
-.ensuite div{border:2px solid var(--vert);border-radius:8px;padding:1rem 1.2rem;background:#fff}
-.ensuite time{display:block;font-weight:700;color:var(--vert)}
-.ensuite b{display:block;line-height:1.3;margin:.3rem 0}
-.ensuite p{margin:0;color:var(--doux);font-size:.95rem}
-.sous-titre{font-size:1.25rem;color:var(--encre);margin-top:2rem}
 /* Toute l'année : une ligne par rendez-vous */
 ol.lignes{list-style:none;margin:0;padding:0;border-top:2px solid var(--vert)}
 .ligne{display:grid;grid-template-columns:7.5rem 1fr 12rem 5.5rem;gap:1rem;align-items:baseline;padding:.65rem 0;border-bottom:1px dashed #BFD3C6}
@@ -86,7 +79,7 @@ ol.lignes{list-style:none;margin:0;padding:0;border-top:2px solid var(--vert)}
 details.passes{margin-top:1.5rem}
 details.passes summary{cursor:pointer;font-weight:700;color:var(--vert);padding:.6rem 0}
 details.passes .ligne,details.passes .ligne time,details.passes .ligne .type{color:var(--doux)}
-@media (max-width:760px){.ensuite{grid-template-columns:1fr}.ligne{grid-template-columns:6.2rem 1fr auto;gap:.2rem .8rem}.ligne b{grid-column:2/4}.ligne .lieu{grid-column:2}.ligne .type{grid-column:3}.ligne .lieu{font-size:.95rem}.ligne{padding:.55rem 0}}
+@media (max-width:760px){.ligne{grid-template-columns:6.2rem 1fr auto;gap:.2rem .8rem}.ligne b{grid-column:2/4}.ligne .lieu{grid-column:2}.ligne .type{grid-column:3}.ligne .lieu{font-size:.95rem}.ligne{padding:.55rem 0}}
 .passes .evt .date{border-color:#AFC3B7}
 .vide{background:var(--clair);border-radius:6px;padding:1.2rem 1.4rem}
 .source{font-size:.9rem;color:var(--doux);margin-top:2rem}
@@ -126,7 +119,6 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
 
   <section><div class="wrap">
     <div id="prochain"></div>
-    <div id="ensuite"></div>
     <p class="appel-rappel">L'Appel, événement phare de la communauté, mobilise toute l'association sur trois sites. <a href="appel.html">Suivre le chantier de l'Appel</a></p>
   </div></section>
 
@@ -159,7 +151,7 @@ function jour(s) { const [a, m, j] = s.split("-").map(Number); return new Date(a
 const fmt = (d, o) => d.toLocaleDateString("fr-FR", o);
 const maj = s => s[0].toUpperCase() + s.slice(1);
 const evts = evenements.map(([date, type, titre, lieu, vers]) => ({d: jour(date), type, titre, lieu, vers})).sort((x, y) => x.d - y.d);
-document.getElementById("titre-annee").textContent = `Toute l'année`;
+document.getElementById("titre-annee").textContent = "À venir";
 document.getElementById("source").textContent = source;
 
 function carte(e) {
@@ -182,19 +174,17 @@ function afficher() {
   const reste = toutVoir ? 0 : Math.max(0, venir.length - 6);
   document.getElementById("a-venir").innerHTML = venir.length ? liste(reste ? venir.slice(0, 6) : venir)
     + (reste ? `<button type="button" class="voir-tout">Voir les ${reste} autres rendez-vous</button>` : "")
+    : filtre !== "tout" ? `<p class="vide">Aucun rendez-vous de ce type à venir pour l'instant.</p>`
     : `<p class="vide">Plus aucun rendez-vous prévu. Le calendrier ${annee + 1} sera publié ici dès sa sortie.</p>`;
   document.getElementById("passes").innerHTML = passes.length
     ? `<details class="passes"><summary>Déjà passés en ${annee} (${passes.length})</summary>${liste(passes)}</details>` : "";
   document.querySelectorAll(".filtres button").forEach(b => b.setAttribute("aria-pressed", b.dataset.type === filtre));
 }
 const prochain = evts.find(e => e.d >= auj);
-const suivants = evts.filter(e => e.d >= auj).slice(1, 4);
-if (suivants.length) document.getElementById("ensuite").innerHTML = `<h3 class="sous-titre">Ensuite</h3><div class="ensuite">${suivants.map(e =>
-  `<div><time>${court(e.d)}</time><b>${e.titre}</b><p>${NOM[e.type]}, ${lieu(e)}</p></div>`).join("")}</div>`;
 document.getElementById("prochain").innerHTML = prochain ? carte(prochain)
   : `<p class="vide">Le calendrier ${annee + 1} sera publié ici dès sa sortie.</p>`;
 document.querySelector(".filtres").innerHTML = Object.entries(TYPES).map(([t, nom]) =>
-  `<button type="button" data-type="${t}">${nom} <span>${t === "tout" ? evts.length : evts.filter(e => e.type === t).length}</span></button>`).join("");
+  `<button type="button" data-type="${t}">${nom} <span>${evts.filter(e => e.d >= auj && (t === "tout" || e.type === t)).length}</span></button>`).join("");
 document.querySelector(".filtres").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filtre = b.dataset.type; toutVoir = false; afficher(); } });
 document.getElementById("a-venir").addEventListener("click", e => { if (e.target.closest(".voir-tout")) { toutVoir = true; afficher(); } });
 afficher();
