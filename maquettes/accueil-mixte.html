@@ -67,21 +67,19 @@ nav a{text-decoration:none;font-weight:500}
 .duo div.registre{background:linear-gradient(rgba(4,98,58,.45),rgba(15,42,30,.88) 75%),url(../assets/photos/chantier/chantier-silhouette-crepuscule.jpg) center 30%/cover}
 @media (max-width:860px){.heros{grid-template-columns:1fr}}
 /* Prochain Appel */
-/* La tente se monte au défilement */
-.montage{background:#F3F7F4;padding:0}
-.montage.anime{height:220vh}
-.montage-colle{padding:clamp(3rem,7vw,5rem) 0}
-.montage.anime .montage-colle{position:sticky;top:0;min-height:100vh;display:flex;align-items:center}
-.montage-grille{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+/* La tente se monte d'elle-même quand elle arrive à l'écran */
+.montage{padding:0 0 clamp(3rem,7vw,5.5rem)}
+.montage-grille{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;background:#F3F7F4;border-radius:12px;padding:clamp(1.2rem,3vw,2.5rem)}
 .tente{width:100%;height:auto;display:block}
-.etapes-montage{list-style:none;counter-reset:e;margin:1.5rem 0 0;padding:0;display:grid;gap:.9rem}
-.etapes-montage li{counter-increment:e;display:grid;grid-template-columns:2.2rem 1fr;column-gap:.8rem;transition:color .2s cubic-bezier(.2,.7,.2,1)}
-.etapes-montage li::before{content:counter(e);grid-row:span 2;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--vert)}
-.etapes-montage b{font-size:1.15rem;color:var(--vert)}
+.etapes-montage{list-style:none;counter-reset:e;margin:1.2rem 0 0;padding:0;display:grid;gap:.8rem}
+.etapes-montage li{counter-increment:e;display:grid;grid-template-columns:2.2rem 1fr;column-gap:.8rem;align-items:start;align-content:start}
+.etapes-montage li::before{content:counter(e);grid-row:span 2;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--vert);transition:background-color .2s cubic-bezier(.2,.7,.2,1),color .2s cubic-bezier(.2,.7,.2,1)}
+.etapes-montage b{font-size:1.15rem;color:var(--vert);line-height:1.25}
 .etapes-montage span{color:var(--doux)}
 .montage.anime .etapes-montage li:not(.faite) b{color:var(--doux);font-weight:600}
 .montage.anime .etapes-montage li:not(.faite)::before{background:#fff;color:var(--doux);box-shadow:inset 0 0 0 2px #9FB5A8}
-@media (max-width:760px){.montage-grille{grid-template-columns:1fr}.tente{width:calc(100% + 1.5rem);margin-left:-.75rem}.montage.anime{height:180vh}.montage.anime .montage-colle{align-items:flex-start;padding-top:1.5rem}.etapes-montage{gap:.5rem;margin-top:1rem}}
+.revoir{margin-top:1.2rem;font:inherit;font-weight:700;color:var(--vert);background:#fff;border:2px solid var(--vert);border-radius:8px;padding:.5rem 1rem;cursor:pointer}
+@media (max-width:760px){.montage-grille{grid-template-columns:1fr;gap:.8rem}.montage h2{font-size:1.6rem}.etapes-montage{grid-template-columns:1fr 1fr;gap:.7rem .8rem;margin-top:.8rem}.etapes-montage li{grid-template-columns:1.7rem 1fr;column-gap:.5rem}.etapes-montage li::before{width:1.7rem;height:1.7rem;font-size:.9rem}.etapes-montage b{font-size:.98rem}.etapes-montage span{font-size:.88rem;line-height:1.35}}
 .appel{background:var(--vert);color:#fff}
 .appel .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding:1.6rem 0}
 .appel b{display:block;font-size:1.5rem;font-stretch:85%}
@@ -180,6 +178,15 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
     <div><b>3 000 m²</b><span>Chapiteau principal de Yoff en 2026</span></div>
   </div></div>
 
+  <section><div class="wrap">
+    <h2>Ce que nous faisons</h2>
+    <div class="missions">
+      <article><h3>Abriter</h3><p>Montage et démontage des tentes et chapiteaux sur les trois sites de l'Appel, et toute l'année pour les Nianes, les Chants et l'Appel de la Jeunesse.</p></article>
+      <article><h3>Nourrir</h3><p>Notre service de restauration prépare les repas des équipes pendant tout le chantier.</p></article>
+      <article><h3>Équiper</h3><p>Avec Taaral Diamalahi, nous dotons Diamalaye de bâches modernes et durables.</p></article>
+    </div>
+  </div></section>
+
   <section class="montage" id="montage" aria-labelledby="montage-titre"><div class="montage-colle"><div class="wrap montage-grille">
     <svg class="tente" viewBox="62 92 676 296" role="img" aria-label="Dessin d'un chapiteau : tubes dressés, charpente, bâche rayée verte et blanche, œillets dorés">
       <defs><pattern id="rayures" width="44" height="10" patternUnits="userSpaceOnUse"><rect width="22" height="10" fill="#04623A"/><rect x="22" width="22" height="10" fill="#fff"/></pattern>
@@ -202,17 +209,9 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
         <li><b>La bâche se déroule</b><span>Tirée à plusieurs, puis tendue.</span></li>
         <li><b>Les fidèles peuvent arriver</b><span>La tente est prête, des jours avant l'Appel.</span></li>
       </ol>
+      <button type="button" class="revoir" hidden>Revoir le montage</button>
     </div>
   </div></div></section>
-
-  <section><div class="wrap">
-    <h2>Ce que nous faisons</h2>
-    <div class="missions">
-      <article><h3>Abriter</h3><p>Montage et démontage des tentes et chapiteaux sur les trois sites de l'Appel, et toute l'année pour les Nianes, les Chants et l'Appel de la Jeunesse.</p></article>
-      <article><h3>Nourrir</h3><p>Notre service de restauration prépare les repas des équipes pendant tout le chantier.</p></article>
-      <article><h3>Équiper</h3><p>Avec Taaral Diamalahi, nous dotons Diamalaye de bâches modernes et durables.</p></article>
-    </div>
-  </div></section>
 
   <section class="chantier sombre"><div class="wrap">
     <div><h2>Le chantier du 147ᵉ Appel</h2><p style="margin:1rem 0 1.5rem">Rendez-vous les 9 et 10 janvier 2027. D'ici là, suivez chaque étape franchie sur les trois sites, d'ici ou de la diaspora.</p><a class="btn plein" href="appel.html">Suivre le chantier</a></div>
@@ -287,25 +286,28 @@ document.querySelectorAll("[data-compte]").forEach(e => {
 });
 </script>
 <script>
-/* La tente se monte au défilement ; montée d'emblée si l'appareil demande moins d'animations */
+/* La tente se monte d'elle-même quand elle arrive à l'écran ; montée d'emblée si l'appareil demande moins d'animations */
 (() => {
   const s = document.getElementById("montage");
-  if (!s || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  s.classList.add("anime");
+  if (!s || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   const tubes = [...s.querySelectorAll(".tubes path")], charp = [...s.querySelectorAll(".charpente path")];
-  const rect = s.querySelector("#deroule-rect"), oe = s.querySelector(".oeillets"), li = [...s.querySelectorAll(".etapes-montage li")];
-  const c = v => Math.min(1, Math.max(0, v));
-  function dessiner() {
-    const r = s.getBoundingClientRect(), p = c(-r.top / (r.height - innerHeight));
-    const trait = (t, v) => { t.style.strokeDasharray = `${v} 1`; t.style.opacity = v > 0 ? 1 : 0; };
+  const rect = s.querySelector("#deroule-rect"), oe = s.querySelector(".oeillets"), li = [...s.querySelectorAll(".etapes-montage li")], revoir = s.querySelector(".revoir");
+  const c = v => Math.min(1, Math.max(0, v)), trait = (t, v) => { t.style.strokeDasharray = `${v} 1`; t.style.opacity = v > 0 ? 1 : 0; };
+  function dessiner(p) {
     tubes.forEach((t, i) => trait(t, c((p - i * .04) / .2)));
     charp.forEach(t => trait(t, c((p - .3) / .2)));
     const w = 720 * c((p - .5) / .3); rect.setAttribute("x", 400 - w / 2); rect.setAttribute("width", w);
     oe.style.opacity = c((p - .8) / .12);
     li.forEach((e, i) => e.classList.toggle("faite", p >= [0, .3, .5, .8][i]));
   }
-  addEventListener("scroll", () => requestAnimationFrame(dessiner), {passive: true});
-  addEventListener("resize", dessiner); dessiner();
+  function jouer() {
+    revoir.hidden = true; const debut = performance.now();
+    const pas = t => { const p = c((t - debut) / 3200); dessiner(p); p < 1 ? requestAnimationFrame(pas) : revoir.hidden = false; };
+    requestAnimationFrame(pas);
+  }
+  s.classList.add("anime"); dessiner(0);
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); jouer(); } }, {threshold: .45}).observe(s.querySelector(".tente"));
+  revoir.addEventListener("click", jouer);
 })();
 </script>
 </body>
