@@ -89,7 +89,18 @@ nav a{text-decoration:none;font-weight:500}
 .appel .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding:1.6rem 0}
 .appel b{display:block;font-size:1.5rem;font-stretch:85%}
 .appel span{color:#CFE3D7;font-size:.95rem}
-@media (max-width:760px){.appel .wrap{grid-template-columns:1fr}}
+@media (max-width:760px){.appel .wrap{gap:.8rem;padding:1.1rem 0}.appel b{font-size:1.1rem}.appel span{font-size:.8rem;line-height:1.35;display:block;margin-top:.2rem}}
+/* Téléphone : l'Appel dès le premier écran, introduction courte */
+.flash{display:none}
+.heros .court{display:none}
+@media (max-width:760px){
+  .flash{display:block;background:#0B3826;color:#fff;text-decoration:none;font-size:.95rem;padding:.65rem 0}
+  .flash b{color:#F0CC5A}
+  .flash [data-compte]{font-weight:700}
+  .heros{padding-top:1.6rem}
+  .heros .long{display:none}
+  .heros .court{display:block}
+}
 section{padding:clamp(3rem,7vw,5.5rem) 0}
 /* Missions */
 .missions{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2.5rem}
@@ -163,10 +174,12 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
 </script>
 
 <main>
+  <a class="flash" href="appel.html"><span class="wrap" style="display:block"><b>147ᵉ Appel</b> · 9 et 10 janvier · <span data-compte="2027-01-09"></span></span></a>
   <div class="wrap heros">
     <div>
       <h1>Avant les fidèles, il y a nous.</h1>
-      <p>Depuis 1981, les bénévoles de l'ASKGL plantent les tubes, tendent les bâches et dressent les chapiteaux des rendez-vous de la communauté layène, à commencer par l'Appel, son événement phare, à Yoff Diamalaye, Cambérène et Ngor.</p>
+      <p class="court">Depuis 1981, nos bénévoles dressent les tentes et les chapiteaux de la communauté layène, à commencer par l'Appel.</p>
+      <p class="long">Depuis 1981, les bénévoles de l'ASKGL plantent les tubes, tendent les bâches et dressent les chapiteaux des rendez-vous de la communauté layène, à commencer par l'Appel, son événement phare, à Yoff Diamalaye, Cambérène et Ngor.</p>
       <div class="actions"><a class="btn plein" href="contact.html?objet=chantier">Prêter main-forte</a><a class="btn trait" href="taaral.html">Soutenir Taaral Diamalahi</a></div>
     </div>
     <div class="panneau video">
