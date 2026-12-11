@@ -21,6 +21,9 @@ a{transition:color var(--duree) var(--ease)}
 .sombre .btn.trait{color:#fff;border-color:#E6BB37}
 .sombre .btn.trait:hover{background:rgba(230,187,55,.14)}
 .sombre .fiches h3,.sombre .fiches li{color:#0F2A1E}
+/* Cartes blanches posées sur une section sombre : elles gardent les couleurs claires du site */
+.sombre .mode h3{color:#04623A}
+.sombre .mode p{color:#4E6358}
 .clair-fond{background:#EEF5F0}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
