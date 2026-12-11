@@ -74,13 +74,14 @@ form .btn{border:0;cursor:pointer;font:inherit;font-weight:700;justify-self:star
 @media (max-width:520px){.long{display:none}}
 /* FAQ */
 .faq{max-width:780px;margin-top:1.5rem}
-details{border-top:2px dashed #BFD3C6;padding:1rem 0}
+details{border-top:2px dashed #BFD3C6}
 details:last-child{border-bottom:2px dashed #BFD3C6}
-summary{cursor:pointer;font-weight:700;font-size:1.15rem;color:var(--vert);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+/* Toute la ligne est cliquable : au moins 44 px de haut */
+summary{cursor:pointer;font-weight:700;font-size:1.15rem;color:var(--vert);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px;padding:1rem 0}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--or);font-size:1.5rem;line-height:1}
 details[open] summary::after{content:"−"}
-details p{margin:.6rem 0 0;color:var(--doux)}
+details p{margin:-.4rem 0 1rem;color:var(--doux)}
 footer{background:var(--encre);color:#CFE3D7;padding:2.2rem 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;align-items:center}
 footer svg{width:170px}
