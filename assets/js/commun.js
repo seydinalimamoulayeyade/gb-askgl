@@ -15,3 +15,24 @@
   addEventListener("scroll", maj, {passive: true});
   maj();
 })();
+
+/* « Partager sur WhatsApp » et « Ajouter à mon agenda » : remplit chaque [data-gestes]
+   data-titre, data-date (AAAA-MM-JJ), data-lieu, data-jours (défaut 1), data-vers (date approximative), data-lien (page à partager), data-texte (message, facultatif) */
+document.querySelectorAll("[data-gestes]").forEach(z => {
+  const {titre, date, lieu, jours = 1, vers, lien, texte} = z.dataset;
+  const url = new URL(lien || location.pathname, location.href).href;
+  const d0 = new Date(date + "T00:00"), d1 = new Date(d0);
+  d1.setDate(d1.getDate() + +jours);
+  const f = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  const esc = t => t.replace(/[\;,]/g, m => "\\" + m);
+  const nom = titre.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const quand = d0.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"});
+  const message = texte || `${titre}, ${quand}${vers ? " (date approximative)" : ""}, ${lieu}.`;
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ASKGL Groupe Bache//Agenda//FR", "BEGIN:VEVENT",
+    `UID:${f(d0)}-${nom}@askgl-groupe-bache`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+    `DTSTART;VALUE=DATE:${f(d0)}`, `DTEND;VALUE=DATE:${f(d1)}`, `SUMMARY:${esc(titre)}`, `LOCATION:${esc(lieu)}`,
+    `DESCRIPTION:${esc((vers ? "Date approximative (calendrier lunaire), à confirmer quelques jours avant. " : "") + url)}`,
+    "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  z.innerHTML = `<a class="geste" href="https://wa.me/?text=${encodeURIComponent(message + " " + url)}" target="_blank" rel="noopener">Partager sur WhatsApp</a>`
+    + `<a class="geste" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}" download="${nom}.ics">Ajouter à mon agenda</a>`;
+});

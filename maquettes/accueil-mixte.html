@@ -138,7 +138,8 @@ section{padding:clamp(3rem,7vw,5.5rem) 0}
 .rdv .j small{display:block;font-size:1rem;font-weight:650;font-stretch:100%;color:var(--vert);margin-top:.35rem}
 .rdv h3{font-size:1.4rem;margin:.2rem 0}
 .rdv p{margin:0;color:var(--doux)}
-@media (max-width:700px){.rdv{grid-template-columns:auto 1fr;padding:1.4rem}.rdv .btn{grid-column:1/-1;justify-self:start}}
+.rdv .gestes{grid-column:2;grid-row:2;margin-top:-1.2rem}
+@media (max-width:700px){.rdv{grid-template-columns:auto 1fr;padding:1.4rem}.rdv .btn,.rdv .gestes{grid-column:1/-1;justify-self:start}.rdv .gestes{grid-row:auto;margin-top:0}}
 .annee{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center}
 .annee strong{font-size:clamp(7rem,20vw,15rem);font-weight:800;font-stretch:75%;line-height:.85;background:repeating-linear-gradient(90deg,var(--vert) 0 .18em,#9CC7AF .18em .36em);-webkit-background-clip:text;background-clip:text;color:transparent}
 .annee p{max-width:52ch;font-size:1.15rem}
@@ -288,11 +289,13 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
 /* Prochain rendez-vous de l'Agenda */
 (() => {
   const auj = new Date(new Date().toDateString()), z = document.getElementById("rdv");
-  const e = window.AGENDA.evenements.map(([d, type, titre, lieu]) => ({d: new Date(d + "T00:00"), type, titre, lieu})).sort((a, b) => a.d - b.d).find(x => x.d >= auj);
+  const attr = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const e = window.AGENDA.evenements.map(([date, type, titre, lieu, vers]) => ({date, d: new Date(date + "T00:00"), type, titre, lieu, vers})).sort((a, b) => a.d - b.d).find(x => x.d >= auj);
   if (!e) return;
   const n = Math.round((e.d - auj) / 864e5), mois = e.d.toLocaleDateString("fr-FR", {month: "long"});
   z.innerHTML = `<div class="j">${e.d.getDate()}<small>${mois}</small></div>
     <div><p>Prochain rendez-vous, ${n === 0 ? "aujourd'hui" : n === 1 ? "demain" : "dans " + n + " jours"}</p><h3>${e.titre}</h3><p>${{niane: "Niane", chant: "Chant", appel: "Appel"}[e.type]}, ${e.lieu}</p></div>
+    <div class="gestes" data-gestes data-titre="${attr(e.titre)}" data-date="${e.date}" data-lieu="${attr(e.lieu)}" data-lien="agenda.html"${e.vers ? " data-vers" : ""}></div>
     <a class="btn plein" href="agenda.html">Voir l'agenda</a>`;
   document.getElementById("rdv-zone").hidden = false;
 })();
