@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'Appel — ASKGL Groupe Bâche (maquette)</title>
-<meta name="description" content="Suivez le chantier de l&#x27;Appel : les trois sites, l&#x27;avancement et le journal du montage des tentes.">
+<meta name="description" content="Suivez le chantier du 147ᵉ Appel, les 9 et 10 janvier 2027 : les trois sites et l&#x27;avancement du montage des tentes.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Groupe Bâche — ASKGL">
 <meta property="og:title" content="L&#x27;Appel — Groupe Bâche (ASKGL)">
-<meta property="og:description" content="Suivez le chantier de l&#x27;Appel : les trois sites, l&#x27;avancement et le journal du montage des tentes.">
+<meta property="og:description" content="Suivez le chantier du 147ᵉ Appel, les 9 et 10 janvier 2027 : les trois sites et l&#x27;avancement du montage des tentes.">
 <meta property="og:url" content="https://seydinalimamoulayeyade.github.io/gb-askgl/maquettes/appel.html">
 <meta property="og:image" content="https://seydinalimamoulayeyade.github.io/gb-askgl/assets/og-image.png">
 <meta name="theme-color" content="#04623A">
@@ -69,12 +69,6 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 .fiche li.fait .etat{background:var(--vert);border-color:var(--vert);color:#fff}
 .exemple{white-space:nowrap;background:#FFF1B8;color:#6B5300;font-size:.875rem;font-weight:600;padding:.1rem .5rem;border-radius:99px;margin-left:.4rem;vertical-align:middle}
 @media (max-width:900px){.sites{grid-template-columns:1fr}.fiche{grid-template-columns:1fr}.fiche ul{grid-column:1;grid-row:auto;margin-top:.5rem}}
-/* Journal */
-.journal{list-style:none;margin:2rem 0 0;padding:0;border-left:3px dashed var(--or);max-width:720px}
-.journal li{position:relative;padding:0 0 1.6rem 1.6rem}
-.journal li::before{content:"";position:absolute;left:-10px;top:.35rem;width:13px;height:13px;border-radius:50%;background:#fff;border:4px solid var(--or)}
-.journal time{display:block;font-size:.9rem;color:var(--doux)}
-.journal b{display:block;font-size:1.12rem;color:var(--vert)}
 /* Vidéos */
 .clips{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
 .clip{position:relative;margin:0;aspect-ratio:9/14;border-radius:8px;overflow:hidden;background:var(--vert)}
@@ -116,7 +110,7 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
     <h1>L'Appel</h1>
     <p>Chaque année, la communauté layène commémore l'Appel de Seydina Limamou Lahi (PSL) à Cambérène, Ngor et Yoff Diamalaye. Des semaines avant, nos bénévoles préparent les sites.</p>
   </div></div>
-  <div class="prochain"><div class="wrap"><div><b>147ᵉ Appel</b><br><span>Date annoncée par le Groupement central des Layènes</span></div><a class="btn" style="background:var(--or);border-color:var(--or);color:var(--encre)" href="contact.html?objet=alerte">Être prévenu du début du chantier</a></div></div>
+  <div class="prochain"><div class="wrap"><div><b>147ᵉ Appel</b><br><span>Les 9 et 10 janvier 2027, à Yoff Diamalaye, Cambérène et Ngor. <span data-compte="2027-01-09" style="font-weight:700"></span></span></div><a class="btn" style="background:var(--or);border-color:var(--or);color:var(--encre)" href="contact.html?objet=alerte">Être prévenu du début du chantier</a></div></div>
 
   <section><div class="wrap">
     <h2>Les trois sites <span class="exemple">Avancement : exemple</span></h2>
@@ -136,16 +130,6 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
   </div></section>
 
   <section style="padding-top:0"><div class="wrap">
-    <h2>Journal du chantier</h2>
-    <ol class="journal">
-      <li><time>26 septembre 2026</time><b>Un nouveau bureau</b>L'Assemblée générale élit Atoumane Ngom, dit Baye Atou, à la présidence.</li>
-      <li><time>Janvier 2026</time><b>146ᵉ Appel</b>Chapiteau principal de 3 000 m² à Yoff, structures annexes à Ngor.</li>
-      <li><time>Février 2023</time><b>Taaral Diamalahi</b>Présentation du projet d'équipement moderne de Diamalaye.</li>
-      <li><time>Février 2022</time><b>Début du chantier du 142ᵉ Appel</b>Les premiers tubes sont plantés à Diamalaye.</li>
-    </ol>
-  </div></section>
-
-  <section style="padding-top:0"><div class="wrap">
     <h2>Le chantier en vidéo</h2>
     <div class="clips">
     <figure class="clip"><video muted loop playsinline preload="none" poster="../assets/videos/chantier-bache-charpente.jpg" aria-label="Un bénévole déploie la bâche sur la charpente"><source src="../assets/videos/chantier-bache-charpente.mp4" type="video/mp4"></video><figcaption>La bâche se déploie sur la charpente</figcaption></figure>
@@ -155,7 +139,7 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
   </div></section>
 
   <section style="padding-top:0"><div class="wrap">
-    <h2>L'édition 2026 en chiffres</h2>
+    <h2>Le 146ᵉ Appel en chiffres <span style="font-weight:500;color:var(--doux);font-size:.6em">(janvier 2026)</span></h2>
     <table class="chiffres">
       <tr><th scope="row">Chapiteau principal, Yoff</th><td>3 000 m², 30 m × 100 m</td></tr>
       <tr><th scope="row">Chapiteau d'appoint</th><td>2 000 m², fourni par la mairie de Dakar</td></tr>
@@ -182,6 +166,13 @@ const calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll("video").forEach(v=>{
   if(calme){v.controls=true;return;}
   new IntersectionObserver(([e])=>{e.isIntersecting?v.play().catch(()=>{}):v.pause();},{threshold:.4}).observe(v);
+});
+</script>
+<script>
+/* Compte à rebours vers le 147ᵉ Appel */
+document.querySelectorAll("[data-compte]").forEach(e => {
+  const n = Math.round((new Date(e.dataset.compte + "T00:00") - new Date(new Date().toDateString())) / 864e5);
+  e.textContent = n > 1 ? `Dans ${n} jours` : n === 1 ? "Demain" : n >= -1 ? "En ce moment" : "";
 });
 </script>
 </body>
