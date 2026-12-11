@@ -70,11 +70,10 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 .exemple{white-space:nowrap;background:#FFF1B8;color:#6B5300;font-size:.875rem;font-weight:600;padding:.1rem .5rem;border-radius:99px;margin-left:.4rem;vertical-align:middle}
 @media (max-width:900px){.sites{grid-template-columns:1fr}.fiche{grid-template-columns:1fr}.fiche ul{grid-column:1;grid-row:auto;margin-top:.5rem}}
 /* Vidéos */
-.clips{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.clips{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem;max-width:760px}
 .clip{position:relative;margin:0;aspect-ratio:9/14;border-radius:8px;overflow:hidden;background:var(--vert)}
 .clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .clip figcaption{position:absolute;left:0;right:0;bottom:0;padding:.5rem .7rem;font-size:.88rem;color:#fff;background:linear-gradient(transparent,rgba(15,42,30,.85))}
-@media (max-width:760px){.clips{grid-template-columns:1fr 1fr}.clips figure:last-child{grid-column:span 2;aspect-ratio:4/3}}
 /* Chiffres */
 .chiffres{width:100%;max-width:720px;border-collapse:collapse;margin-top:1.5rem}
 .chiffres th{text-align:left;font-weight:400;color:var(--doux);padding:.8rem 1rem .8rem 0;border-bottom:1px dashed #BFD3C6}
@@ -132,10 +131,9 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
     </div>
   </div></section>
 
-  <section class="sombre"><div class="wrap">
+  <section class="sombre" id="videos"><div class="wrap">
     <h2>Le chantier en vidéo</h2>
     <div class="clips">
-    <figure class="clip"><video muted loop playsinline preload="none" poster="../assets/videos/chantier-bache-charpente.jpg" aria-label="Un bénévole déploie la bâche sur la charpente"><source src="../assets/videos/chantier-bache-charpente.mp4" type="video/mp4"></video><figcaption>La bâche se déploie sur la charpente</figcaption></figure>
     <figure class="clip"><video muted loop playsinline preload="none" poster="../assets/videos/chantier-piquets-arbres.jpg" aria-label="Un bénévole enfonce un piquet à la masse"><source src="../assets/videos/chantier-piquets-arbres.mp4" type="video/mp4"></video><figcaption>Enfoncer les piquets</figcaption></figure>
     <figure class="clip"><video muted loop playsinline preload="none" poster="../assets/videos/chantier-piquets-soleil.jpg" aria-label="Un bénévole frappe un piquet à la masse sous le soleil"><source src="../assets/videos/chantier-piquets-soleil.mp4" type="video/mp4"></video><figcaption>Coup après coup</figcaption></figure>
     </div>
