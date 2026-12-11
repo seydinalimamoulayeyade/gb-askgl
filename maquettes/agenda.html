@@ -150,7 +150,8 @@ let filtre = "tout", toutVoir = false;
 function jour(s) { const [a, m, j] = s.split("-").map(Number); return new Date(a, m - 1, j); }
 const fmt = (d, o) => d.toLocaleDateString("fr-FR", o);
 const maj = s => s[0].toUpperCase() + s.slice(1);
-const evts = evenements.map(([date, type, titre, lieu, vers]) => ({d: jour(date), type, titre, lieu, vers})).sort((x, y) => x.d - y.d);
+const attr = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+const evts = evenements.map(([date, type, titre, lieu, vers]) => ({date, d: jour(date), type, titre, lieu, vers})).sort((x, y) => x.d - y.d);
 document.getElementById("titre-annee").textContent = "À venir";
 document.getElementById("source").textContent = source;
 
@@ -160,7 +161,8 @@ function carte(e) {
   return `<div class="prochain-rdv"><i style="top:12px;left:12px"></i><i style="top:12px;right:12px"></i><i style="bottom:12px;left:12px"></i><i style="bottom:12px;right:12px"></i>
     <div class="jour">${e.d.getDate()}<small>${fmt(e.d, {month: "long"})}</small></div>
     <div><span class="type">Prochain rendez-vous : ${NOM[e.type]}</span><h2>${e.titre}</h2>
-    <p>${maj(fmt(e.d, {weekday: "long"}))}, ${e.lieu}${e.vers ? ", <span class='vers'>date approximative</span>" : ""}</p><span class="dans">${dans}</span></div></div>`;
+    <p>${maj(fmt(e.d, {weekday: "long"}))}, ${e.lieu}${e.vers ? ", <span class='vers'>date approximative</span>" : ""}</p><span class="dans">${dans}</span>
+    <div class="gestes" data-gestes data-titre="${attr(e.titre)}" data-date="${e.date}" data-lieu="${attr(e.lieu)}" data-lien="agenda.html"${e.vers ? " data-vers" : ""}></div></div></div>`;
 }
 const court = d => maj(fmt(d, {weekday: "short", day: "numeric", month: "short"}));
 const lieu = e => e.lieu + (e.vers ? `, <span class="vers">date approximative</span>` : "");
