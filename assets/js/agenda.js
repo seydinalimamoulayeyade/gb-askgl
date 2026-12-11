@@ -28,6 +28,7 @@ window.AGENDA = {
     ["2026-11-28", "chant", "Chant famille Baye Selle Mbengue", "Dakar", false],
     ["2026-12-05", "niane", "Nianou Mame Babacar Laye", "Yoff", true],
     ["2026-12-19", "niane", "Nianou Cherif Ousseynou Laye", "Cambérène", false],
-    ["2026-12-25", "appel", "Appel de la Jeunesse", "Cambérène", false]
+    ["2026-12-25", "appel", "Appel de la Jeunesse", "Cambérène", false],
+    ["2027-01-09", "appel", "147ᵉ Appel de Seydina Limamou Lahi (PSL), 9 et 10 janvier", "Yoff Diamalaye, Cambérène et Ngor", false]
   ]
 };

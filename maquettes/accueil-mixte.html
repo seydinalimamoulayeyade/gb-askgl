@@ -157,7 +157,7 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
   </div>
 
   <div class="appel"><div class="wrap">
-    <div><b>147ᵉ Appel</b><span>Date annoncée par le Groupement central</span></div>
+    <div><b>147ᵉ Appel</b><span>Les 9 et 10 janvier 2027. <span data-compte="2027-01-09" style="font-weight:700"></span></span></div>
     <div><b>3 sites</b><span>Yoff Diamalaye, Cambérène, Ngor</span></div>
     <div><b>3 000 m²</b><span>Chapiteau principal de Yoff en 2026</span></div>
   </div></div>
@@ -172,7 +172,7 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
   </div></section>
 
   <section class="chantier"><div class="wrap">
-    <div><h2>Le chantier en direct</h2><p style="color:var(--doux);margin:1rem 0 1.5rem">Pendant la préparation, suivez chaque étape franchie sur les trois sites, d'ici ou de la diaspora.</p><a class="btn plein" href="appel.html">Suivre le chantier</a></div>
+    <div><h2>Le chantier du 147ᵉ Appel</h2><p style="color:var(--doux);margin:1rem 0 1.5rem">Rendez-vous les 9 et 10 janvier 2027. D'ici là, suivez chaque étape franchie sur les trois sites, d'ici ou de la diaspora.</p><a class="btn plein" href="appel.html">Suivre le chantier</a></div>
     <div>
       <h3 style="margin-bottom:1rem">Fiche de chantier <span class="exemple">Exemple</span></h3>
       <div class="fiches">
@@ -234,6 +234,13 @@ const calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll("video").forEach(v=>{
   if(calme){v.removeAttribute("autoplay");v.pause();v.controls=true;return;}
   new IntersectionObserver(([e])=>{e.isIntersecting?v.play().catch(()=>{}):v.pause();},{threshold:.4}).observe(v);
+});
+</script>
+<script>
+/* Compte à rebours vers le 147ᵉ Appel */
+document.querySelectorAll("[data-compte]").forEach(e => {
+  const n = Math.round((new Date(e.dataset.compte + "T00:00") - new Date(new Date().toDateString())) / 864e5);
+  e.textContent = n > 1 ? `Dans ${n} jours` : n === 1 ? "Demain" : n >= -1 ? "En ce moment" : "";
 });
 </script>
 </body>
