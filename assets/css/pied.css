@@ -39,3 +39,8 @@ footer.pied .pied-bas a{text-decoration:underline}
 @media (max-width:520px){.haut{right:.9rem;bottom:.9rem;width:44px;height:44px}}
 /* Sur téléphone, laisser la place au bouton « Remonter » sous les crédits */
 @media (max-width:520px){footer.pied{padding-bottom:4.5rem}}
+/* « Partager sur WhatsApp » et « Ajouter à mon agenda » */
+.gestes{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.geste{display:inline-flex;align-items:center;min-height:40px;padding:.3rem .9rem;border-radius:99px;background:#fff;color:#04623A;border:1.5px solid #04623A;font-weight:650;font-size:.9rem;line-height:1.2;white-space:nowrap;text-decoration:none}
+.geste:hover{text-decoration:underline}
+.geste:focus-visible{outline:3px solid #E6BB37;outline-offset:2px}
