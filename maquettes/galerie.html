@@ -161,7 +161,7 @@ const MEDIAS=[
   ["photo", "../assets/photos/appel-2022/appel-2022-06-alignement.jpg", "Tenir le tube bien droit", "montage", "Appel 2022, Layene Digital"],
   ["photo", "../assets/photos/appel-2022/appel-2022-10-dechargement.jpg", "Décharger les tubes", "montage", "Appel 2022, Layene Digital"],
 ];
-const CATS={tout:"Tout",montage:"Montage",equipes:"Équipes",visites:"Visites",videos:"Vidéos"};
+const CATS={tout:"Tout",montage:"Montage",equipes:"Équipes",visites:"Visites du Général",videos:"Vidéos"};
 let filtre="tout",liste=[],i=0;
 const $=s=>document.querySelector(s), dlg=$("#visionneuse");
 $("#filtres").innerHTML=Object.entries(CATS).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${k==="tout"}">${v} <span>${k==="tout"?MEDIAS.length:MEDIAS.filter(m=>m[3]===k).length}</span></button>`).join("");
