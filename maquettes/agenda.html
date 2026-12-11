@@ -66,19 +66,27 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 .filtres button{font:inherit;font-weight:600;background:#fff;color:var(--vert);border:2px solid var(--vert);border-radius:99px;padding:.4rem 1rem;cursor:pointer}
 .filtres button[aria-pressed="true"]{background:var(--vert);color:#fff}
 .filtres span{font-weight:500}
-.mois{font-size:1.1rem;color:var(--doux);font-weight:650;margin:2rem 0 .4rem;text-transform:capitalize}
-ol.evts{list-style:none;margin:0;padding:0}
-.evt{display:grid;grid-template-columns:4.5rem 1fr;gap:1.2rem;align-items:center;padding:1rem 0;border-top:2px dashed #BFD3C6}
-.evt .date{text-align:center;border:3px solid var(--vert);border-radius:6px;padding:.35rem 0;color:var(--vert);background:#fff}
-.evt .date b{display:block;font-size:1.8rem;line-height:1}
-.evt .date small{font-size:.875rem;font-weight:650;text-transform:capitalize}
-.evt h3{font-size:1.15rem;margin:0 0 .25rem}
-.evt p{margin:0;color:var(--doux);font-size:.95rem}
-.evt .type{color:var(--vert);margin-right:.4rem}
-.evt .type.chant{color:#8A6A08}
-.evt .type.appel{color:var(--encre)}
-.evt .vers{font-style:italic}
-.passes .evt h3,.passes .evt p,.passes .evt .type,.passes .evt .date{color:var(--doux)}
+/* Ensuite : les trois rendez-vous suivants */
+.ensuite{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.2rem}
+.ensuite div{border:2px solid var(--vert);border-radius:8px;padding:1rem 1.2rem;background:#fff}
+.ensuite time{display:block;font-weight:700;color:var(--vert)}
+.ensuite b{display:block;line-height:1.3;margin:.3rem 0}
+.ensuite p{margin:0;color:var(--doux);font-size:.95rem}
+.sous-titre{font-size:1.25rem;color:var(--encre);margin-top:2rem}
+/* Toute l'année : une ligne par rendez-vous */
+ol.lignes{list-style:none;margin:0;padding:0;border-top:2px solid var(--vert)}
+.ligne{display:grid;grid-template-columns:7.5rem 1fr 12rem 5.5rem;gap:1rem;align-items:baseline;padding:.65rem 0;border-bottom:1px dashed #BFD3C6}
+.ligne time{font-weight:700;color:var(--vert);white-space:nowrap}
+.ligne .lieu{color:var(--doux)}
+.ligne .type{justify-self:start;color:var(--vert)}
+.ligne .type.chant{color:#8A6A08}
+.ligne .type.appel{color:var(--encre)}
+.ligne .vers{font-style:italic;color:var(--doux);font-size:.95rem}
+.voir-tout{font:inherit;font-weight:700;color:var(--vert);background:#fff;border:2px solid var(--vert);border-radius:8px;padding:.6rem 1.1rem;margin-top:1rem;cursor:pointer}
+details.passes{margin-top:1.5rem}
+details.passes summary{cursor:pointer;font-weight:700;color:var(--vert);padding:.6rem 0}
+details.passes .ligne,details.passes .ligne time,details.passes .ligne .type{color:var(--doux)}
+@media (max-width:760px){.ensuite{grid-template-columns:1fr}.ligne{grid-template-columns:6.2rem 1fr auto;gap:.2rem .8rem}.ligne b{grid-column:2/4}.ligne .lieu{grid-column:2}.ligne .type{grid-column:3}.ligne .lieu{font-size:.95rem}.ligne{padding:.55rem 0}}
 .passes .evt .date{border-color:#AFC3B7}
 .vide{background:var(--clair);border-radius:6px;padding:1.2rem 1.4rem}
 .source{font-size:.9rem;color:var(--doux);margin-top:2rem}
@@ -115,6 +123,7 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
 
   <section><div class="wrap">
     <div id="prochain"></div>
+    <div id="ensuite"></div>
     <p class="appel-rappel">L'Appel, événement phare de la communauté, mobilise toute l'association sur trois sites. <a href="appel.html">Suivre le chantier de l'Appel</a></p>
   </div></section>
 
@@ -122,7 +131,7 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
     <h2 id="titre-annee"></h2>
     <div class="filtres" role="group" aria-label="Filtrer les événements"></div>
     <div id="a-venir"></div>
-    <div id="passes" class="passes"></div>
+    <div id="passes"></div>
     <p class="source"><span class="vers">Vers</span> : date fixée selon le calendrier lunaire, à confirmer quelques jours avant. Source : <span id="source"></span>.</p>
   </div></section>
 </main>
@@ -142,12 +151,12 @@ const TYPES = {tout: "Tout", niane: "Nianes", chant: "Chants", appel: "Appels"};
 const NOM = {niane: "Niane", chant: "Chant", appel: "Appel"};
 const p = new URLSearchParams(location.search).get("date");          /* ?date=AAAA-MM-JJ pour tester */
 const auj = p ? jour(p) : new Date(new Date().toDateString());
-let filtre = "tout";
+let filtre = "tout", toutVoir = false;
 function jour(s) { const [a, m, j] = s.split("-").map(Number); return new Date(a, m - 1, j); }
 const fmt = (d, o) => d.toLocaleDateString("fr-FR", o);
 const maj = s => s[0].toUpperCase() + s.slice(1);
 const evts = evenements.map(([date, type, titre, lieu, vers]) => ({d: jour(date), type, titre, lieu, vers})).sort((x, y) => x.d - y.d);
-document.getElementById("titre-annee").textContent = `Calendrier ${annee}`;
+document.getElementById("titre-annee").textContent = `Toute l'année`;
 document.getElementById("source").textContent = source;
 
 function carte(e) {
@@ -158,30 +167,33 @@ function carte(e) {
     <div><span class="type">Prochain rendez-vous : ${NOM[e.type]}</span><h2>${e.titre}</h2>
     <p>${maj(fmt(e.d, {weekday: "long"}))}, ${e.lieu}${e.vers ? ", <span class='vers'>date approximative</span>" : ""}</p><span class="dans">${dans}</span></div></div>`;
 }
+const court = d => maj(fmt(d, {weekday: "short", day: "numeric", month: "short"}));
+const lieu = e => e.lieu + (e.vers ? `, <span class="vers">date approximative</span>` : "");
 function liste(items) {
-  let html = "", mois = "";
-  for (const e of items) {
-    const m = fmt(e.d, {month: "long", year: "numeric"});
-    if (m !== mois) { html += (mois ? "</ol>" : "") + `<h3 class="mois">${m}</h3><ol class="evts">`; mois = m; }
-    html += `<li class="evt"><div class="date"><b>${e.d.getDate()}</b><small>${fmt(e.d, {weekday: "short"})}</small></div>
-      <div><h3>${e.titre}</h3><p><span class="type ${e.type}">${NOM[e.type]}</span>${e.lieu}${e.vers ? ", <span class='vers'>date approximative</span>" : ""}</p></div></li>`;
-  }
-  return html + (mois ? "</ol>" : "");
+  return `<ol class="lignes">${items.map(e => `<li class="ligne"><time>${court(e.d)}</time><b>${e.titre}</b>
+    <span class="lieu">${lieu(e)}</span><span class="type ${e.type}">${NOM[e.type]}</span></li>`).join("")}</ol>`;
 }
 function afficher() {
   const vus = evts.filter(e => filtre === "tout" || e.type === filtre);
   const venir = vus.filter(e => e.d >= auj), passes = vus.filter(e => e.d < auj);
-  document.getElementById("a-venir").innerHTML = "<h3>À venir</h3>" + (venir.length ? liste(venir)
-    : `<p class="vide">Plus aucun rendez-vous prévu en ${annee}. Le calendrier ${annee + 1} sera publié ici dès sa sortie.</p>`);
-  document.getElementById("passes").innerHTML = passes.length ? `<h3 style="margin-top:2.5rem">Déjà passés en ${annee}</h3>` + liste(passes) : "";
+  const reste = toutVoir ? 0 : Math.max(0, venir.length - 6);
+  document.getElementById("a-venir").innerHTML = venir.length ? liste(reste ? venir.slice(0, 6) : venir)
+    + (reste ? `<button type="button" class="voir-tout">Voir les ${reste} autres rendez-vous</button>` : "")
+    : `<p class="vide">Plus aucun rendez-vous prévu. Le calendrier ${annee + 1} sera publié ici dès sa sortie.</p>`;
+  document.getElementById("passes").innerHTML = passes.length
+    ? `<details class="passes"><summary>Déjà passés en ${annee} (${passes.length})</summary>${liste(passes)}</details>` : "";
   document.querySelectorAll(".filtres button").forEach(b => b.setAttribute("aria-pressed", b.dataset.type === filtre));
 }
 const prochain = evts.find(e => e.d >= auj);
+const suivants = evts.filter(e => e.d >= auj).slice(1, 4);
+if (suivants.length) document.getElementById("ensuite").innerHTML = `<h3 class="sous-titre">Ensuite</h3><div class="ensuite">${suivants.map(e =>
+  `<div><time>${court(e.d)}</time><b>${e.titre}</b><p>${NOM[e.type]}, ${lieu(e)}</p></div>`).join("")}</div>`;
 document.getElementById("prochain").innerHTML = prochain ? carte(prochain)
   : `<p class="vide">Le calendrier ${annee + 1} sera publié ici dès sa sortie.</p>`;
 document.querySelector(".filtres").innerHTML = Object.entries(TYPES).map(([t, nom]) =>
   `<button type="button" data-type="${t}">${nom} <span>${t === "tout" ? evts.length : evts.filter(e => e.type === t).length}</span></button>`).join("");
-document.querySelector(".filtres").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filtre = b.dataset.type; afficher(); } });
+document.querySelector(".filtres").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filtre = b.dataset.type; toutVoir = false; afficher(); } });
+document.getElementById("a-venir").addEventListener("click", e => { if (e.target.closest(".voir-tout")) { toutVoir = true; afficher(); } });
 afficher();
 </script>
 </body>
