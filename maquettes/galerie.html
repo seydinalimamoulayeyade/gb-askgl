@@ -38,7 +38,7 @@ nav a[aria-current]{color:var(--vert);font-weight:700;text-decoration:underline;
 .btn{display:inline-block;text-decoration:none;font-weight:700;padding:.8rem 1.4rem;border-radius:8px;background:var(--vert);color:#fff;white-space:nowrap}
 .menu-btn{display:none;align-items:center;gap:.55rem;font:inherit;font-weight:700;color:var(--vert);background:#fff;border:2px solid var(--vert);border-radius:8px;padding:.5rem .85rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .menu-btn span{width:18px;height:2px;background:currentColor;box-shadow:0 -6px currentColor,0 6px currentColor}
-.menu-btn[aria-expanded="true"]{background:var(--clair)}.menu-btn[aria-expanded="true"] span{display:none}
+.menu-btn span{position:relative}.menu-btn[aria-expanded="true"]{background:var(--clair);padding:.5rem .7rem}.menu-btn[aria-expanded="true"] span{width:20px;height:20px;background:none;box-shadow:none}.menu-btn[aria-expanded="true"] span::before,.menu-btn[aria-expanded="true"] span::after{content:"";position:absolute;left:0;top:9px;width:20px;height:2.5px;border-radius:2px;background:currentColor;transform:rotate(45deg)}.menu-btn[aria-expanded="true"] span::after{transform:rotate(-45deg)}
 @media (max-width:1120px){header .wrap{flex-wrap:wrap}header .btn{order:1;margin-left:auto}.menu-btn{display:inline-flex;order:2}nav{order:3;width:100%;display:none}nav.ouvert{display:block}nav ul{flex-direction:column;gap:0;padding:.3rem 0 .6rem}nav li a{display:block;padding:.8rem 0;border-top:1px solid #DDE8E1;font-size:1.1rem}}
 @media (max-width:520px){header .btn{display:none}}
 @media (max-width:520px){.marque{font-size:1rem}.marque svg{width:40px}header .btn{padding:.55rem .9rem;font-size:.92rem}}
@@ -63,12 +63,13 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 .mur button:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
 .mur img{width:100%;height:auto;aspect-ratio:auto 6/5;display:block;transition:transform .4s}
 .mur button:hover img{transform:scale(1.03)}
-.mur figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .8rem .6rem;color:#fff;font-size:.9rem;background:linear-gradient(transparent,rgba(15,42,30,.85))}
+.mur figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .8rem .6rem;color:#fff;font-size:.9rem;background:linear-gradient(transparent,rgba(15,42,30,.85));pointer-events:none}
 .lecture{position:absolute;top:.7rem;left:.7rem;background:var(--or);color:var(--encre);font-size:.875rem;font-weight:700;padding:.15rem .6rem;border-radius:99px}
 @media (prefers-reduced-motion:reduce){.mur img{transition:none}}
 dialog{border:none;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%}
 dialog::backdrop{background:rgba(15,42,30,.94)}
-.cadre{background:var(--encre);border-radius:8px;overflow:hidden}
+.cadre{position:relative;background:var(--encre);border-radius:8px;overflow:hidden}
+#fermer{position:absolute;top:.6rem;right:.6rem;z-index:2;width:44px;height:44px;margin:0;padding:0;border-radius:50%;font-size:1.9rem;line-height:1;background:#fff;color:var(--vert);box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .cadre img,.cadre video{display:block;width:100%;max-height:78vh;object-fit:contain;background:var(--encre)}
 .bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem;color:#fff;padding:.8rem 1rem}
 .bas small{display:block;color:#CFE3D7}
@@ -78,6 +79,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5re
 footer svg{width:170px}
 </style>
 <link rel="stylesheet" href="../assets/css/pied.css">
+<script src="../assets/js/commun.js" defer></script>
 </head>
 <body>
 <div class="note">Maquette — page « Galerie ». Photos Layene Digital (2022), Diamalahi Events (2023) et Groupe Bâche.</div>
@@ -92,7 +94,8 @@ footer svg{width:170px}
 document.querySelector(".menu-btn").addEventListener("click", e => {
   const ouvert = document.getElementById("menu").classList.toggle("ouvert");
   e.currentTarget.setAttribute("aria-expanded", ouvert);
-  e.currentTarget.lastChild.textContent = ouvert ? "Fermer" : "Menu";
+  e.currentTarget.lastChild.textContent = ouvert ? "" : "Menu";
+  ouvert ? e.currentTarget.setAttribute("aria-label", "Fermer le menu") : e.currentTarget.removeAttribute("aria-label");
 });
 </script>
 
@@ -108,7 +111,7 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
 <dialog id="visionneuse" aria-label="Média agrandi">
   <div class="cadre"><div id="media"></div>
     <div class="bas"><div><span id="leg"></span><small id="src"></small></div>
-      <div><button id="prec" aria-label="Média précédent">Précédent</button><button id="suiv" aria-label="Média suivant">Suivant</button><button id="fermer">Fermer</button></div></div>
+      <div><button id="prec" aria-label="Média précédent">Précédent</button><button id="suiv" aria-label="Média suivant">Suivant</button><button id="fermer" aria-label="Fermer la visionneuse">×</button></div></div>
   </div>
 </dialog>
 

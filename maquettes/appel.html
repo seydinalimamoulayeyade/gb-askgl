@@ -38,7 +38,7 @@ nav a[aria-current]{color:var(--vert);font-weight:700;text-decoration:underline;
 .btn{display:inline-block;text-decoration:none;font-weight:700;padding:.8rem 1.4rem;border-radius:8px;background:var(--vert);color:#fff;white-space:nowrap}
 .menu-btn{display:none;align-items:center;gap:.55rem;font:inherit;font-weight:700;color:var(--vert);background:#fff;border:2px solid var(--vert);border-radius:8px;padding:.5rem .85rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .menu-btn span{width:18px;height:2px;background:currentColor;box-shadow:0 -6px currentColor,0 6px currentColor}
-.menu-btn[aria-expanded="true"]{background:var(--clair)}.menu-btn[aria-expanded="true"] span{display:none}
+.menu-btn span{position:relative}.menu-btn[aria-expanded="true"]{background:var(--clair);padding:.5rem .7rem}.menu-btn[aria-expanded="true"] span{width:20px;height:20px;background:none;box-shadow:none}.menu-btn[aria-expanded="true"] span::before,.menu-btn[aria-expanded="true"] span::after{content:"";position:absolute;left:0;top:9px;width:20px;height:2.5px;border-radius:2px;background:currentColor;transform:rotate(45deg)}.menu-btn[aria-expanded="true"] span::after{transform:rotate(-45deg)}
 @media (max-width:1120px){header .wrap{flex-wrap:wrap}header .btn{order:1;margin-left:auto}.menu-btn{display:inline-flex;order:2}nav{order:3;width:100%;display:none}nav.ouvert{display:block}nav ul{flex-direction:column;gap:0;padding:.3rem 0 .6rem}nav li a{display:block;padding:.8rem 0;border-top:1px solid #DDE8E1;font-size:1.1rem}}
 @media (max-width:520px){header .btn{display:none}}
 @media (max-width:520px){.marque{font-size:1rem}.marque svg{width:40px}header .btn{padding:.55rem .9rem;font-size:.92rem}}
@@ -87,6 +87,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5re
 footer svg{width:170px}
 </style>
 <link rel="stylesheet" href="../assets/css/pied.css">
+<script src="../assets/js/commun.js" defer></script>
 </head>
 <body>
 <div class="note">Maquette — page « L'Appel ». L'avancement du chantier est un exemple.</div>
@@ -101,7 +102,8 @@ footer svg{width:170px}
 document.querySelector(".menu-btn").addEventListener("click", e => {
   const ouvert = document.getElementById("menu").classList.toggle("ouvert");
   e.currentTarget.setAttribute("aria-expanded", ouvert);
-  e.currentTarget.lastChild.textContent = ouvert ? "Fermer" : "Menu";
+  e.currentTarget.lastChild.textContent = ouvert ? "" : "Menu";
+  ouvert ? e.currentTarget.setAttribute("aria-label", "Fermer le menu") : e.currentTarget.removeAttribute("aria-label");
 });
 </script>
 
