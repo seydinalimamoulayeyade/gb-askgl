@@ -1,6 +1,8 @@
 /* Pied de page commun aux maquettes : le bas de la tente */
-footer.pied{background:linear-gradient(transparent 30px,#0F2A1E 30px);color:#CFE3D7;padding:0 0 1.5rem;margin-top:3rem}
-footer.pied .pied-frange{height:30px;background:repeating-linear-gradient(90deg,#04623A 0 30px,#fff 30px 60px);-webkit-mask:radial-gradient(15px at 15px 0,#0000 98%,#000) 0 0/30px 100%;mask:radial-gradient(15px at 15px 0,#0000 98%,#000) 0 0/30px 100%}
+footer.pied{background:#0F2A1E;color:#CFE3D7;padding:0 0 1.5rem;margin-top:3rem}
+/* Entrée en bâche drapée, comme les sections vert foncé */
+footer.pied .pied-frange{height:42px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 42' preserveAspectRatio='none'%3E%3Cpath d='M0 0H300V5Q150 74 0 5Z' fill='%23fff'/%3E%3Cpath d='M0 5Q150 74 300 5' fill='none' stroke='%23E6BB37' stroke-width='2' stroke-dasharray='7 6'/%3E%3Cg fill='%23E6BB37'%3E%3Ccircle cx='0' cy='6' r='6.5'/%3E%3Ccircle cx='300' cy='6' r='6.5'/%3E%3C/g%3E%3Cg fill='%230F2A1E'%3E%3Ccircle cx='0' cy='6' r='2.6'/%3E%3Ccircle cx='300' cy='6' r='2.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/300px 42px repeat-x}
+@media (max-width:520px){footer.pied .pied-frange{height:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 195 32' preserveAspectRatio='none'%3E%3Cpath d='M0 0H195V5Q97.5 56 0 5Z' fill='%23fff'/%3E%3Cpath d='M0 5Q97.5 56 195 5' fill='none' stroke='%23E6BB37' stroke-width='2' stroke-dasharray='7 6'/%3E%3Cg fill='%23E6BB37'%3E%3Ccircle cx='0' cy='6' r='6.5'/%3E%3Ccircle cx='195' cy='6' r='6.5'/%3E%3C/g%3E%3Cg fill='%230F2A1E'%3E%3Ccircle cx='0' cy='6' r='2.6'/%3E%3Ccircle cx='195' cy='6' r='2.6'/%3E%3C/g%3E%3C/svg%3E");background-size:195px 32px}}
 footer.pied .pied-grille{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.5rem;align-items:start;padding:3rem 0 2.5rem}
 footer.pied svg{width:170px;height:auto;display:block}
 footer.pied p{margin:.5rem 0 0;line-height:1.5}
@@ -35,3 +37,5 @@ footer.pied .pied-bas a{text-decoration:underline}
 .haut:focus-visible{outline:3px solid #0F2A1E;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.haut{transition:none}}
 @media (max-width:520px){.haut{right:.9rem;bottom:.9rem;width:44px;height:44px}}
+/* Sur téléphone, laisser la place au bouton « Remonter » sous les crédits */
+@media (max-width:520px){footer.pied{padding-bottom:4.5rem}}
