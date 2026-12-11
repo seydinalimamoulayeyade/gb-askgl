@@ -62,11 +62,11 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 .fiche{border:2px solid var(--vert);border-radius:8px;padding:1.1rem 1.3rem;display:grid;grid-template-columns:1fr auto;gap:.3rem 1.5rem}
 .fiche h3{font-size:1.3rem}
 .fiche p{margin:0;color:var(--doux);grid-column:1}
-.fiche ul{grid-column:2;grid-row:1/span 2;list-style:none;margin:0;padding:0;font-size:.95rem}
-.fiche li{display:flex;gap:.5rem;align-items:center;padding:.12rem 0}
-.fiche li::before{content:"";flex:none;width:15px;height:15px;border:2px solid var(--doux);border-radius:3px}
-.fiche li.fait{color:var(--doux)}
-.fiche li.fait::before{background:var(--vert) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E") center/11px no-repeat;border-color:var(--vert)}
+.fiche ul{grid-column:2;grid-row:1/span 2;list-style:none;margin:0;padding:0;font-size:.95rem;min-width:17rem}
+.fiche li{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.35rem 0;border-bottom:1px dashed #BFD3C6}
+.fiche li:last-child{border-bottom:0}
+.fiche .etat{flex:none;font-size:.875rem;font-weight:700;line-height:1.4;padding:0 .6rem;border-radius:99px;border:2px solid #8FA59A;color:var(--doux)}
+.fiche li.fait .etat{background:var(--vert);border-color:var(--vert);color:#fff}
 .exemple{white-space:nowrap;background:#FFF1B8;color:#6B5300;font-size:.875rem;font-weight:600;padding:.1rem .5rem;border-radius:99px;margin-left:.4rem;vertical-align:middle}
 @media (max-width:900px){.sites{grid-template-columns:1fr}.fiche{grid-template-columns:1fr}.fiche ul{grid-column:1;grid-row:auto;margin-top:.5rem}}
 /* Journal */
@@ -128,9 +128,9 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
         <text x="50" y="160" text-anchor="end">Ngor</text><text x="185" y="190" text-anchor="middle">Yoff Diamalaye</text><text x="300" y="175" text-anchor="middle">Cambérène</text>
       </svg>
       <div class="fiches">
-      <div class="fiche"><h3>Yoff Diamalaye</h3><p>Site principal : chapiteau de 3 000 m² en 2026, cœur du projet Taaral Diamalahi.</p><ul><li class="fait">Matériel livré</li><li class="fait">Tubes plantés</li><li class="fait">Chapiteau dressé</li><li>Éclairage et finitions</li></ul></div>
-      <div class="fiche"><h3>Cambérène</h3><p>Accueil de la cérémonie d'ouverture.</p><ul><li class="fait">Matériel livré</li><li class="fait">Tubes plantés</li><li>Toiles tendues</li><li>Éclairage et finitions</li></ul></div>
-      <div class="fiche"><h3>Ngor</h3><p>Structures annexes montées par nos équipes.</p><ul><li class="fait">Matériel livré</li><li>Tubes plantés</li><li>Structures annexes</li><li>Éclairage et finitions</li></ul></div>
+      <div class="fiche"><h3>Yoff Diamalaye</h3><p>Site principal : chapiteau de 3 000 m² en 2026, cœur du projet Taaral Diamalahi.</p><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li class="fait">Tubes plantés <span class="etat">Fait</span></li><li class="fait">Chapiteau dressé <span class="etat">Fait</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></div>
+      <div class="fiche"><h3>Cambérène</h3><p>Accueil de la cérémonie d'ouverture.</p><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li class="fait">Tubes plantés <span class="etat">Fait</span></li><li>Toiles tendues <span class="etat">À venir</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></div>
+      <div class="fiche"><h3>Ngor</h3><p>Structures annexes montées par nos équipes.</p><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li>Tubes plantés <span class="etat">À venir</span></li><li>Structures annexes <span class="etat">À venir</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></div>
       </div>
     </div>
   </div></section>
