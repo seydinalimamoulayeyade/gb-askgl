@@ -19,11 +19,13 @@ footer.pied .pied-bas{display:flex;flex-wrap:wrap;justify-content:space-between;
 footer.pied .pied-bas p{margin:0}
 footer.pied .pied-bas a{text-decoration:underline}
 @media (max-width:860px){footer.pied .pied-grille{grid-template-columns:1fr 1fr}footer.pied .pied-asso{grid-column:1/-1}}
-/* Mobile : version légère, le Menu de l'en-tête donne déjà toutes les pages */
+/* Mobile : version légère, avec la liste des pages sur deux colonnes pour changer de page sans remonter */
 @media (max-width:520px){
   footer.pied{margin-top:2rem}
   footer.pied .pied-grille{grid-template-columns:1fr;gap:1.2rem;padding:2rem 0 1.4rem}
-  footer.pied .pied-liens,footer.pied .pied-option,footer.pied .pied-joindre .pied-titre{display:none}
+  footer.pied .pied-liens .pied-titre,footer.pied .pied-option,footer.pied .pied-joindre .pied-titre{display:none}
+  footer.pied .pied-liens ul{grid-template-columns:1fr 1fr;gap:0 1rem}
+  footer.pied .pied-liens a{display:flex;align-items:center;min-height:40px}
   footer.pied svg{width:110px}
   footer.pied .pied-joindre{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}
   footer.pied .pied-joindre p{margin:0}
