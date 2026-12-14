@@ -36,3 +36,20 @@ document.querySelectorAll("[data-gestes]").forEach(z => {
   z.innerHTML = `<a class="geste" href="https://wa.me/?text=${encodeURIComponent(message + " " + url)}" target="_blank" rel="noopener">Partager sur WhatsApp</a>`
     + `<a class="geste" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}" download="${nom}.ics">Ajouter à mon agenda</a>`;
 });
+
+/* En-tête : caché quand on descend, il revient dès qu'on remonte un peu (jamais caché menu ouvert ou au clavier) */
+(() => {
+  const h = document.querySelector("body > header");
+  if (!h) return;
+  let avant = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY, d = y - avant;
+    h.classList.toggle("ombre", y > 10);
+    if (y < h.offsetHeight) { h.classList.remove("cache"); avant = y; return; }
+    if (Math.abs(d) < 8) return;
+    const ouvert = h.querySelector('[aria-expanded="true"]') || h.contains(document.activeElement);
+    h.classList.toggle("cache", d > 0 && !ouvert);
+    avant = y;
+  }, {passive: true});
+  h.addEventListener("focusin", () => h.classList.remove("cache"));
+})();

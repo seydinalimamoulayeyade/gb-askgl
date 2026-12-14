@@ -27,3 +27,8 @@ a{transition:color var(--duree) var(--ease)}
 .clair-fond{background:#EEF5F0}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+/* En-tête accroché : caché quand on descend, il revient dès qu'on remonte (script dans commun.js) */
+body>header{position:sticky;top:0;z-index:40;background:#fff;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+body>header.ombre{box-shadow:0 2px 12px rgba(15,42,30,.1)}
+body>header.cache{transform:translateY(-100%);box-shadow:none}
+@media (prefers-reduced-motion:reduce){body>header{transition:none}}
