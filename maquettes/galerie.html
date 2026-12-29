@@ -608,15 +608,43 @@
           chantier de l'Appel en images, année après année.
         </p>
       </div>
-      <div class="outils">
-        <div
-          class="filtres"
-          id="filtres"
-          role="group"
-          aria-label="Filtrer la galerie par thÃ¨me"
-        ></div>
+      <!-- Filtres unifiés -->
+      <div class="filtres-barre" id="filtres-galerie">
+        <div class="filtre-groupe">
+          <label for="filtre-annee">Année</label>
+          <select id="filtre-annee" class="select-custom">
+            <option value="tous">Toutes les années</option>
+            <option value="2026">2026 (147ᵉ Appel)</option>
+            <option value="2023">2023 (146ᵉ Appel)</option>
+            <option value="2022">2022 (145ᵉ Appel)</option>
+          </select>
+        </div>
+        
+        <div class="filtre-groupe">
+          <label for="filtre-categorie">Catégorie</label>
+          <select id="filtre-categorie" class="select-custom">
+            <option value="tous">Toutes les catégories</option>
+            <option value="montage">Montage</option>
+            <option value="equipes">Équipes</option>
+            <option value="visites">Visites du Général</option>
+            <option value="videos">Vidéos</option>
+          </select>
+        </div>
+        
+        <div class="filtre-groupe">
+          <label for="filtre-format">Format</label>
+          <select id="filtre-format" class="select-custom">
+            <option value="tous">Tous les médias</option>
+            <option value="photo">Photos</option>
+            <option value="video">Vidéos</option>
+          </select>
+        </div>
+        
+        <div class="compteurs">
+          <div id="compte-total">60 médias au total</div>
+          <div id="compte-detail">57 photos · 3 vidéos</div>
+        </div>
       </div>
-      <p class="compte" id="compte" role="status"></p>
       <div id="timeline"></div>
     </main>
 
@@ -686,3 +714,5 @@
     <script src="../assets/js/galerie-timeline.js"></script>
   </body>
 </html>
+
+

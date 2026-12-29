@@ -96,11 +96,18 @@ const APPELS = {
   }
 };
 
-const CATS = { tout: "Tout", montage: "Montage", equipes: "Équipes", visites: "Visites du Général", videos: "Vidéos" };
+const CATS = { 
+  tout: "Toutes les catégories", 
+  montage: "Montage", 
+  equipes: "Équipes", 
+  visites: "Visites du Général", 
+  videos: "Vidéos" 
+};
 
-let filtre = "tout";
+let anneeFiltre = "tout";
+let categorieFiltre = "tout";
+let formatFiltre = "tout";
 let listeComplete = [];
-let appelsCourants = [];
 
 function grouperParAppel(medias) {
   const groupes = {};
@@ -112,7 +119,21 @@ function grouperParAppel(medias) {
 }
 
 function filtrerMedias() {
-  return filtre === "tout" ? MEDIAS_DATA : MEDIAS_DATA.filter(m => m.cat === filtre);
+  let medias = MEDIAS_DATA;
+  
+  if (anneeFiltre !== "tout") {
+    medias = medias.filter(m => m.annee === parseInt(anneeFiltre));
+  }
+  
+  if (categorieFiltre !== "tout") {
+    medias = medias.filter(m => m.cat === categorieFiltre);
+  }
+  
+  if (formatFiltre !== "tout") {
+    medias = medias.filter(m => m.type === formatFiltre);
+  }
+  
+  return medias;
 }
 
 function fig(m, index) {
@@ -125,47 +146,47 @@ function fig(m, index) {
 function rendreTimeline() {
   const medias = filtrerMedias();
   listeComplete = medias;
-  const groupes = grouperParAppel(medias);
-  appelsCourants = Object.keys(groupes).map(Number).sort((a, b) => b - a);
   
-  const html = appelsCourants.map(num => {
-    const infos = APPELS[num];
-    const photos = groupes[num];
-    return `<section class="appel-bloc">
-      <div class="appel-entete">
-        <h2>${infos.num}ᵉ Appel — ${infos.mois}</h2>
-        <p class="meta">${infos.sites}</p>
-        ${infos.contexte ? `<p class="contexte">${infos.contexte}</p>` : ""}
-      </div>
-      <div class="mur">${photos.map((m, i) => fig(m, medias.indexOf(m))).join("")}</div>
-    </section>`;
-  }).join("");
-  
+  const html = `<div class="mur">${medias.map((m, i) => fig(m, i)).join("")}</div>`;
   document.getElementById("timeline").innerHTML = html;
   
   const total = medias.length;
   const photoCount = medias.filter(m => m.type === "photo").length;
   const videoCount = medias.filter(m => m.type === "video").length;
-  document.getElementById("compte").textContent = total ? 
-    `${total} médias (${photoCount} photos, ${videoCount} vidéos)` : 
-    "Aucun média pour ce filtre.";
+  
+  document.getElementById("compte-total").textContent = total ? 
+    `${total} média${total > 1 ? 's' : ''} au total` : 
+    "Aucun média pour cette sélection";
+    
+  document.getElementById("compte-detail").textContent = total ? 
+    `${photoCount} photo${photoCount > 1 ? 's' : ''} · ${videoCount} vidéo${videoCount > 1 ? 's' : ''}` : 
+    "";
 }
 
-function boutonsFiltres() {
-  const html = Object.entries(CATS).map(([k, v]) => {
-    const count = (k === "tout" ? MEDIAS_DATA : MEDIAS_DATA.filter(m => m.cat === k)).length;
-    return `<button type="button" data-c="${k}" aria-pressed="${k === filtre}">${v} <span>${count}</span></button>`;
-  }).join("");
-  document.getElementById("filtres").innerHTML = html;
+function initialiserFiltres() {
+  // Les selects année et catégorie ont déjà leurs options dans le HTML
+  // On attache juste les événements
+  
+  const selectAnnee = document.getElementById("filtre-annee");
+  const selectCategorie = document.getElementById("filtre-categorie");
+  const selectFormat = document.getElementById("filtre-format");
+  
+  // Événements
+  selectAnnee.addEventListener("change", e => {
+    anneeFiltre = e.target.value;
+    rendreTimeline();
+  });
+  
+  selectCategorie.addEventListener("change", e => {
+    categorieFiltre = e.target.value;
+    rendreTimeline();
+  });
+  
+  selectFormat.addEventListener("change", e => {
+    formatFiltre = e.target.value;
+    rendreTimeline();
+  });
 }
-
-document.getElementById("filtres").addEventListener("click", e => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  filtre = b.dataset.c;
-  boutonsFiltres();
-  rendreTimeline();
-});
 
 // Visionneuse
 let indexCourant = 0;
@@ -200,5 +221,5 @@ dlg.addEventListener("keydown", e => {
 });
 
 // Init
-boutonsFiltres();
+initialiserFiltres();
 rendreTimeline();
