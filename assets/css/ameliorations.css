@@ -1,0 +1,133 @@
+/**
+ * Améliorations du design GB-ASKGL
+ * Micro-interactions et polish
+ */
+
+/* Transitions sur les boutons */
+.btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(4, 98, 58, 0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(4, 98, 58, 0.2);
+}
+
+/* Cartes de la galerie : élévation au survol */
+.mur figure {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mur figure:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(15, 42, 30, 0.15);
+}
+
+/* Badges d'avancement : effet au survol */
+.fiche li {
+  transition: background-color 0.2s ease;
+}
+
+.fiche li:hover {
+  background-color: rgba(228, 240, 233, 0.3);
+}
+
+/* Menu burger : amélioration du feedback */
+.menu-btn:hover {
+  background: var(--clair);
+}
+
+/* Navigation : soulignement animé */
+nav a {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--vert);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav a[aria-current]::after {
+  width: 100%;
+}
+
+/* Filtres de la galerie : transition */
+.filtres button {
+  transition: all 0.2s ease;
+}
+
+.filtres button:hover:not([aria-pressed="true"]) {
+  background: var(--clair);
+  transform: translateY(-1px);
+}
+
+/* Cartes des sites (page Appel) */
+.fiche {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fiche:hover {
+  border-color: var(--vert2);
+  box-shadow: 0 4px 12px rgba(4, 98, 58, 0.1);
+}
+
+/* Amélioration mobile du pied de page */
+@media (max-width: 768px) {
+  .pied-grille {
+    gap: 2rem;
+  }
+  
+  .pied-asso {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .pied-liens {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Compteur : animation d'apparition */
+[data-compte] {
+  display: inline-block;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
