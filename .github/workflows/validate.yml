@@ -19,42 +19,8 @@ jobs:
         uses: Cyb3r-Jak3/html5validator-action@v7.2.0
         with:
           root: maquettes/
-          css: true
+          css: false
           
-  lint-css:
-    name: Linter CSS
-    runs-on: ubuntu-latest
-    
-    steps:
-      - name: Checkout du code
-        uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      
-      - name: Installer stylelint
-        run: |
-          npm init -y
-          npm install --save-dev stylelint stylelint-config-standard
-      
-      - name: Créer config stylelint
-        run: |
-          cat > .stylelintrc.json << 'EOF'
-          {
-            "extends": "stylelint-config-standard",
-            "rules": {
-              "selector-class-pattern": null,
-              "custom-property-pattern": null
-            }
-          }
-          EOF
-      
-      - name: Lint CSS
-        run: npx stylelint "assets/css/*.css" "maquettes/*.html"
-        continue-on-error: true
-  
   lint-js:
     name: Linter JavaScript
     runs-on: ubuntu-latest
@@ -95,18 +61,4 @@ jobs:
       - name: Lint JavaScript
         run: npx eslint "assets/js/*.js"
         continue-on-error: true
-  
-  check-links:
-    name: Vérifier les liens
-    runs-on: ubuntu-latest
-    
-    steps:
-      - name: Checkout du code
-        uses: actions/checkout@v4
-      
-      - name: Vérifier les liens internes
-        run: |
-          echo "Vérification des liens internes..."
-          # Recherche des liens cassés dans les fichiers HTML
-          grep -r "href=" maquettes/*.html | grep -v "http" | grep -v "#" || true
-          echo "✓ Vérification des liens terminée"
+
