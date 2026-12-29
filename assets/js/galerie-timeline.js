@@ -27,12 +27,12 @@ const MEDIAS_DATA = [
   { type: "photo", src: "../assets/photos/appel-2026/appel-2026-19-assemblage-structure.jpg", legende: "Assembler la structure", cat: "montage", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
   { type: "photo", src: "../assets/photos/appel-2026/appel-2026-20-preparation-site.jpg", legende: "Préparer le site", cat: "montage", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
   { type: "photo", src: "../assets/photos/appel-2026/appel-2026-21-equipe-benevoles.jpg", legende: "L'équipe de bénévoles", cat: "equipes", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
-  { type: "photo", src: "../assets/photos/appel-2026/appel-2026-22-construction-avancee.jpg", legende: "La construction avance", cat: "montage", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
-  { type: "photo", src: "../assets/photos/appel-2026/appel-2026-23-chantier-activite.jpg", legende: "Le chantier en pleine activité", cat: "montage", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
-  { type: "photo", src: "../assets/photos/appel-2026/appel-2026-24-installation-baches.jpg", legende: "Installer les bâches", cat: "montage", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
-  { type: "photo", src: "../assets/photos/appel-2026/appel-2026-25-travaux-progression.jpg", legende: "Les travaux progressent", cat: "montage", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
+  { type: "photo", src: "../assets/photos/appel-2026/appel-2026-22-construction-avancee.jpg", legende: "Seydina Issa Thiaw Laye, coordonnateur général de l'Appel, sur le chantier", cat: "visites", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
+  { type: "photo", src: "../assets/photos/appel-2026/appel-2026-23-chantier-activite.jpg", legende: "Le coordonnateur général échange avec les bénévoles", cat: "visites", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
+  { type: "photo", src: "../assets/photos/appel-2026/appel-2026-24-installation-baches.jpg", legende: "Seydina Issa Thiaw Laye entouré des bénévoles", cat: "visites", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
+  { type: "photo", src: "../assets/photos/appel-2026/appel-2026-25-travaux-progression.jpg", legende: "Le coordonnateur général s'adresse aux équipes", cat: "visites", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
   { type: "photo", src: "../assets/photos/appel-2026/appel-2026-26-coordination-equipe.jpg", legende: "Coordination de l'équipe", cat: "equipes", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
-  { type: "photo", src: "../assets/photos/appel-2026/appel-2026-27-chantier-vue-ensemble.jpg", legende: "Vue d'ensemble du chantier", cat: "montage", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
+  { type: "photo", src: "../assets/photos/appel-2026/appel-2026-27-chantier-vue-ensemble.jpg", legende: "Visite du coordonnateur général sur le chantier", cat: "visites", source: "Appel 2026, Layene Digital", appel: 147, annee: 2026 },
   
   // 146ᵉ Appel 2023
   { type: "photo", src: "../assets/photos/appel-2023/appel-2023-03-bache-tiree.jpg", legende: "Tirer la bâche à plusieurs", cat: "montage", source: "Appel 2023, Diamalahi Events", appel: 146, annee: 2023 },
@@ -104,9 +104,9 @@ const CATS = {
   videos: "Vidéos" 
 };
 
-let anneeFiltre = "tout";
-let categorieFiltre = "tout";
-let formatFiltre = "tout";
+let anneeFiltre = "tous";
+let categorieFiltre = "tous";
+let formatFiltre = "tous";
 let listeComplete = [];
 
 function grouperParAppel(medias) {
@@ -121,15 +121,15 @@ function grouperParAppel(medias) {
 function filtrerMedias() {
   let medias = MEDIAS_DATA;
   
-  if (anneeFiltre !== "tout") {
+  if (anneeFiltre !== "tous") {
     medias = medias.filter(m => m.annee === parseInt(anneeFiltre));
   }
   
-  if (categorieFiltre !== "tout") {
+  if (categorieFiltre !== "tous") {
     medias = medias.filter(m => m.cat === categorieFiltre);
   }
   
-  if (formatFiltre !== "tout") {
+  if (formatFiltre !== "tous") {
     medias = medias.filter(m => m.type === formatFiltre);
   }
   
@@ -154,37 +154,48 @@ function rendreTimeline() {
   const photoCount = medias.filter(m => m.type === "photo").length;
   const videoCount = medias.filter(m => m.type === "video").length;
   
-  document.getElementById("compte-total").textContent = total ? 
-    `${total} média${total > 1 ? 's' : ''} au total` : 
-    "Aucun média pour cette sélection";
-    
+  // Mise à jour du compteur
+  document.getElementById("compte-nombre").textContent = total;
   document.getElementById("compte-detail").textContent = total ? 
     `${photoCount} photo${photoCount > 1 ? 's' : ''} · ${videoCount} vidéo${videoCount > 1 ? 's' : ''}` : 
-    "";
+    "Aucun média pour cette sélection";
 }
 
 function initialiserFiltres() {
-  // Les selects année et catégorie ont déjà leurs options dans le HTML
-  // On attache juste les événements
-  
-  const selectAnnee = document.getElementById("filtre-annee");
-  const selectCategorie = document.getElementById("filtre-categorie");
-  const selectFormat = document.getElementById("filtre-format");
-  
-  // Événements
-  selectAnnee.addEventListener("change", e => {
-    anneeFiltre = e.target.value;
+  // Chips années
+  document.getElementById("filtres-annees").addEventListener("click", e => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    
+    // Désactiver les autres chips du groupe
+    chip.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("actif"));
+    chip.classList.add("actif");
+    
+    anneeFiltre = chip.dataset.annee;
     rendreTimeline();
   });
   
-  selectCategorie.addEventListener("change", e => {
-    categorieFiltre = e.target.value;
+  // Chips catégories
+  document.getElementById("filtres-categories").addEventListener("click", e => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    
+    chip.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("actif"));
+    chip.classList.add("actif");
+    
+    categorieFiltre = chip.dataset.categorie;
     rendreTimeline();
   });
   
-  selectFormat.addEventListener("change", e => {
-    formatFiltre = e.target.value;
-    rendreTimeline();
+  // Boutons format
+  document.querySelectorAll(".btn-format").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".btn-format").forEach(b => b.classList.remove("actif"));
+      btn.classList.add("actif");
+      
+      formatFiltre = btn.dataset.format;
+      rendreTimeline();
+    });
   });
 }
 
