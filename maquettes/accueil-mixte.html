@@ -141,12 +141,14 @@ section{padding:clamp(3rem,7vw,5.5rem) 0}
 .annee p{max-width:52ch;font-size:1.15rem}
 @media (max-width:760px){.annee{grid-template-columns:1fr;gap:1rem}}
 /* Galerie */
-.galerie{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:180px 180px;gap:.8rem;margin-top:2rem}
-.galerie figure{margin:0;border-radius:6px;overflow:hidden;position:relative;background:var(--vert2)}
-.galerie img{width:100%;height:100%;object-fit:cover;display:block}
-.galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem .7rem .5rem;font-size:.88rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);background:linear-gradient(transparent,rgba(15,42,30,.6) 40%,rgba(15,42,30,.92))}
-.galerie figure:first-child{grid-row:span 2}
-@media (max-width:760px){.galerie{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,140px)}.galerie figure:first-child{grid-column:span 2;grid-row:auto}}
+/* En images : cinq photos ; sur téléphone, une rangée à faire glisser */
+.apercu{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin:2rem 0 1rem}
+.apercu a{display:block;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--vert2)}
+.apercu img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.apercu a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (hover:hover){.apercu a:hover img{transform:scale(1.04)}}
+@media (max-width:760px){.apercu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none;margin-inline:-20px;padding:0 20px}.apercu::-webkit-scrollbar{display:none}.apercu a{flex:0 0 66%;scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.apercu img{transition:none}}
 /* Bandeau final */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
 .duo div{border-radius:10px;padding:2.2rem;background:var(--vert);color:#fff}
@@ -259,9 +261,15 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
 
   <section class="sombre"><div class="wrap">
     <h2>En images</h2>
-    <div class="galerie"><figure><img src="../assets/photos/appel-2022/appel-2022-04-masse-ocean.jpg" alt="Enfoncer les tubes à la masse, face à l'océan" loading="lazy"><figcaption>Enfoncer les tubes à la masse, face à l'océan</figcaption></figure><figure><img src="../assets/photos/appel-2022/appel-2022-02-bache-bleue.jpg" alt="La bâche se déploie" loading="lazy"><figcaption>La bâche se déploie</figcaption></figure><figure><img src="../assets/photos/appel-2022/appel-2022-09-cordages.jpg" alt="Préparer les cordages" loading="lazy"><figcaption>Préparer les cordages</figcaption></figure><figure><img src="../assets/photos/appel-2022/appel-2022-07-equipe-cordeau.jpg" alt="Aligner les tubes au cordeau" loading="lazy"><figcaption>Aligner les tubes au cordeau</figcaption></figure><figure><img src="../assets/photos/appel-2022/appel-2022-03-equipe-masse.jpg" alt="Le travail d'équipe" loading="lazy"><figcaption>Le travail d'équipe</figcaption></figure></div>
-    <p style="font-size:.9rem;margin:1rem 0 0">Photos du chantier du 142ᵉ Appel (2022) : <a href="https://t.me/layenedigital" target="_blank" rel="noopener">Layene Digital</a>.</p>
-    <p style="margin:.6rem 0 0;font-weight:650"><a href="galerie.html">Voir toute la galerie</a> · <a href="appel.html#videos">Le chantier en vidéo</a></p>
+    <div class="apercu">
+      <a href="galerie.html"><img src="../assets/photos/mini/yoff-147-18.jpg" alt="Des bénévoles et un enfant autour d'un tube, face à l'océan, à Yoff" width="600" height="750" loading="lazy"></a>
+      <a href="galerie.html"><img src="../assets/photos/mini/appel-2026-06-tubes-assembles.jpg" alt="Un bénévole porte un long tube sur l'épaule, à Cambérène" width="600" height="750" loading="lazy"></a>
+      <a href="galerie.html"><img src="../assets/photos/mini/yoff-147-11.jpg" alt="Un bénévole attache deux tubes devant la coupole, à Yoff" width="600" height="750" loading="lazy"></a>
+      <a href="galerie.html"><img src="../assets/photos/mini/appel-2026-15-structure-metal.jpg" alt="Sur l'échelle, un bénévole fixe un tube en hauteur, à Cambérène" width="600" height="750" loading="lazy"></a>
+      <a href="galerie.html"><img src="../assets/photos/mini/yoff-147-03.jpg" alt="L'un tient le piquet, l'autre frappe à la masse, à Yoff" width="600" height="750" loading="lazy"></a>
+    </div>
+    <p style="font-size:.9rem;margin:0 0 1.2rem">Yoff et Cambérène, décembre 2026. Photos : <a href="https://t.me/layenedigital" target="_blank" rel="noopener">Layene Digital</a>.</p>
+    <a class="btn plein" href="galerie.html">Voir toute la galerie</a>
   </div></section>
 
   <section><div class="wrap duo">
@@ -276,7 +284,7 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
     <div class="pied-liens"><p class="pied-titre">Le site</p><ul><li><a href="accueil-mixte.html" aria-current="page">Accueil</a></li><li><a href="association.html">L'association</a></li><li><a href="appel.html">L'Appel</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     <div class="pied-joindre"><p class="pied-titre">Nous joindre</p><a class="pied-btn" href="contact.html">Écrire au bureau</a><p class="pied-option">WhatsApp du bureau <span class="todo">bientôt disponible</span></p><p class="pied-option">Réseaux sociaux <span class="todo">bientôt disponible</span></p></div>
   </div>
-  <div class="wrap pied-bas"><p>© 2026 ASKGL – Groupe Bâche</p><p>Photos : Layene Digital (2022), Diamalahi Events (2023) et Groupe Bâche</p></div>
+  <div class="wrap pied-bas"><p>© 2026 ASKGL – Groupe Bâche</p><p>Photos : Layene Digital (2022, 2026), Diamalahi Events (2023) et Groupe Bâche</p></div>
 </footer>
 <script src="../assets/js/agenda.js"></script>
 <script>
