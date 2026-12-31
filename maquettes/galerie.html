@@ -612,10 +612,10 @@
           <div class="groupe-filtres">
             <span class="label-filtre">Année</span>
             <div class="chips" id="filtres-annees">
-              <button class="chip actif" data-annee="tous">Toutes</button>
-              <button class="chip" data-annee="2026">2026</button>
-              <button class="chip" data-annee="2023">2023</button>
-              <button class="chip" data-annee="2022">2022</button>
+              <button class="chip actif" aria-pressed="true" data-annee="tous">Toutes</button>
+              <button class="chip" aria-pressed="false" data-annee="2026">2026</button>
+              <button class="chip" aria-pressed="false" data-annee="2023">2023</button>
+              <button class="chip" aria-pressed="false" data-annee="2022">2022</button>
             </div>
           </div>
           
@@ -623,10 +623,10 @@
           <div class="groupe-filtres">
             <span class="label-filtre">Catégorie</span>
             <div class="chips" id="filtres-categories">
-              <button class="chip actif" data-categorie="tous">Toutes</button>
-              <button class="chip" data-categorie="montage">Montage</button>
-              <button class="chip" data-categorie="equipes">Équipes</button>
-              <button class="chip" data-categorie="visites">Visites</button>
+              <button class="chip actif" aria-pressed="true" data-categorie="tous">Toutes</button>
+              <button class="chip" aria-pressed="false" data-categorie="montage">Montage</button>
+              <button class="chip" aria-pressed="false" data-categorie="equipes">Équipes</button>
+              <button class="chip" aria-pressed="false" data-categorie="visites">Visites</button>
             </div>
           </div>
           
@@ -637,24 +637,25 @@
               <span class="detail" id="compte-detail">57 photos · 3 vidéos</span>
             </div>
             <div class="filtre-format">
-              <button class="btn-format actif" data-format="tous" title="Tous les médias">Tout afficher</button>
-              <button class="btn-format" data-format="photo" title="Photos uniquement">Photos</button>
-              <button class="btn-format" data-format="video" title="Vidéos uniquement">Vidéos</button>
+              <button class="btn-format actif" aria-pressed="true" data-format="tous" title="Tous les médias">Tout afficher</button>
+              <button class="btn-format" aria-pressed="false" data-format="photo" title="Photos uniquement">Photos</button>
+              <button class="btn-format" aria-pressed="false" data-format="video" title="Vidéos uniquement">Vidéos</button>
             </div>
           </div>
         </div>
       </div>
       <div id="timeline"></div>
+      <p class="plus-zone"><button type="button" class="voir-plus" id="plus" hidden></button></p>
     </main>
 
-    <dialog id="visionneuse" aria-label="MÃ©dia agrandi">
+    <dialog id="visionneuse" aria-label="Média agrandi">
       <div class="cadre">
         <div id="media"></div>
         <div class="bas">
           <div><span id="leg"></span><small id="src"></small></div>
           <div>
             <button id="prec" aria-label="Média précédent">Précédent</button
-            ><button id="suiv" aria-label="MÃ©dia suivant">Suivant</button
+            ><button id="suiv" aria-label="Média suivant">Suivant</button
             ><button id="fermer" aria-label="Fermer la visionneuse">×</button>
           </div>
         </div>
@@ -677,7 +678,7 @@
           </svg>
           <p>Association pour le Soutien au Khalife Général des Layènes</p>
           <p class="pied-option">
-            Au service du Khalife et de la communautÃ© depuis 1981.
+            Au service du Khalife et de la communauté depuis 1981.
           </p>
           <p class="pied-option">
             Siège : Yoff, près du Parking de Diamalaye.
@@ -707,7 +708,7 @@
       </div>
       <div class="wrap pied-bas">
         <p>© 2026 ASKGL – Groupe Bâche</p>
-        <p>Layene Digital (2022), Diamalahi Events (2023) et Groupe Bâche</p>
+        <p>Photos : Layene Digital (2022, 2026), Diamalahi Events (2023) et Groupe Bâche</p>
       </div>
     </footer>
     <script src="../assets/js/galerie-timeline.js"></script>
