@@ -76,9 +76,6 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 /* Commandes vidéo affichées : la légende passe en haut, loin de la barre de lecture */
 .clip video[controls]+figcaption{bottom:auto;top:0;padding:.6rem .7rem 1.4rem;background:linear-gradient(rgba(15,42,30,.85),transparent)}
 /* Chiffres */
-.chiffres{width:100%;max-width:720px;border-collapse:collapse;margin-top:1.5rem}
-.chiffres th{text-align:left;font-weight:400;color:var(--doux);padding:.8rem 1rem .8rem 0;border-bottom:1px dashed #BFD3C6}
-.chiffres td{font-weight:700;padding:.8rem 0;border-bottom:1px dashed #BFD3C6}
 .cta{background:var(--vert);color:#fff;border-radius:10px;padding:2rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
 .cta h3{color:#fff;font-size:1.6rem}
 .cta .btn{background:var(--or);border-color:var(--or);color:var(--encre)}
@@ -127,7 +124,7 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
         <text x="50" y="160" text-anchor="end">Ngor</text><text x="185" y="190" text-anchor="middle">Yoff Diamalaye</text><text x="300" y="175" text-anchor="middle">Cambérène</text>
       </svg>
       <div class="fiches">
-      <div class="fiche"><h3>Yoff Diamalaye</h3><p>Site principal : chapiteau de 3 000 m² au 146ᵉ Appel.</p><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li class="fait">Tubes plantés <span class="etat">Fait</span></li><li>Bâches tendues <span class="etat">À venir</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></div>
+      <div class="fiche"><h3>Yoff Diamalaye</h3><p>Site principal de l'Appel.</p><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li class="fait">Tubes plantés <span class="etat">Fait</span></li><li>Bâches tendues <span class="etat">À venir</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></div>
       <div class="fiche"><h3>Cambérène</h3><p>Accueil de la cérémonie d'ouverture.</p><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li class="fait">Tubes plantés <span class="etat">Fait</span></li><li>Bâches tendues <span class="etat">À venir</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></div>
       <div class="fiche"><h3>Ngor</h3><p>Structures annexes montées par nos équipes.</p><ul><li class="fait">Matériel livré <span class="etat">Fait</span></li><li>Tubes plantés <span class="etat">À venir</span></li><li>Structures annexes <span class="etat">À venir</span></li><li>Éclairage et finitions <span class="etat">À venir</span></li></ul></div>
       </div>
@@ -142,16 +139,7 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
     </div>
   </div></section>
 
-  <section><div class="wrap">
-    <h2>Le 146ᵉ Appel en chiffres <span style="font-weight:500;color:var(--doux);font-size:.6em">(janvier 2026)</span></h2>
-    <table class="chiffres">
-      <tr><th scope="row">Chapiteau principal, Yoff</th><td>3 000 m², 30 m × 100 m</td></tr>
-      <tr><th scope="row">Chapiteau d'appoint</th><td>2 000 m², fourni par la mairie de Dakar</td></tr>
-      <tr><th scope="row">Ngor</th><td>Plusieurs structures annexes</td></tr>
-    </table>
-  </div></section>
-
-  <section style="padding-top:0"><div class="wrap cta">
+  <section><div class="wrap cta">
     <div><h3>Prêter main-forte au chantier</h3><p style="margin:.4rem 0 0">Montage, cuisine, électricité, transport : le bureau vous explique comment participer.</p></div>
     <a class="btn" href="contact.html?objet=chantier">Nous contacter</a>
   </div></section>
