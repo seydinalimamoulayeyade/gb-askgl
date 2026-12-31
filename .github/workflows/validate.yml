@@ -20,7 +20,7 @@ jobs:
         with:
           root: maquettes/
           css: false
-          extra: --ignore-re 'CSS'
+          extra: --ignore-re CSS
           
   lint-js:
     name: Linter JavaScript
