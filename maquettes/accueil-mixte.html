@@ -56,12 +56,9 @@ nav a{text-decoration:none;font-weight:500}
 .panneau i{position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--or)}
 .panneau .legende{background:rgba(15,42,30,.75);padding:.5rem .8rem;border-radius:6px;font-size:.95rem}
 .panneau.photo{background:var(--vert) center/cover no-repeat}
-.panneau.video{aspect-ratio:1/1;overflow:hidden}
-.panneau video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.panneau video{object-position:50% 20%}
+.panneau.vedette{aspect-ratio:1/1;overflow:hidden;outline:0;background:#6FBAC4;place-items:start end;padding:1rem}
+.panneau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .panneau i,.panneau .legende{z-index:1}
-/* Commandes vidéo affichées : la légende remonte au-dessus de la barre de lecture */
-.panneau video[controls]~.legende{margin-bottom:2.8rem}
 .duo div.registre{background:linear-gradient(rgba(4,98,58,.45),rgba(15,42,30,.88) 75%),url(../assets/photos/chantier/chantier-silhouette-crepuscule.jpg) center 30%/cover}
 @media (max-width:860px){.heros{grid-template-columns:1fr}}
 /* Prochain Appel */
@@ -191,11 +188,9 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
       <p class="long">Depuis 1981, les bénévoles de l'ASKGL plantent les tubes, tendent les bâches et dressent les chapiteaux des rendez-vous de la communauté layène, à commencer par l'Appel, son événement phare, à Yoff Diamalaye, Cambérène et Ngor.</p>
       <div class="actions"><a class="btn plein" href="contact.html?objet=chantier">Prêter main-forte</a><a class="btn trait" href="appel.html">Suivre le 147ᵉ Appel</a></div>
     </div>
-    <div class="panneau video">
-      <video autoplay muted loop playsinline preload="metadata" poster="../assets/videos/chantier-bache-charpente.jpg" aria-label="Un bénévole déploie la bâche sur la charpente du chapiteau"><source src="../assets/videos/chantier-bache-charpente.mp4" type="video/mp4"></video>
-      <i style="top:14px;left:14px"></i><i style="top:14px;right:14px"></i>
-      
-      <span class="legende">Sur la charpente : la bâche se déploie</span>
+    <div class="panneau vedette">
+      <img src="../assets/photos/yoff-147/yoff-147-15.jpg" srcset="../assets/photos/mini/yoff-147-15.jpg 600w, ../assets/photos/yoff-147/yoff-147-15.jpg 1280w" sizes="(max-width:860px) 92vw, 545px" alt="Debout sur la charpente, un bénévole croise les tubes, à Yoff" width="1280" height="1600" fetchpriority="high">
+      <span class="legende">Yoff · Layene Digital</span>
     </div>
   </div>
 
@@ -298,11 +293,6 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
     <a class="btn plein" href="agenda.html">Voir l'agenda</a>`;
   document.getElementById("rdv-zone").hidden = false;
 })();
-const calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.querySelectorAll("video").forEach(v=>{
-  if(calme){v.removeAttribute("autoplay");v.pause();v.controls=true;return;}
-  new IntersectionObserver(([e])=>{e.isIntersecting?v.play().catch(()=>{}):v.pause();},{threshold:.4}).observe(v);
-});
 </script>
 <script>
 /* Compte à rebours vers le 147ᵉ Appel */
