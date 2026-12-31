@@ -382,3 +382,10 @@ textarea {
     gap: 0.5rem;
   }
 }
+
+/* Galerie : titre centré sur toute la largeur, bouton « Voir plus » */
+.entete-galerie .intro { max-width: none; }
+.entete-galerie .intro p { margin-inline: auto; }
+.plus-zone { text-align: center; margin: 1rem 0 3rem; }
+.voir-plus { font: inherit; font-weight: 700; color: #04623A; background: #fff; border: 2px solid #04623A; border-radius: 8px; padding: 0.7rem 1.3rem; cursor: pointer; }
+.voir-plus[hidden] { display: none; }

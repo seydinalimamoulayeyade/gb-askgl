@@ -72,51 +72,14 @@ const MEDIAS_DATA = [
   { type: "photo", src: "../assets/photos/appel-2022/appel-2022-10-dechargement.jpg", legende: "Décharger les tubes", cat: "montage", source: "Appel 2022, Layene Digital", appel: 145, annee: 2022 },
 ];
 
-const APPELS = {
-  147: {
-    num: 147,
-    annee: 2026,
-    mois: "Janvier 2026",
-    sites: "Cambérène • Yoff • Ngor",
-    contexte: "Démarrage du chantier à Cambérène pour le 147ᵉ Appel. Les premières photos témoignent de la mobilisation des bénévoles."
-  },
-  146: {
-    num: 146,
-    annee: 2023,
-    mois: "Janvier 2023",
-    sites: "Yoff (chapiteau principal 3 000 m²)",
-    contexte: "Un chapiteau record de 3 000 m² dressé à Yoff avec le soutien de la mairie de Dakar."
-  },
-  145: {
-    num: 145,
-    annee: 2022,
-    mois: "Janvier 2022",
-    sites: "Yoff • Ngor",
-    contexte: ""
-  }
-};
-
-const CATS = { 
-  tout: "Toutes les catégories", 
-  montage: "Montage", 
-  equipes: "Équipes", 
-  visites: "Visites du Général", 
-  videos: "Vidéos" 
-};
-
 let anneeFiltre = "tous";
 let categorieFiltre = "tous";
 let formatFiltre = "tous";
 let listeComplete = [];
 
-function grouperParAppel(medias) {
-  const groupes = {};
-  medias.forEach(m => {
-    if (!groupes[m.appel]) groupes[m.appel] = [];
-    groupes[m.appel].push(m);
-  });
-  return groupes;
-}
+/* Affichage par lots : chaque lot est un bloc à part, les photos déjà vues ne bougent pas */
+const PAS = 12;
+let montres = 0;
 
 function filtrerMedias() {
   let medias = MEDIAS_DATA;
@@ -143,12 +106,25 @@ function fig(m, index) {
     <figcaption>${m.legende}</figcaption></figure>`;
 }
 
+function afficherLot() {
+  const debut = montres;
+  montres = Math.min(listeComplete.length, debut + PAS);
+  document.getElementById("timeline").insertAdjacentHTML("beforeend",
+    `<div class="mur">${listeComplete.slice(debut, montres).map((m, k) => fig(m, debut + k)).join("")}</div>`);
+  const reste = listeComplete.length - montres;
+  const plus = document.getElementById("plus");
+  plus.hidden = !reste;
+  plus.textContent = `Voir ${Math.min(PAS, reste)} de plus`;
+  return debut;
+}
+
 function rendreTimeline() {
   const medias = filtrerMedias();
   listeComplete = medias;
   
-  const html = `<div class="mur">${medias.map((m, i) => fig(m, i)).join("")}</div>`;
-  document.getElementById("timeline").innerHTML = html;
+  document.getElementById("timeline").innerHTML = "";
+  montres = 0;
+  afficherLot();
   
   const total = medias.length;
   const photoCount = medias.filter(m => m.type === "photo").length;
@@ -168,8 +144,9 @@ function initialiserFiltres() {
     if (!chip) return;
     
     // Désactiver les autres chips du groupe
-    chip.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("actif"));
+    chip.parentElement.querySelectorAll(".chip").forEach(c => { c.classList.remove("actif"); c.setAttribute("aria-pressed", "false"); });
     chip.classList.add("actif");
+    chip.setAttribute("aria-pressed", "true");
     
     anneeFiltre = chip.dataset.annee;
     rendreTimeline();
@@ -180,8 +157,9 @@ function initialiserFiltres() {
     const chip = e.target.closest(".chip");
     if (!chip) return;
     
-    chip.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("actif"));
+    chip.parentElement.querySelectorAll(".chip").forEach(c => { c.classList.remove("actif"); c.setAttribute("aria-pressed", "false"); });
     chip.classList.add("actif");
+    chip.setAttribute("aria-pressed", "true");
     
     categorieFiltre = chip.dataset.categorie;
     rendreTimeline();
@@ -190,8 +168,9 @@ function initialiserFiltres() {
   // Boutons format
   document.querySelectorAll(".btn-format").forEach(btn => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".btn-format").forEach(b => b.classList.remove("actif"));
+      document.querySelectorAll(".btn-format").forEach(b => { b.classList.remove("actif"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("actif");
+      btn.setAttribute("aria-pressed", "true");
       
       formatFiltre = btn.dataset.format;
       rendreTimeline();
@@ -229,6 +208,11 @@ dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") montrer(indexCourant - 1);
   if (e.key === "ArrowRight") montrer(indexCourant + 1);
+});
+
+document.getElementById("plus").addEventListener("click", () => {
+  const n = afficherLot();
+  document.querySelector(`#timeline button[data-n="${n}"]`).focus({ preventScroll: true });
 });
 
 // Init
