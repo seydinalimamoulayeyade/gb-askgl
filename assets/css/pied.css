@@ -46,3 +46,7 @@ footer.pied .pied-bas a{text-decoration:underline}
 .geste{display:inline-flex;align-items:center;min-height:40px;padding:.3rem .9rem;border-radius:99px;background:#fff;color:#04623A;border:1.5px solid #04623A;font-weight:650;font-size:.9rem;line-height:1.2;white-space:nowrap;text-decoration:none}
 .geste:hover{text-decoration:underline}
 .geste:focus-visible{outline:3px solid #E6BB37;outline-offset:2px}
+/* Réseaux sociaux : visibles aussi sur téléphone */
+footer.pied .pied-reseaux{display:flex;flex-wrap:wrap;gap:0 1.2rem;margin-top:.6rem}
+footer.pied .pied-reseaux a{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:520px){footer.pied .pied-reseaux{margin:0}}
