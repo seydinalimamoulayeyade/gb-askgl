@@ -84,12 +84,30 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 .commissions tbody th{color:var(--vert);font-weight:700}
 .commissions td span{color:var(--doux);font-size:.92rem}
 @media (max-width:640px){.commissions thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.commissions tr{display:block;padding:.55rem 0;border-bottom:1px dashed #BFD3C6}.commissions th,.commissions td{display:inline;padding:0;border:0}.commissions tbody th{display:block}.commissions td+td::before{content:" · adjoint : ";color:var(--doux)}.commissions td:empty{display:none}}
-/* Cellules */
-.cellules{display:flex;flex-wrap:wrap;gap:.8rem;list-style:none;padding:0;margin:1.5rem 0 0}
-.cellules li{border:2px solid var(--vert);border-radius:8px;padding:.6rem 1rem}
-.cellules b{display:block;color:var(--vert)}
-.cellules span{font-size:.9rem;color:var(--doux)}
-.cellules .vide{border-style:dashed;color:var(--doux)}
+/* Cellules : chacune est nouée à la corde qui tient la tente.
+   Pour en ajouter une : une ligne dans la liste, puis ajuster 8 et 9 (la moitié, et la moitié plus un) */
+.reliees{display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.reliees .tous{margin:1.2rem 0 0;max-width:28ch;font-size:1.25rem;font-weight:700;color:var(--vert);line-height:1.35}
+.toile{display:block;width:100%;height:auto;transform-origin:50% 100%}
+.cellules{position:relative;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(8,auto);list-style:none;margin:-6px 0 0;padding:1rem 0 .4rem}
+.cellules::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:5px;margin-left:-2.5px;border-radius:3px;background:repeating-linear-gradient(180deg,var(--or) 0 8px,var(--or2) 8px 12px)}
+.cellules li{position:relative;display:flex;align-items:center;gap:.6rem;padding:.55rem 0}
+.cellules b{color:var(--vert)}
+.cellules li::after{content:"";flex:1;min-width:14px;border-top:2px dashed var(--or);transform-origin:0 50%}
+.cellules li:nth-child(n+9){flex-direction:row-reverse}
+.cellules li:nth-child(n+9)::after{transform-origin:100% 50%}
+.cellules li:nth-child(-n+8)::before{content:"";box-sizing:border-box;position:absolute;z-index:1;right:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fff;border:4px solid var(--or)}
+@media (max-width:860px){.reliees{grid-template-columns:1fr}.reliees .tous{font-size:1.12rem;max-width:none}}
+/* Une seule fois : les cordages se nouent un par un, puis la toile se lève */
+.a-monter .toile{transform:translateY(-4%) scaleY(.22)}
+.a-monter .cellules li::after{transform:scaleX(0)}
+.a-monter .cellules li::before{transform:scale(0)}
+.montee .toile{animation:lever .9s cubic-bezier(.3,1.4,.5,1) 2.1s both}
+.montee .cellules li::after{animation:nouer .35s ease-out calc(var(--n)*115ms) both}
+.montee .cellules li::before{animation:serrer .3s ease-out calc(var(--n)*115ms + .3s) both}
+@keyframes lever{from{transform:translateY(-4%) scaleY(.22)}}
+@keyframes nouer{from{transform:scaleX(0)}}
+@keyframes serrer{from{transform:scale(0)}60%{transform:scale(1.35)}}
 .todo{background:#FFF1B8;color:#6B5300;padding:0 .3em;border-radius:3px;font-size:.88rem}
 .cta{background:var(--vert);color:#fff;border-radius:10px;padding:2rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
 .cta h3{color:#fff;font-size:1.6rem}
@@ -173,8 +191,21 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
   </div></section>
 
   <section><div class="wrap">
-    <h2>Les cellules</h2>
+    <div class="reliees">
+    <div><h2>Les cellules</h2>
     <p class="intro">16 cellules mobilisent les bénévoles dans les villes et les quartiers.</p>
+    <p class="tous">Chacune tient un cordage. Ensemble, elles tiennent la tente.</p></div>
+    <div class="montage"><svg class="toile" viewBox="-3 0 366 104" aria-hidden="true"><g stroke="#04623A" stroke-width="1.5" stroke-linejoin="round">
+        <path fill="#04623A" d="M169.2 12Q126.0 58 0.0 84Q20.0 112 40.0 84Q138.0 58 171.6 12Z"/>
+        <path fill="#fff" d="M171.6 12Q138.0 58 40.0 84Q60.0 112 80.0 84Q150.0 58 174.0 12Z"/>
+        <path fill="#04623A" d="M174.0 12Q150.0 58 80.0 84Q100.0 112 120.0 84Q162.0 58 176.4 12Z"/>
+        <path fill="#fff" d="M176.4 12Q162.0 58 120.0 84Q140.0 112 160.0 84Q174.0 58 178.8 12Z"/>
+        <path fill="#04623A" d="M178.8 12Q174.0 58 160.0 84Q180.0 112 200.0 84Q186.0 58 181.2 12Z"/>
+        <path fill="#fff" d="M181.2 12Q186.0 58 200.0 84Q220.0 112 240.0 84Q198.0 58 183.6 12Z"/>
+        <path fill="#04623A" d="M183.6 12Q198.0 58 240.0 84Q260.0 112 280.0 84Q210.0 58 186.0 12Z"/>
+        <path fill="#fff" d="M186.0 12Q210.0 58 280.0 84Q300.0 112 320.0 84Q222.0 58 188.4 12Z"/>
+        <path fill="#04623A" d="M188.4 12Q222.0 58 320.0 84Q340.0 112 360.0 84Q234.0 58 190.8 12Z"/>
+      </g><circle cx="180" cy="9" r="6" fill="#E6BB37" stroke="#04623A" stroke-width="2"/></svg>
     <ul class="cellules">
       <li><b>Bargny</b></li>
       <li><b>Cambérène</b></li>
@@ -192,7 +223,8 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
       <li><b>Sawou Janta</b></li>
       <li><b>Thiaroye Guedj</b></li>
       <li><b>Yeumbeul</b></li>
-    </ul>
+    </ul></div>
+    </div>
   </div></section>
 
   <section style="padding-top:0"><div class="wrap cta">
@@ -209,5 +241,21 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
   </div>
   <div class="wrap pied-bas"><p>© 2026 ASKGL – Groupe Bâche</p><p>Photos : Layene Digital (2022, 2026), Diamalahi Events (2023) et Groupe Bâche</p></div>
 </footer>
+<script>
+// Cellules : joue le montage une seule fois, quand la tente arrive à l'écran
+(() => {
+  const m = document.querySelector(".montage");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const li = [...m.querySelectorAll("li")], moitie = Math.ceil(li.length / 2);
+  li.forEach((e, i) => e.style.setProperty("--n", i < moitie ? i * 2 : (i - moitie) * 2 + 1));
+  m.classList.add("a-monter");
+  const o = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    m.classList.replace("a-monter", "montee");
+  }, { threshold: Math.min(.6, innerHeight * .7 / m.offsetHeight) });
+  o.observe(m);
+})();
+</script>
 </body>
 </html>
