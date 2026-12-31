@@ -11,6 +11,7 @@ const GROUPES = {
 };
 const FILTRES = [["Tout", () => true], ["Yoff", g => g === "yoff"], ["Cambérène", g => g === "camberene"], ["Éditions passées", g => ["2023", "2022", "chantier"].includes(g)], ["Vidéos", g => g === "video"]];
 const MEDIAS = [
+  ["yoff", "yoff-147/yoff-147-23", "Un bénévole noue une corde autour d'un tube, devant la coupole"],
   ["yoff", "yoff-147/yoff-147-01", "Un genou à terre, un bénévole frappe un piquet à la masse"],
   ["yoff", "yoff-147/yoff-147-02", "Une masse dans chaque main, un bénévole devant l'océan"],
   ["yoff", "yoff-147/yoff-147-03", "L'un tient le piquet, l'autre frappe à la masse, sous le regard d'un enfant"],
