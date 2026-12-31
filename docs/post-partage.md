@@ -12,10 +12,10 @@ Je suis fier·e de partager le site vitrine de l'ASKGL – Groupe Bâche, l'asso
 
 ### Ce que vous y trouverez :
 ✅ L'histoire de l'association depuis 1981  
-✅ Le suivi en temps réel du chantier de l'Appel  
+✅ L'avancement du chantier de l'Appel, site par site  
 ✅ Une galerie de 60+ photos du montage (2022, 2023, 2026)  
 ✅ Un agenda des Nianes, Chants et événements  
-✅ Comment rejoindre l'association  
+✅ Comment participer au chantier  
 
 ### Stack technique :
 - HTML5 sémantique + CSS3 (Grid, Flexbox, custom properties)
