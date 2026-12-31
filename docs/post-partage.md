@@ -41,7 +41,7 @@ title: Site vitrine pour une association sénégalaise – Groupe Bâche (ASKGL)
 published: true
 description: Retour d'expérience sur la création d'un site vitrine statique pour valoriser le travail d'une association de bénévoles à Dakar
 tags: html, css, javascript, webdev
-cover_image: https://seydinalimamoulayeyade.github.io/gb-askgl/assets/og-image.png
+cover_image: https://seydinalimamoulayeyade.github.io/gb-askgl/assets/apercu-partage.jpg
 ---
 
 # Site vitrine pour le Groupe Bâche (ASKGL)
