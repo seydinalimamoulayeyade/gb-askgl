@@ -49,6 +49,12 @@ nav a[aria-current]{color:var(--vert);font-weight:700;text-decoration:underline;
 .bandeau p{max-width:56ch;font-size:1.15rem;margin:.8rem 0 0}
 section{padding:clamp(3rem,7vw,5rem) 0}
 .intro{color:var(--doux);max-width:62ch;margin:1rem 0 0}
+/* Le Khalife Général : portrait entier, sans texte par-dessus */
+.khalife{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.khalife figure{margin:0}
+.khalife img{display:block;width:100%;height:auto;border-radius:10px;border-bottom:6px solid var(--or)}
+.khalife .titre{margin:.8rem 0 0;font-size:1.25rem;font-weight:650;color:var(--encre)}
+@media (max-width:760px){.khalife{grid-template-columns:1fr}.khalife figure{max-width:400px}}
 /* Organigramme : la corde relie les pôles */
 .moral{margin:2rem auto 0;max-width:480px;text-align:center;background:#fff;border:3px solid var(--or);border-radius:10px;padding:.8rem 1.2rem}
 .moral h3{font-size:1.3rem;color:var(--vert)}
@@ -119,6 +125,15 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
     <h1>L'association</h1>
     <p>L'Association pour le Soutien au Khalife Général des Layènes rassemble, depuis 1981, des bénévoles organisés en bureau, en commissions et en cellules.</p>
   </div></div>
+
+  <section class="clair-fond"><div class="wrap khalife">
+    <figure><img src="../assets/photos/portraits/khalife-general.jpg" alt="Portrait officiel de Seydina Mouhamadou Lamine Lahi, Khalife Général des Layènes, assis, un chapelet à la main, près du drapeau du Sénégal" width="835" height="1073"></figure>
+    <div>
+      <h2>Seydina Mouhamadou Lamine Lahi</h2>
+      <p class="titre">Khalife Général des Layènes</p>
+      <p class="intro">L'association est au service du Khalife Général et de la communauté. C'est le sens de son nom, et de chaque tente dressée.</p>
+    </div>
+  </div></section>
 
   <section><div class="wrap">
     <h2>Le bureau</h2>
