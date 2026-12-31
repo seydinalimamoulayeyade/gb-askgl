@@ -62,6 +62,7 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 .appel-rappel a{color:var(--vert);font-weight:650}
 .type{display:inline-block;font-size:.85rem;font-weight:700;padding:.1rem .55rem;border-radius:99px;border:2px solid currentColor}
 .prochain-rdv .type{color:#F0CC5A}
+.filtres[hidden]{display:none!important}
 .filtres{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem}
 .filtres button{font:inherit;font-weight:600;background:#fff;color:var(--vert);border:2px solid var(--vert);border-radius:99px;padding:.4rem 1rem;cursor:pointer}
 .filtres button[aria-pressed="true"]{background:var(--vert);color:#fff}
@@ -151,18 +152,19 @@ function jour(s) { const [a, m, j] = s.split("-").map(Number); return new Date(a
 const fmt = (d, o) => d.toLocaleDateString("fr-FR", o);
 const maj = s => s[0].toUpperCase() + s.slice(1);
 const attr = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-const evts = evenements.map(([date, type, titre, lieu, vers]) => ({date, d: jour(date), type, titre, lieu, vers})).sort((x, y) => x.d - y.d);
+const evts = evenements.map(([date, type, titre, lieu, vers, jours = 1]) => ({date, d: jour(date), type, titre, lieu, vers, jours, fin: new Date(jour(date).getTime() + (jours - 1) * 864e5)})).sort((x, y) => x.d - y.d);
 document.getElementById("titre-annee").textContent = "À venir";
 document.getElementById("source").textContent = source;
 
+const jours = e => e.d.getDate() + (e.jours > 1 ? "–" + e.fin.getDate() : "");
 function carte(e) {
   const n = Math.round((e.d - auj) / 864e5);
-  const dans = n === 0 ? "Aujourd'hui" : n === 1 ? "Demain" : `Dans ${n} jours`;
+  const dans = e.jours > 1 && n <= 0 ? "En ce moment" : n === 0 ? "Aujourd'hui" : n === 1 ? "Demain" : `Dans ${n} jours`;
   return `<div class="prochain-rdv"><i style="top:12px;left:12px"></i><i style="top:12px;right:12px"></i><i style="bottom:12px;left:12px"></i><i style="bottom:12px;right:12px"></i>
-    <div class="jour">${e.d.getDate()}<small>${fmt(e.d, {month: "long"})}</small></div>
+    <div class="jour">${jours(e)}<small>${fmt(e.d, {month: "long"})}</small></div>
     <div><span class="type">Prochain rendez-vous : ${NOM[e.type]}</span><h2>${e.titre}</h2>
-    <p>${maj(fmt(e.d, {weekday: "long"}))}, ${e.lieu}${e.vers ? ", <span class='vers'>date approximative</span>" : ""}</p><span class="dans">${dans}</span>
-    <div class="gestes" data-gestes data-titre="${attr(e.titre)}" data-date="${e.date}" data-lieu="${attr(e.lieu)}" data-lien="agenda.html"${e.vers ? " data-vers" : ""}></div></div></div>`;
+    <p>${maj(fmt(e.d, {weekday: "long"}))}${e.jours > 1 ? " et " + fmt(e.fin, {weekday: "long"}) : ""}, ${e.lieu}${e.vers ? ", <span class='vers'>date approximative</span>" : ""}</p><span class="dans">${dans}</span>
+    <div class="gestes" data-gestes data-titre="${attr(e.titre)}" data-date="${e.date}" data-lieu="${attr(e.lieu)}" data-jours="${e.jours}" data-lien="agenda.html"${e.vers ? " data-vers" : ""}></div></div></div>`;
 }
 const court = d => maj(fmt(d, {weekday: "short", day: "numeric", month: "short"}));
 const lieu = e => e.lieu + (e.vers ? `, <span class="vers">date approximative</span>` : "");
@@ -172,7 +174,7 @@ function liste(items) {
 }
 function afficher() {
   const vus = evts.filter(e => filtre === "tout" || e.type === filtre);
-  const venir = vus.filter(e => e.d >= auj), passes = vus.filter(e => e.d < auj);
+  const venir = vus.filter(e => e.fin >= auj), passes = vus.filter(e => e.fin < auj);
   const reste = toutVoir ? 0 : Math.max(0, venir.length - 6);
   document.getElementById("a-venir").innerHTML = venir.length ? liste(reste ? venir.slice(0, 6) : venir)
     + (reste ? `<button type="button" class="voir-tout">Voir les ${reste} autres rendez-vous</button>` : "")
@@ -182,14 +184,20 @@ function afficher() {
     ? `<details class="passes"><summary>Déjà passés en ${annee} (${passes.length})</summary>${liste(passes)}</details>` : "";
   document.querySelectorAll(".filtres button").forEach(b => b.setAttribute("aria-pressed", b.dataset.type === filtre));
 }
-const prochain = evts.find(e => e.d >= auj);
+const prochain = evts.find(e => e.fin >= auj);
 document.getElementById("prochain").innerHTML = prochain ? carte(prochain)
   : `<p class="vide">Le calendrier ${annee + 1} sera publié ici dès sa sortie.</p>`;
 document.querySelector(".filtres").innerHTML = Object.entries(TYPES).map(([t, nom]) =>
-  `<button type="button" data-type="${t}">${nom} <span>${evts.filter(e => e.d >= auj && (t === "tout" || e.type === t)).length}</span></button>`).join("");
+  `<button type="button" data-type="${t}">${nom} <span>${evts.filter(e => e.fin >= auj && (t === "tout" || e.type === t)).length}</span></button>`).join("");
 document.querySelector(".filtres").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filtre = b.dataset.type; toutVoir = false; afficher(); } });
 document.getElementById("a-venir").addEventListener("click", e => { if (e.target.closest(".voir-tout")) { toutVoir = true; afficher(); } });
 afficher();
+/* Un seul rendez-vous à venir, ou aucun : la carte du haut suffit, on annonce le calendrier suivant */
+if (evts.filter(e => e.fin >= auj).length < 2) {
+  document.getElementById("titre-annee").textContent = `Calendrier ${annee + 1}`;
+  document.querySelector(".filtres").hidden = true;
+  document.getElementById("a-venir").innerHTML = `<p class="vide">Les Nianes, les Chants et les autres rendez-vous de ${annee + 1} seront publiés ici dès la sortie du calendrier.</p>`;
+}
 </script>
 </body>
 </html>

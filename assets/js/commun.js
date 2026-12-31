@@ -26,7 +26,9 @@ document.querySelectorAll("[data-gestes]").forEach(z => {
   const f = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
   const esc = t => t.replace(/[\;,]/g, m => "\\" + m);
   const nom = titre.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const quand = d0.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"});
+  const fin = new Date(d1); fin.setDate(fin.getDate() - 1);
+  const quand = +jours > 1 ? `${+jours === 2 ? "les" : "du"} ${d0.toLocaleDateString("fr-FR", d0.getMonth() === fin.getMonth() ? {day: "numeric"} : {day: "numeric", month: "long"})} ${+jours === 2 ? "et" : "au"} ${fin.toLocaleDateString("fr-FR", {day: "numeric", month: "long"})}`
+    : d0.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"});
   const message = texte || `${titre}, ${quand}${vers ? " (date approximative)" : ""}, ${lieu}.`;
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ASKGL Groupe Bache//Agenda//FR", "BEGIN:VEVENT",
     `UID:${f(d0)}-${nom}@askgl-groupe-bache`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
