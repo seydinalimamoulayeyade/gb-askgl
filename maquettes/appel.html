@@ -54,6 +54,21 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 .prochain .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;padding:1.4rem 0;align-items:center}
 .prochain b{font-size:1.5rem}
 .prochain span{color:#CFE3D7}
+/* Programme : deux jours, quatre moments, le long d'une corde */
+#programme{background:var(--clair);scroll-margin-top:80px}
+.jours{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);margin-top:2rem}
+.jours h3{font-size:1.5rem}
+.jours ol{list-style:none;margin:1.3rem 0 0;padding:0}
+.jours li{position:relative;padding:0 0 1.8rem 2.2rem}
+.jours li:last-child{padding-bottom:0}
+.jours li::before{content:"";position:absolute;left:6px;top:.5rem;bottom:-.5rem;width:4px;background:repeating-linear-gradient(180deg,var(--or) 0 8px,var(--or2) 8px 12px)}
+.jours li:last-child::before{display:none}
+.jours li::after{content:"";box-sizing:border-box;position:absolute;left:0;top:.35rem;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--or)}
+.jours span,.jours b{display:block}
+.jours span{font-weight:650}
+.jours b{font-size:1.3rem;line-height:1.25;color:var(--vert)}
+.jours p{margin:.35rem 0 0;max-width:46ch}
+@media (max-width:760px){.jours{grid-template-columns:1fr;gap:2.4rem}}
 /* Carte + sites */
 .sites{display:grid;grid-template-columns:1fr 1.6fr;gap:2.5rem;align-items:start;margin-top:2rem}
 .carte{width:100%;height:auto;background:var(--clair);border-radius:8px}
@@ -106,6 +121,20 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
   </div></div>
   <div class="prochain"><div class="wrap"><div><b>147ᵉ Appel</b><br><span>Les 9 et 10 janvier 2027, à Yoff Diamalaye, Cambérène et Ngor. <span data-compte="2027-01-09" style="font-weight:700"></span></span>
     <div class="gestes" data-gestes data-titre="147ᵉ Appel de Seydina Limamou Lahi (PSL)" data-date="2027-01-09" data-jours="2" data-lieu="Yoff Diamalaye, Cambérène et Ngor" data-lien="appel.html" data-texte="147ᵉ Appel de Seydina Limamou Lahi (PSL), les 9 et 10 janvier 2027, à Yoff Diamalaye, Cambérène et Ngor. Suivez le chantier du Groupe Bâche :"></div></div><a class="btn" style="background:var(--or);border-color:var(--or);color:var(--encre)" href="contact.html?objet=chantier">Venir aider au chantier</a></div></div>
+
+  <section id="programme"><div class="wrap">
+    <h2>Le programme</h2>
+    <div class="jours">
+      <div><h3>Samedi 9 janvier</h3><ol>
+        <li><span>Le matin</span><b>Cambérène</b><p>Les cérémonies commencent ici, avec le rassemblement des fidèles devant le mausolée de Seydina Issa Rouhou Lahi.</p></li>
+        <li><span>L'après-midi</span><b>Ngor</b><p>Étape spirituelle majeure, marquée par des prières et des chants religieux (zikr).</p></li>
+      </ol></div>
+      <div><h3>Dimanche 10 janvier</h3><ol>
+        <li><span>Le matin, appelé « Yoor-Yoor »</span><b>Yoff Diamalaye</b><p>Auprès du mausolée de Seydina Limamou Lahi (PSL).</p></li>
+        <li><span>L'après-midi</span><b>Yoff Diamalaye</b><p>Cérémonie officielle de clôture.</p></li>
+      </ol></div>
+    </div>
+  </div></section>
 
   <section><div class="wrap">
     <h2>Les trois sites</h2>
