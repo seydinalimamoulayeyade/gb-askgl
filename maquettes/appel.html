@@ -69,12 +69,6 @@ section{padding:clamp(3rem,7vw,5rem) 0}
 .fiche li.fait .etat{background:var(--vert);border-color:var(--vert);color:#fff}
 @media (max-width:900px){.sites{grid-template-columns:1fr}.fiche{grid-template-columns:1fr}.fiche ul{grid-column:1;grid-row:auto;margin-top:.5rem}}
 /* Vidéos */
-.clips{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem;max-width:760px}
-.clip{position:relative;margin:0;aspect-ratio:9/14;border-radius:8px;overflow:hidden;background:var(--vert)}
-.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.clip figcaption{position:absolute;left:0;right:0;bottom:0;padding:.5rem .7rem;font-size:.88rem;color:#fff;background:linear-gradient(transparent,rgba(15,42,30,.85))}
-/* Commandes vidéo affichées : la légende passe en haut, loin de la barre de lecture */
-.clip video[controls]+figcaption{bottom:auto;top:0;padding:.6rem .7rem 1.4rem;background:linear-gradient(rgba(15,42,30,.85),transparent)}
 /* Chiffres */
 .cta{background:var(--vert);color:#fff;border-radius:10px;padding:2rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
 .cta h3{color:#fff;font-size:1.6rem}
@@ -131,12 +125,17 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
     </div>
   </div></section>
 
-  <section class="sombre" id="videos"><div class="wrap">
-    <h2>Le chantier en vidéo</h2>
-    <div class="clips">
-    <figure class="clip"><video muted loop playsinline preload="none" poster="../assets/videos/chantier-piquets-arbres.jpg" aria-label="Un bénévole enfonce un piquet à la masse"><source src="../assets/videos/chantier-piquets-arbres.mp4" type="video/mp4"></video><figcaption>Enfoncer les piquets</figcaption></figure>
-    <figure class="clip"><video muted loop playsinline preload="none" poster="../assets/videos/chantier-piquets-soleil.jpg" aria-label="Un bénévole frappe un piquet à la masse sous le soleil"><source src="../assets/videos/chantier-piquets-soleil.mp4" type="video/mp4"></video><figcaption>Coup après coup</figcaption></figure>
+  <section class="sombre" id="images"><div class="wrap">
+    <h2>Le chantier en images</h2>
+    <div class="apercu">
+      <a href="galerie.html"><img src="../assets/photos/mini/yoff-147-01.jpg" alt="Un genou à terre, un bénévole frappe un piquet à la masse, à Yoff" width="600" height="750" loading="lazy"></a>
+      <a href="galerie.html"><img src="../assets/photos/mini/appel-2026-10-benevoles-tubes.jpg" alt="L'un tient le tube droit, l'autre frappe à la masse, à Cambérène" width="600" height="750" loading="lazy"></a>
+      <a href="galerie.html"><img src="../assets/photos/mini/yoff-147-19.jpg" alt="Un bénévole frappe un piquet, l'équipe autour, à Yoff" width="600" height="750" loading="lazy"></a>
+      <a href="galerie.html"><img src="../assets/photos/mini/appel-2026-18-montage-tente.jpg" alt="Un bénévole noue une corde autour d'un tube, à Cambérène" width="600" height="750" loading="lazy"></a>
+      <a href="galerie.html"><img src="../assets/photos/mini/yoff-147-20.jpg" alt="Un bénévole porte une échelle sur l'épaule, à Yoff" width="600" height="750" loading="lazy"></a>
     </div>
+    <p style="font-size:.9rem;margin:0 0 1.2rem">Yoff et Cambérène, décembre 2026. Photos : <a href="https://t.me/layenedigital" target="_blank" rel="noopener">Layene Digital</a>.</p>
+    <a class="btn plein" href="galerie.html">Voir les photos et les vidéos</a>
   </div></section>
 
   <section><div class="wrap cta">
@@ -153,13 +152,6 @@ document.querySelector(".menu-btn").addEventListener("click", e => {
   </div>
   <div class="wrap pied-bas"><p>© 2026 ASKGL – Groupe Bâche</p><p>Photos : Layene Digital (2022, 2026), Diamalahi Events (2023) et Groupe Bâche</p></div>
 </footer>
-<script>
-const calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.querySelectorAll("video").forEach(v=>{
-  if(calme){v.controls=true;return;}
-  new IntersectionObserver(([e])=>{e.isIntersecting?v.play().catch(()=>{}):v.pause();},{threshold:.4}).observe(v);
-});
-</script>
 <script>
 /* Compte à rebours vers le 147ᵉ Appel */
 document.querySelectorAll("[data-compte]").forEach(e => {

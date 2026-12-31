@@ -141,14 +141,6 @@ section{padding:clamp(3rem,7vw,5.5rem) 0}
 .annee p{max-width:52ch;font-size:1.15rem}
 @media (max-width:760px){.annee{grid-template-columns:1fr;gap:1rem}}
 /* Galerie */
-/* En images : cinq photos ; sur téléphone, une rangée à faire glisser */
-.apercu{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin:2rem 0 1rem}
-.apercu a{display:block;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--vert2)}
-.apercu img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.apercu a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
-@media (hover:hover){.apercu a:hover img{transform:scale(1.04)}}
-@media (max-width:760px){.apercu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none;margin-inline:-20px;padding:0 20px}.apercu::-webkit-scrollbar{display:none}.apercu a{flex:0 0 66%;scroll-snap-align:start}}
-@media (prefers-reduced-motion:reduce){.apercu img{transition:none}}
 /* Bandeau final */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
 .duo div{border-radius:10px;padding:2.2rem;background:var(--vert);color:#fff}
