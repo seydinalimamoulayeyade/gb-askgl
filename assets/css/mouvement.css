@@ -33,12 +33,13 @@ body>header.ombre{box-shadow:0 2px 12px rgba(15,42,30,.1)}
 body>header.cache{transform:translateY(-100%);box-shadow:none}
 @media (prefers-reduced-motion:reduce){body>header{transition:none}}
 /* Rangée de cinq photos (Accueil, L'Appel) ; sur téléphone, une rangée à faire glisser */
-.apercu{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin:2rem 0 1rem}
-.apercu a{display:block;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#0B6E44}
+.apercu{display:flex;gap:.7rem;margin:2rem 0 1rem}
+/* --f = largeur / hauteur de la photo : toutes ont la même hauteur, aucune n'est coupée */
+.apercu a{--f:.8;flex:var(--f) 1 0;min-width:0;display:block;aspect-ratio:var(--f);border-radius:6px;overflow:hidden;background:#0B6E44}
 .apercu img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .apercu a:focus-visible{outline:3px solid #C19116;outline-offset:3px}
 @media (hover:hover){.apercu a:hover img{transform:scale(1.04)}}
-@media (max-width:760px){.apercu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none;margin-inline:-20px;padding:0 20px}.apercu::-webkit-scrollbar{display:none}.apercu a{flex:0 0 66%;scroll-snap-align:start}}
+@media (max-width:760px){.apercu{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none;margin-inline:-20px;padding:0 20px}.apercu::-webkit-scrollbar{display:none}.apercu a{flex:0 0 calc(var(--f)*82%);scroll-snap-align:start}}
 @media (prefers-reduced-motion:reduce){.apercu img{transition:none}}
 /* Bandeaux : voile vert derrière le titre, la photo reste visible à droite */
 .bandeau::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,40,26,.88),rgba(11,40,26,.72) 45%,rgba(11,40,26,.1) 85%)}
