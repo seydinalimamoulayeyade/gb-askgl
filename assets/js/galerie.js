@@ -1,15 +1,15 @@
-/* Galerie : mosaïque et visionneuse plein écran.
-   Ajouter une photo : une ligne [groupe, fichier dans assets/photos sans .jpg, description lue par les lecteurs d'écran, nom à afficher (facultatif)]
-   et sa miniature (600 px) dans assets/photos/mini. */
-const GROUPES = {
-  yoff: "Yoff, 147ᵉ Appel · Layene Digital",
-  camberene: "Cambérène, 147ᵉ Appel · Layene Digital",
-  video: "Vidéo · Groupe Bâche",
-  2023: "Chantier 2023 · Diamalahi Events",
-  2022: "Chantier 2022 · Layene Digital",
-  chantier: "Groupe Bâche"
-};
-const FILTRES = [["Tout", () => true], ["Yoff", g => g === "yoff"], ["Cambérène", g => g === "camberene"], ["Éditions passées", g => ["2023", "2022", "chantier"].includes(g)], ["Vidéos", g => g === "video"]];
+/* Galerie : des albums, une grille de photos entières et une visionneuse plein écran.
+   Ajouter une photo : une ligne [album, fichier dans assets/photos sans .jpg, description lue par les lecteurs d'écran, nom à afficher (facultatif)]
+   et sa miniature entière (600 px de large) dans assets/photos/mini.
+   Adresses : galerie.html#yoff ouvre l'album, galerie.html#yoff-147-23 ouvre la photo. */
+/* format = largeur / hauteur des photos de l'album ; couverture = nom d'une miniature */
+const ALBUMS = [
+  {id: "yoff", nom: "Yoff", sous: "147ᵉ Appel", credit: "Layene Digital", format: .8, couverture: "yoff-147-23"},
+  {id: "camberene", nom: "Cambérène", sous: "147ᵉ Appel", credit: "Layene Digital", format: .976, couverture: "appel-2026-10-benevoles-tubes"},
+  {id: "2023", nom: "Chantier 2023", sous: "", credit: "Diamalahi Events", format: 1, couverture: "appel-2023-03-bache-tiree"},
+  {id: "2022", nom: "Chantier 2022", sous: "142ᵉ Appel", credit: "Layene Digital", format: .8, couverture: "appel-2022-13-tubes-coupole"},
+  {id: "video", nom: "Filmé par l'équipe", sous: "", credit: "Groupe Bâche", format: .5625, couverture: "chantier-piquets-arbres"}
+];
 const MEDIAS = [
   ["yoff", "yoff-147/yoff-147-23", "Un bénévole noue une corde autour d'un tube, devant la coupole"],
   ["yoff", "yoff-147/yoff-147-01", "Un genou à terre, un bénévole frappe un piquet à la masse"],
@@ -87,7 +87,7 @@ const MEDIAS = [
   ["2022", "appel-2022/appel-2022-05-tubes-ocean", "Les tubes arrivent sur le site"],
   ["2022", "appel-2022/appel-2022-07-equipe-cordeau", "Aligner les tubes au cordeau"],
   ["2022", "appel-2022/appel-2022-09-cordages", "Préparer les cordages"],
-  ["chantier", "chantier/chantier-silhouette-crepuscule", "Sur la charpente, au coucher du soleil"],
+  ["video", "chantier/chantier-silhouette-crepuscule", "Sur la charpente, au coucher du soleil"],
   ["2022", "appel-2022/appel-2022-02-bache-bleue", "La bâche se déploie"],
   ["2022", "appel-2022/appel-2022-01-corde-pilier", "Nouer la corde au pilier"],
   ["2022", "appel-2022/appel-2022-03-equipe-masse", "Le travail d'équipe"],
@@ -109,19 +109,56 @@ const $ = s => document.querySelector(s);
 const mosaique = $("#mosaique"), dlg = $("#visionneuse"), piste = $(".piste");
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 const PAS = 20;
-let liste = MEDIAS, montres = 0, courant = -1;
+let album = null, liste = [], montres = 0, courant = -1, defilement = 0, depuisAlbums = false;
 
-const mini = f => `../assets/photos/mini/${f.split("/").pop()}.jpg`;
-const grande = ([g, f]) => g === "video" ? `../assets/videos/${f}.jpg` : `../assets/photos/${f}.jpg`;
+const nomDe = m => m[1].split("/").pop();
+const film = m => m[0] === "video" && !m[1].includes("/");
+const mini = n => `../assets/photos/mini/${n}.jpg`;
+const grande = m => film(m) ? `../assets/videos/${m[1]}.jpg` : `../assets/photos/${m[1]}.jpg`;
+const combien = l => {
+  const v = l.filter(film).length, p = l.length - v;
+  return [v && `${v} vidéo${v > 1 ? "s" : ""}`, p && `${p} photo${p > 1 ? "s" : ""}`].filter(Boolean).join(", ");
+};
+
+/* Albums */
+$("#albums").innerHTML = ALBUMS.map(a => `<a href="#${a.id}" style="--f:${a.format}"><img src="${mini(a.couverture)}" alt="" decoding="async"><b>${a.nom}</b><span>${[a.sous, combien(MEDIAS.filter(m => m[0] === a.id))].filter(Boolean).join("<br>")}</span></a>`).join("");
+
+function montrerAlbums() {
+  album = null;
+  mosaique.innerHTML = ""; liste = []; montres = 0;
+  $("#albums").hidden = false; $("#retour").hidden = true;
+  $("#titre").textContent = "Le chantier en images";
+  $("#sous-titre").textContent = "Le 147ᵉ Appel se prépare à Yoff et Cambérène. Choisissez un album.";
+  scrollTo({top: defilement, behavior: "instant"});
+}
+function montrerAlbum(a, focus) {
+  if (!album) defilement = scrollY;
+  album = a;
+  liste = MEDIAS.filter(m => m[0] === a.id);
+  montres = 0; mosaique.innerHTML = ""; mosaique.style.setProperty("--f", a.format); lot();
+  $("#albums").hidden = true; $("#retour").hidden = false;
+  $("#titre").textContent = a.nom;
+  $("#sous-titre").textContent = [a.sous, combien(liste), a.credit].filter(Boolean).join(" · ");
+  scrollTo({top: 0, behavior: "instant"});
+  if (focus) $("#titre").focus({preventScroll: true});
+}
+/* L'adresse décide de ce qui est affiché : le bouton Retour du téléphone marche partout */
+function suivreAdresse(premiere) {
+  const h = decodeURIComponent(location.hash.slice(1)), photo = MEDIAS.find(m => nomDe(m) === h);
+  const a = ALBUMS.find(x => x.id === (photo ? photo[0] : h));
+  if (h && !a && !premiere) return;
+  if (!photo && dlg.open) dlg.close();
+  if (!a) { if (album || premiere) montrerAlbums(); return; }
+  if (album !== a) { depuisAlbums = !premiere && !album; montrerAlbum(a, !premiere && !photo); }
+  if (photo && !dlg.open) ouvrir(liste.indexOf(photo));
+}
 
 /* Mosaïque : la suite se charge en approchant du bas */
 function lot() {
   const debut = montres;
   montres = Math.min(liste.length, debut + PAS);
-  mosaique.insertAdjacentHTML("beforeend", liste.slice(debut, montres).map((m, k) => {
-    const n = debut + k, vedette = n % 11 === 0 && liste.length > 6;
-    return `<button type="button" data-n="${n}" class="${vedette ? "grande" : ""}${m[0] === "video" ? " film" : ""}" aria-label="${m[0] === "video" ? "Vidéo" : "Photo"} : ${m[2]}"><img src="${vedette ? grande(m) : mini(m[1])}" alt="" loading="lazy" decoding="async"></button>`;
-  }).join(""));
+  mosaique.insertAdjacentHTML("beforeend", liste.slice(debut, montres).map((m, k) =>
+    `<button type="button" data-n="${debut + k}"${film(m) ? ' class="film"' : ""} aria-label="${film(m) ? "Vidéo" : "Photo"} : ${m[2]}"><img src="${mini(nomDe(m))}" alt="" loading="lazy" decoding="async"></button>`).join(""));
 }
 const guetteur = new IntersectionObserver(e => {
   if (!e[0].isIntersecting || montres >= liste.length) return;
@@ -129,18 +166,9 @@ const guetteur = new IntersectionObserver(e => {
   guetteur.unobserve($("#suite")); guetteur.observe($("#suite"));
 }, {rootMargin: "900px"});
 
-function filtrer(i) {
-  liste = MEDIAS.filter(m => FILTRES[i][1](m[0]));
-  montres = 0; mosaique.innerHTML = ""; lot();
-  document.querySelectorAll("#filtres button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
-  $("#compte").textContent = `${liste.length} ${i === 4 ? "vidéos" : "photos et vidéos".slice(0, i ? 6 : undefined)}`;
-}
-$("#filtres").innerHTML = FILTRES.map(([nom]) => `<button type="button">${nom}</button>`).join("");
-$("#filtres").addEventListener("click", e => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  filtrer([...b.parentElement.children].indexOf(b));
-  b.scrollIntoView({inline: "center", block: "nearest"});
+$("#retour").addEventListener("click", () => {
+  if (depuisAlbums) history.back();
+  else { history.pushState(null, "", location.pathname); montrerAlbums(); }
 });
 
 /* Visionneuse : une vue par média, seules la vue courante et ses voisines sont chargées */
@@ -148,7 +176,7 @@ function charger(n) {
   const vue = piste.children[n];
   if (!vue || vue.firstChild) return;
   const m = liste[n];
-  vue.innerHTML = m[0] === "video"
+  vue.innerHTML = film(m)
     ? `<video src="../assets/videos/${m[1]}.mp4" poster="${grande(m)}" controls muted playsinline loop preload="none" aria-label="${m[2]}"></video>`
     : `<img src="${grande(m)}" alt="${m[2]}" decoding="async" draggable="false">`;
 }
@@ -158,26 +186,54 @@ function afficher(n) {
   [n, n + 1, n - 1].forEach(charger);
   piste.querySelectorAll("video").forEach(v => v.closest(".vue") === piste.children[n] ? !calme.matches && v.play().catch(() => {}) : v.pause());
   $("#rang").textContent = `${n + 1} / ${liste.length}`;
-  $("#credit").innerHTML = (liste[n][3] ? `<b>${liste[n][3]}</b><br>` : "") + GROUPES[liste[n][0]];
+  $("#credit").innerHTML = (liste[n][3] ? `<b>${liste[n][3]}</b><br>` : "") + [album.nom, album.sous, album.credit].filter(Boolean).join(" · ");
+  history.replaceState(history.state, "", `#${nomDe(liste[n])}`);
+  preparerPartage(liste[n]);
   $("#prec").disabled = n === 0; $("#suiv").disabled = n === liste.length - 1;
 }
 const aller = (n, doux = true) => piste.scrollTo({left: n * piste.clientWidth, behavior: doux && !calme.matches ? "smooth" : "instant"});
 piste.addEventListener("scroll", () => { if (dlg.open) afficher(Math.round(piste.scrollLeft / piste.clientWidth)); }, {passive: true});
 addEventListener("resize", () => { if (dlg.open) aller(courant, false); });
 
-mosaique.addEventListener("click", e => {
-  const b = e.target.closest("button");
-  if (!b) return;
+function ouvrir(n) {
   piste.innerHTML = '<div class="vue"></div>'.repeat(liste.length);
   courant = -1;
   dlg.showModal();
   document.documentElement.style.overflow = "hidden";
-  history.pushState({photo: true}, "");
-  aller(+b.dataset.n, false); afficher(+b.dataset.n);
+  aller(n, false); afficher(n);
+}
+mosaique.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  history.pushState({photo: true}, "", `#${nomDe(liste[+b.dataset.n])}`);
+  ouvrir(+b.dataset.n);
 });
-/* Le bouton Retour du téléphone ferme la photo, sans quitter la galerie */
-const fermer = () => history.state?.photo ? history.back() : dlg.close();
-addEventListener("popstate", () => { if (dlg.open) dlg.close(); });
+
+/* Partager : la photo elle-même si le téléphone le permet, sinon un lien WhatsApp qui l'ouvre */
+let fichier = null;
+async function preparerPartage(m) {
+  fichier = null;
+  if (film(m) || !navigator.canShare) return;
+  try {
+    const b = await (await fetch(grande(m))).blob(), f = new File([b], `${nomDe(m)}.jpg`, {type: "image/jpeg"});
+    if (liste[courant] === m && navigator.canShare({files: [f]})) fichier = f;
+  } catch { /* le lien suffira */ }
+}
+$("#partager").addEventListener("click", async () => {
+  const text = `Le Groupe Bâche au travail : ${[album.nom, album.sous].filter(Boolean).join(", ")}. ${film(liste[courant]) ? "Vidéo" : "Photo"} : ${album.credit}.`, url = location.href;
+  if (!navigator.share) { open(`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`, "_blank", "noopener"); return; }
+  try {
+    await navigator.share(fichier ? {files: [fichier], text: `${text} ${url}`} : {text, url});
+  } catch { /* partage annulé */ }
+});
+
+/* Le bouton Retour du téléphone ferme la photo, sans quitter l'album */
+const fermer = () => {
+  if (history.state?.photo) { history.back(); return; }
+  history.replaceState(null, "", `#${album.id}`);
+  dlg.close();
+};
+addEventListener("popstate", () => suivreAdresse(false));
 dlg.addEventListener("cancel", e => { e.preventDefault(); fermer(); });
 dlg.addEventListener("close", () => {
   document.documentElement.style.overflow = "";
@@ -201,5 +257,5 @@ piste.addEventListener("touchend", e => {
   if (dy > 90 && dy > dx * 1.5 && (window.visualViewport?.scale ?? 1) < 1.05) fermer();
 }, {passive: true});
 
-filtrer(0);
+suivreAdresse(true);
 guetteur.observe($("#suite"));

@@ -364,10 +364,11 @@
 
     <main>
       <div class="wrap tete-galerie">
-        <h1>Le chantier en images</h1>
-        <p>Le 147ᵉ Appel se prépare à Yoff et Cambérène. <span id="compte" role="status"></span></p>
+        <button type="button" id="retour" hidden>Tous les albums</button>
+        <h1 id="titre" tabindex="-1">Le chantier en images</h1>
+        <p id="sous-titre" role="status"></p>
       </div>
-      <div class="wrap filtres-galerie" id="filtres" role="group" aria-label="Filtrer la galerie"></div>
+      <nav class="wrap albums" id="albums" aria-label="Albums"></nav>
       <div class="mosaique" id="mosaique"></div>
       <div id="suite"></div>
     </main>
@@ -375,6 +376,7 @@
     <dialog id="visionneuse" aria-label="Photo en plein écran">
       <div class="barre-haut">
         <span id="rang" role="status"></span>
+        <button type="button" id="partager"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6" /></svg>Partager</button>
         <button type="button" id="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
       </div>
       <button type="button" class="cote" id="prec" aria-label="Précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
