@@ -2,4 +2,4 @@
 
 Source : Diamalahi Events.
 
-Photos recadrées pour retirer les éléments incrustés (bandeau A.S.K.G.L | GROUPE BÂCHES, logo et bande Diamalahi Events). Créditer « Diamalahi Events » à chaque utilisation.
+Publiées entières, avec leurs logos. Créditer « Diamalahi Events » à chaque utilisation.

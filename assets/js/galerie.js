@@ -92,7 +92,17 @@ const MEDIAS = [
   ["2022", "appel-2022/appel-2022-01-corde-pilier", "Nouer la corde au pilier"],
   ["2022", "appel-2022/appel-2022-03-equipe-masse", "Le travail d'équipe"],
   ["2022", "appel-2022/appel-2022-06-alignement", "Tenir le tube bien droit"],
-  ["2022", "appel-2022/appel-2022-10-dechargement", "Décharger les tubes"]
+  ["2022", "appel-2022/appel-2022-10-dechargement", "Décharger les tubes"],
+  ["2022", "appel-2022/appel-2022-13-tubes-coupole", "L'équipe trie les tubes devant la coupole"],
+  ["2022", "appel-2022/appel-2022-11-sourire-camion", "Près du camion, un bénévole souriant soutient un tube"],
+  ["2022", "appel-2022/appel-2022-19-course-masse", "Masse à la main, un bénévole s'élance"],
+  ["2022", "appel-2022/appel-2022-14-tubes-epaule", "Des tubes sur l'épaule, un bénévole avance sur le sable"],
+  ["2022", "appel-2022/appel-2022-20-equipe-tube", "L'équipe réunie autour d'un tube"],
+  ["2022", "appel-2022/appel-2022-15-camion-gants", "Du haut du camion, un bénévole fait descendre un tube"],
+  ["2022", "appel-2022/appel-2022-16-marche-bache", "Un bénévole marche pieds nus sur la bâche"],
+  ["2022", "appel-2022/appel-2022-18-tube-leve", "Un bénévole lève un tube d'une main"],
+  ["2022", "appel-2022/appel-2022-17-vers-le-chantier", "Deux bénévoles marchent vers le chantier"],
+  ["2022", "appel-2022/appel-2022-12-discussion", "Deux bénévoles discutent, casquette sur la tête"]
 ];
 
 const $ = s => document.querySelector(s);
