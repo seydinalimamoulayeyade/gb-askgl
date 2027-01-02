@@ -5,7 +5,7 @@
 /* format = largeur / hauteur des photos de l'album ; couverture = nom d'une miniature */
 const ALBUMS = [
   {id: "yoff", nom: "Yoff", sous: "147ᵉ Appel", credit: "Layene Digital", format: .8, couverture: "yoff-147-23"},
-  {id: "camberene", nom: "Cambérène", sous: "147ᵉ Appel", credit: "Layene Digital", format: .976, couverture: "appel-2026-10-benevoles-tubes"},
+  {id: "camberene", nom: "Cambérène", sous: "147ᵉ Appel", credit: "Layene Digital", format: .8, couverture: "appel-2026-10-benevoles-tubes"},
   {id: "yoff-2023", nom: "Yoff 2023", sous: "", credit: "Diamalahi Events", format: 1, couverture: "appel-2023-21-vue-aerienne"},
   {id: "ngor-2023", nom: "Ngor 2023", sous: "", credit: "Diamalahi Events", format: 1, couverture: "appel-2023-03-bache-tiree"},
   {id: "yoff-2022", nom: "Yoff 2022", sous: "142ᵉ Appel", credit: "Layene Digital", format: .8, couverture: "appel-2022-13-tubes-coupole"},
